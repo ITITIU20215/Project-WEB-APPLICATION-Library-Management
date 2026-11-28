@@ -16,6 +16,8 @@ spring:
       ddl-auto: validate
 
 app:
+  # Decides which calendar day "today" is (due dates, fines, hold expiry). Timestamps stay in UTC.
+  timezone: ${APP_TIMEZONE:Asia/Ho_Chi_Minh}
   cors:
     allowed-origins:
       - http://localhost:5173

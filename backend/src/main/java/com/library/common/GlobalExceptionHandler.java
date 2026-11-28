@@ -3,6 +3,7 @@ package com.library.common;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -46,6 +47,22 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public ResponseEntity<ErrorResponse> handleResponseStatus(ResponseStatusException ex, WebRequest request) {
         ErrorResponse body = ErrorResponse.of(ex.getStatusCode(), ex.getReason(), pathOf(request));
         return ResponseEntity.status(ex.getStatusCode()).body(body);
+    }
+
+    /**
+     * Safety net for database constraint violations (unique email, ISBN, barcode, one active loan per
+     * copy, ...). Services should still catch {@link DataIntegrityViolationException} themselves and
+     * throw a {@code 409} with a specific message. This handler only stops a missed one from becoming
+     * a {@code 500}. The database message is logged, never returned, because it names tables and
+     * columns.
+     */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrityViolation(DataIntegrityViolationException ex,
+            WebRequest request) {
+        log.warn("Data integrity violation on {}: {}", pathOf(request), ex.getMostSpecificCause().getMessage());
+        ErrorResponse body = ErrorResponse.of(HttpStatus.CONFLICT,
+                "The request conflicts with existing data", pathOf(request));
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(body);
     }
 
     @ExceptionHandler(AccessDeniedException.class)

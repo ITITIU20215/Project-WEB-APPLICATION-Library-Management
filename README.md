@@ -122,10 +122,14 @@ Each feature package also has a basic Spring Data repository (`<feature>/reposit
 
 Conventions:
 
-- `created_at` / `updated_at` are filled automatically by JPA auditing (UTC). Inject `java.time.Clock` instead of calling `LocalDate.now()`.
+- `created_at` / `updated_at` are filled automatically by JPA auditing (UTC). Never call `LocalDate.now()`; inject `LibraryTime` (`com.library.common`):
+  - `today()` is the date in the library's time zone (`app.timezone`, default `Asia/Ho_Chi_Minh`). Use it for due dates, overdue checks, fines and hold expiry.
+  - `now()` is UTC. Use it for `DATETIME` columns such as `checkout_at`.
+  - `startOfDayUtc(day)` converts a library date to the UTC bound for queries on those columns.
+  - In unit tests: `new LibraryTime(Clock.fixed(...), ZoneId.of("Asia/Ho_Chi_Minh"))`.
 - Enums are stored as text (`@Enumerated(EnumType.STRING)`).
 - Relationships are `LAZY`. Map entities to DTOs inside a `@Transactional` service.
-- The database enforces these rules on its own. Catch `DataIntegrityViolationException` and return `409`:
+- The database enforces these rules on its own. Catch `DataIntegrityViolationException` and return `409` with a specific message. If one is missed, `GlobalExceptionHandler` still returns `409` "The request conflicts with existing data" instead of `500`:
   - unique email, ISBN and barcode
   - at most one `ACTIVE` loan per copy
   - at most one open (`PENDING`/`READY`) hold per member and book
