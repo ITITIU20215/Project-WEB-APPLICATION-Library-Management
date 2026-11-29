@@ -1,6 +1,16 @@
 export const LIBRARY_TZ = 'Asia/Ho_Chi_Minh'
 
 const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/
+const ZONELESS = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/
+
+// Backend timestamps are UTC LocalDateTime without an offset.
+function toDate(value) {
+  if (typeof value === 'string' && ZONELESS.test(value)) {
+    return new Date(`${value}Z`)
+  }
+  return new Date(value)
+}
+
 const EN_MONTHS = [
   'Jan',
   'Feb',
@@ -37,7 +47,7 @@ function dateParts(value) {
     const m = DATE_ONLY.exec(value)
     if (m) return { year: m[1], month: m[2], day: m[3] }
   }
-  return partsOf(new Date(value), {
+  return partsOf(toDate(value), {
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
@@ -51,7 +61,7 @@ export function formatDate(value, lang) {
 }
 
 export function formatDateTime(value, lang) {
-  const t = partsOf(new Date(value), {
+  const t = partsOf(toDate(value), {
     hour: '2-digit',
     minute: '2-digit',
   })

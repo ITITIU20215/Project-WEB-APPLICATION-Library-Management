@@ -27,3 +27,22 @@ test('formatMoney formats VND per language', () => {
   assert.equal(norm(formatMoney('35000.00', 'vi')), '35.000 ₫')
   assert.equal(norm(formatMoney(35000, 'en')), '₫35,000')
 })
+
+test('zone-less timestamps are treated as UTC', () => {
+  assert.equal(
+    norm(formatDateTime('2026-11-29T02:00:00', 'vi')),
+    '29/11/2026 09:00',
+  )
+  assert.equal(norm(formatDate('2026-11-28T18:30:00', 'vi')), '29/11/2026')
+  assert.equal(
+    norm(formatDateTime('2026-11-29T02:00:00.123456', 'vi')),
+    '29/11/2026 09:00',
+  )
+})
+
+test('timestamps with an explicit offset keep it', () => {
+  assert.equal(
+    norm(formatDateTime('2026-11-29T09:00:00+07:00', 'vi')),
+    '29/11/2026 09:00',
+  )
+})
