@@ -4,6 +4,12 @@ import { useTranslation } from 'react-i18next'
 import { normalizeBarcode } from '../utils/barcode.js'
 import { tokens } from '../theme/tokens.js'
 
+/**
+ * Enter submits normalizeBarcode(value) to `onScan(code)`; further Enters are
+ * ignored while it is pending. `onScan` should display its own errors: a
+ * rejection is swallowed here, the value is kept and selected. On success the
+ * field is cleared. Focus returns to the field either way.
+ */
 export default function BarcodeInput({
   onScan,
   autoFocus = false,
@@ -24,12 +30,17 @@ export default function BarcodeInput({
     const code = normalizeBarcode(value)
     if (!code) return
     pending.current = true
+    let ok = false
     try {
       await onScan(code)
+      ok = true
+    } catch {
+      // onScan shows its own error; keep the code so the user can fix it.
     } finally {
       pending.current = false
-      setValue('')
+      if (ok) setValue('')
       inputRef.current?.focus()
+      if (!ok) inputRef.current?.select()
     }
   }
 
