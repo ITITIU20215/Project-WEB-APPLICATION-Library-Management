@@ -1,6 +1,10 @@
 import { authHandlers } from './auth.js'
 import { catalogHandlers } from './catalog.js'
+import { circulationHandlers } from './circulation.js'
+import { fineHandlers } from './fines.js'
 import { inventoryHandlers } from './inventory.js'
+import { notificationHandlers } from './notifications.js'
+import { reservationHandlers } from './reservations.js'
 import { reviewHandlers } from './reviews.js'
 import { searchHandlers } from './search.js'
 import { settingsHandlers } from './settings.js'
@@ -15,4 +19,8 @@ export const handlers = [
   ...inventoryHandlers,
   ...reviewHandlers,
   ...wishlistHandlers,
+  ...circulationHandlers,
+  ...reservationHandlers,
+  ...fineHandlers,
+  ...notificationHandlers,
 ]

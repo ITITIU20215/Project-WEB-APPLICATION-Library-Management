@@ -1,5 +1,6 @@
 import { MockError } from '../errors.js'
 import { nowIso } from '../clock.js'
+import { audit } from './audit.js'
 
 function find(db, key) {
   const s = db.settings.find((x) => x.key === key)
@@ -29,8 +30,16 @@ export function updateSetting(db, key, value, user = null) {
     throw bad('must be an integer')
   if (num < s.min || num > s.max)
     throw bad(`must be between ${s.min} and ${s.max}`)
+  const previous = s.value
   s.value = num
   s.updatedAt = nowIso()
   s.updatedBy = user ? { id: user.id, fullName: user.fullName } : null
+  audit(db, {
+    actorId: user?.id ?? null,
+    action: 'SETTING_UPDATE',
+    entityType: 'SETTING',
+    entityId: key,
+    details: { from: previous, to: num },
+  })
   return toResponse(s)
 }

@@ -10,6 +10,14 @@ const COMMENTS = [
   'Great reference to keep on the desk.',
   null,
 ]
+// Named fixture copies the E2E flows and tests rely on; never picked at random.
+const FIXTURE_BARCODES = new Set([
+  'IU-002931',
+  'IU-003388',
+  'IU-004512',
+  'IU-001207',
+  'IU-000402',
+])
 const HISTORY_FROM = '2026-11-01'
 const HISTORY_TO = '2026-11-28'
 
@@ -163,7 +171,12 @@ export function buildCirculation({ rand, users, books, copies }) {
 
   // A few more active loans for other members, two of them overdue.
   const pool = () =>
-    copies.filter((c) => c.status === 'AVAILABLE' && !reserved.has(c.id))
+    copies.filter(
+      (c) =>
+        c.status === 'AVAILABLE' &&
+        !reserved.has(c.id) &&
+        !FIXTURE_BARCODES.has(c.barcode),
+    )
   const extraDue = [
     '2026-11-24',
     '2026-11-26',
