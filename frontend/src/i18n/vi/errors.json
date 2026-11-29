@@ -4,5 +4,14 @@
   "forbidden": "Bạn không có quyền truy cập trang này",
   "notFound": "Không tìm thấy trang",
   "validation": "Dữ liệu không hợp lệ. Vui lòng kiểm tra lại.",
-  "EMAIL_EXISTS": "Email này đã được đăng ký"
+  "EMAIL_EXISTS": "Email này đã được đăng ký",
+  "BOOK_NOT_FOUND": "Không tìm thấy sách",
+  "COPY_NOT_FOUND": "Không tìm thấy bản sao với mã vạch này",
+  "REVIEW_NOT_FOUND": "Không tìm thấy đánh giá",
+  "REVIEW_EXISTS": "Bạn đã đánh giá cuốn sách này rồi",
+  "REVIEW_NOT_BORROWED": "Bạn chỉ có thể đánh giá sách đã mượn và trả",
+  "REVIEW_FORBIDDEN": "Bạn chỉ có thể sửa hoặc xóa đánh giá của chính mình",
+  "INVALID_SORT": "Cách sắp xếp không hợp lệ",
+  "INVALID_YEAR_RANGE": "Năm bắt đầu không được sau năm kết thúc",
+  "INVALID_PARAM": "Tham số tìm kiếm không hợp lệ"
 }

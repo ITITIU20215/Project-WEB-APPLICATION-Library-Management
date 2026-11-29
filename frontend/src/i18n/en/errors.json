@@ -4,5 +4,14 @@
   "forbidden": "You do not have access to this page",
   "notFound": "Page not found",
   "validation": "Invalid data. Please check and try again.",
-  "EMAIL_EXISTS": "This email is already registered"
+  "EMAIL_EXISTS": "This email is already registered",
+  "BOOK_NOT_FOUND": "Book not found",
+  "COPY_NOT_FOUND": "No copy found with this barcode",
+  "REVIEW_NOT_FOUND": "Review not found",
+  "REVIEW_EXISTS": "You have already reviewed this book",
+  "REVIEW_NOT_BORROWED": "You can only review books you have borrowed and returned",
+  "REVIEW_FORBIDDEN": "You can only edit or delete your own reviews",
+  "INVALID_SORT": "Invalid sort option",
+  "INVALID_YEAR_RANGE": "The start year must not be after the end year",
+  "INVALID_PARAM": "Invalid search parameter"
 }
