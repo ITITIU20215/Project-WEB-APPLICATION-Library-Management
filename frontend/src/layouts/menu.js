@@ -8,8 +8,8 @@ const find = (extra = []) =>
 const staffGroups = (adminReports) => [
   group('overview', [item('/staff', 'item.dashboard', 'DashboardOutlined')]),
   group('desk', [
-    item('/desk/checkout', 'item.checkout', 'ExportOutlined'),
-    item('/desk/return', 'item.return', 'ImportOutlined'),
+    item('/desk/checkout', 'item.checkout', 'SendOutlined'),
+    item('/desk/return', 'item.return', 'RollbackOutlined'),
     item('/staff/copies/lookup', 'item.copyLookup', 'BarcodeOutlined'),
     item('/staff/reservations', 'item.holdShelf', 'InboxOutlined'),
   ]),
