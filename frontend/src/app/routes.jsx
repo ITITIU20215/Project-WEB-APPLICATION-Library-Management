@@ -1,0 +1,84 @@
+import { lazy, Suspense } from 'react'
+import { createBrowserRouter } from 'react-router'
+import AppLayout from '../layouts/AppLayout.jsx'
+import AuthLayout from '../layouts/AuthLayout.jsx'
+import NotFoundPage from '../pages/NotFoundPage.jsx'
+import ProtectedRoute from '../routes/ProtectedRoute.jsx'
+import { rolesFor } from '../routes/access.js'
+import { PageSpinner } from './AppProviders.jsx'
+
+const lazyPage = (load) => lazy(load)
+
+const LoginPage = lazyPage(() => import('../pages/auth/LoginPage.jsx'))
+const RegisterPage = lazyPage(() => import('../pages/auth/RegisterPage.jsx'))
+const AccountPage = lazyPage(() => import('../pages/auth/AccountPage.jsx'))
+const ChangePasswordPage = lazyPage(
+  () => import('../pages/auth/ChangePasswordPage.jsx'),
+)
+const Placeholder = lazyPage(() => import('../pages/PlaceholderPage.jsx'))
+
+const page = (Page) => (
+  <Suspense fallback={<PageSpinner />}>
+    <Page />
+  </Suspense>
+)
+
+// Role lists live only in routes/access.js (rolesFor).
+const guarded = (path, Page) => ({
+  path,
+  element: <ProtectedRoute roles={rolesFor(path)}>{page(Page)}</ProtectedRoute>,
+})
+const open = (path, Page) => ({ path, element: page(Page) })
+
+// Later tasks replace `Placeholder` in one entry per page.
+export const routes = [
+  {
+    element: <AuthLayout />,
+    children: [open('/login', LoginPage), open('/register', RegisterPage)],
+  },
+  {
+    element: <AppLayout />,
+    children: [
+      open('/', Placeholder),
+      open('/search', Placeholder),
+      open('/categories/:id', Placeholder),
+      open('/books/:id', Placeholder),
+      open('/rules', Placeholder),
+
+      guarded('/account', AccountPage),
+      guarded('/account/password', ChangePasswordPage),
+
+      guarded('/my/loans', Placeholder),
+      guarded('/my/reservations', Placeholder),
+      guarded('/my/fines', Placeholder),
+      guarded('/my/wishlist', Placeholder),
+
+      guarded('/desk/checkout', Placeholder),
+      guarded('/desk/return', Placeholder),
+
+      guarded('/staff', Placeholder),
+      guarded('/staff/copies/lookup', Placeholder),
+      guarded('/staff/reservations', Placeholder),
+      guarded('/staff/loans', Placeholder),
+      guarded('/staff/books/new', Placeholder),
+      guarded('/staff/books/:id/edit', Placeholder),
+      guarded('/staff/catalog/authors', Placeholder),
+      guarded('/staff/catalog/categories', Placeholder),
+      guarded('/staff/catalog/publishers', Placeholder),
+      guarded('/staff/users', Placeholder),
+      guarded('/staff/users/new', Placeholder),
+      guarded('/staff/users/:id', Placeholder),
+      guarded('/staff/fines', Placeholder),
+      guarded('/staff/reports/overdue', Placeholder),
+      guarded('/staff/reports/circulation', Placeholder),
+      guarded('/staff/reports/top-books', Placeholder),
+      guarded('/staff/reports/active-members', Placeholder),
+      guarded('/staff/settings', Placeholder),
+      guarded('/staff/audit', Placeholder),
+
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+]
+
+export const router = createBrowserRouter(routes)

@@ -1,14 +1,11 @@
-import { BrowserRouter, Route, Routes } from 'react-router'
-import HomePage from './pages/HomePage'
-import NotFoundPage from './pages/NotFoundPage'
+import { RouterProvider } from 'react-router'
+import AppProviders from './app/AppProviders.jsx'
+import { router } from './app/routes.jsx'
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </BrowserRouter>
+    <AppProviders>
+      <RouterProvider router={router} />
+    </AppProviders>
   )
 }

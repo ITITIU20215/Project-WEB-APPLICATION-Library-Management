@@ -1,4 +1,4 @@
-import { Avatar, Button, Dropdown, Grid, Segmented, Space, message } from 'antd'
+import { App, Avatar, Button, Dropdown, Grid, Segmented, Space } from 'antd'
 import { MenuOutlined } from '@ant-design/icons'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -52,12 +52,12 @@ export default function Header({ onToggleMenu }) {
   const { user, role, logout } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
+  const { message } = App.useApp()
   const screens = Grid.useBreakpoint()
   const isMobile = screens.md === false
 
   const redirect = encodeURIComponent(location.pathname + location.search)
 
-  // Static antd `message` API: AppProviders (Task 8) is not mounted yet.
   const onLogout = () => {
     logout()
     message.success(tAuth('toast.loggedOut'), 3)
@@ -72,6 +72,7 @@ export default function Header({ onToggleMenu }) {
       const { resetDb } = await import('../mocks/db.js')
       resetDb()
       logout()
+      message.success(t('header.resetDemoDone'), 3)
       navigate('/')
     }
   }

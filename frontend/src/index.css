@@ -38,31 +38,6 @@ body {
   animation: route-fade-in 150ms ease-out;
 }
 
-/* Used by the placeholder HomePage until Task 8 removes it. */
-.page {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 48px 16px;
-}
-
-.status {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-weight: 600;
-  background: #e4e7eb;
-}
-
-.status-up {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.status-unreachable {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

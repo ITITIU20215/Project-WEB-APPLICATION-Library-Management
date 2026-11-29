@@ -41,7 +41,8 @@
     "logout": "Đăng xuất",
     "resetDemo": "Đặt lại dữ liệu demo",
     "menuToggle": "Mở hoặc đóng menu",
-    "languageSwitch": "Chọn ngôn ngữ"
+    "languageSwitch": "Chọn ngôn ngữ",
+    "resetDemoDone": "Đã đặt lại dữ liệu demo"
   },
   "sidebar": {
     "collapse": "Thu gọn menu",

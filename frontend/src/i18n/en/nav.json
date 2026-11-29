@@ -41,7 +41,8 @@
     "logout": "Log out",
     "resetDemo": "Reset demo data",
     "menuToggle": "Toggle menu",
-    "languageSwitch": "Select language"
+    "languageSwitch": "Select language",
+    "resetDemoDone": "Demo data has been reset"
   },
   "sidebar": {
     "collapse": "Collapse menu",
