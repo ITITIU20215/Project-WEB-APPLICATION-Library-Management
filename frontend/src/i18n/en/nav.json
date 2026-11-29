@@ -46,5 +46,10 @@
   "sidebar": {
     "collapse": "Collapse menu",
     "expand": "Expand menu"
+  },
+  "role": {
+    "MEMBER": "Member",
+    "LIBRARIAN": "Librarian",
+    "ADMIN": "Administrator"
   }
 }
