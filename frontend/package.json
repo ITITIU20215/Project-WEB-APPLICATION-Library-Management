@@ -5,10 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "vite --mode api",
     "build": "vite build",
+    "build:demo": "vite build --mode demo --outDir dist-demo",
     "lint": "eslint .",
     "test": "node --test \"src/**/*.test.js\"",
     "preview": "vite preview",
+    "preview:demo": "vite preview --outDir dist-demo",
+    "check:prod-clean": "node scripts/check-prod-clean.js",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

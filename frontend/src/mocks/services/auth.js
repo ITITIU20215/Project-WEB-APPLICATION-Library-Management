@@ -1,0 +1,144 @@
+import { MockError } from '../errors.js'
+import { nowIso } from '../clock.js'
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const PASSWORD_RE = /^(?=.*[A-Za-z])(?=.*\d).{8,72}$/
+const PHONE_RE = /^[0-9+ ]{8,20}$/
+
+export function toUserResponse(user) {
+  // eslint-disable-next-line no-unused-vars
+  const { password, passwordHash, ...rest } = user
+  return rest
+}
+
+const invalid = (fieldErrors) =>
+  new MockError(400, 'Validation failed', { fieldErrors })
+
+const fullNameError = (fullName) =>
+  !fullName || !String(fullName).trim() || String(fullName).length > 150
+    ? { field: 'fullName', message: 'must not be blank (max 150)' }
+    : null
+
+const phoneError = (phone) =>
+  phone && !PHONE_RE.test(phone)
+    ? { field: 'phone', message: 'must match ^[0-9+ ]{8,20}$' }
+    : null
+
+export function login(db, { email, password } = {}) {
+  const fieldErrors = []
+  if (!email) fieldErrors.push({ field: 'email', message: 'must not be blank' })
+  if (!password)
+    fieldErrors.push({ field: 'password', message: 'must not be blank' })
+  if (fieldErrors.length) throw invalid(fieldErrors)
+
+  const user = db.users.find(
+    (u) => u.email === String(email).trim().toLowerCase(),
+  )
+  if (!user || user.password !== password) {
+    throw new MockError(401, 'Invalid email or password')
+  }
+  if (user.status === 'DEACTIVATED') {
+    throw new MockError(403, 'Account is deactivated')
+  }
+  return {
+    accessToken: `mock.${user.id}`,
+    tokenType: 'Bearer',
+    expiresIn: 3600,
+    user: toUserResponse(user),
+  }
+}
+
+export function register(db, { email, password, fullName, phone } = {}) {
+  const fieldErrors = []
+  const mail = String(email ?? '')
+    .trim()
+    .toLowerCase()
+  if (!mail || !EMAIL_RE.test(mail) || mail.length > 255)
+    fieldErrors.push({
+      field: 'email',
+      message: 'must be a well-formed email address',
+    })
+  if (!password || !PASSWORD_RE.test(password))
+    fieldErrors.push({
+      field: 'password',
+      message: 'must be 8-72 characters with a letter and a digit',
+    })
+  const nameErr = fullNameError(fullName)
+  if (nameErr) fieldErrors.push(nameErr)
+  const phoneErr = phoneError(phone)
+  if (phoneErr) fieldErrors.push(phoneErr)
+  if (fieldErrors.length) throw invalid(fieldErrors)
+
+  if (db.users.some((u) => u.email === mail)) {
+    throw new MockError(409, 'Email already registered', {
+      code: 'EMAIL_EXISTS',
+    })
+  }
+  const user = {
+    id: db.users.reduce((m, u) => Math.max(m, u.id), 0) + 1,
+    email: mail,
+    fullName: String(fullName).trim(),
+    phone: phone || null,
+    role: 'MEMBER',
+    status: 'ACTIVE',
+    mustChangePassword: false,
+    createdAt: nowIso(),
+    password,
+  }
+  db.users.push(user)
+  return toUserResponse(user)
+}
+
+export function userFromToken(db, token) {
+  const match = /^mock\.(\d+)$/.exec(token ?? '')
+  if (!match) return null
+  return db.users.find((u) => u.id === Number(match[1])) ?? null
+}
+
+function bearer(request) {
+  const header = request.headers.get('Authorization') ?? ''
+  return header.startsWith('Bearer ') ? header.slice(7) : null
+}
+
+export function requireUser(db, request) {
+  const user = userFromToken(db, bearer(request))
+  if (!user) throw new MockError(401, 'Invalid or expired token')
+  if (user.status === 'DEACTIVATED')
+    throw new MockError(403, 'Account is deactivated')
+  return user
+}
+
+export function requireRole(db, request, roles) {
+  const user = requireUser(db, request)
+  const allowed = user.role === 'ADMIN' || roles.includes(user.role)
+  if (!allowed) throw new MockError(403, 'Access denied')
+  return user
+}
+
+export function updateMe(db, user, { fullName, phone } = {}) {
+  const fieldErrors = [fullNameError(fullName), phoneError(phone)].filter(
+    Boolean,
+  )
+  if (fieldErrors.length) throw invalid(fieldErrors)
+  user.fullName = String(fullName).trim()
+  user.phone = phone || null
+  return toUserResponse(user)
+}
+
+export function changePassword(
+  db,
+  user,
+  { currentPassword, newPassword } = {},
+) {
+  if (user.password !== currentPassword)
+    throw new MockError(403, 'Current password is incorrect')
+  if (!newPassword || !PASSWORD_RE.test(newPassword))
+    throw invalid([
+      {
+        field: 'newPassword',
+        message: 'must be 8-72 characters with a letter and a digit',
+      },
+    ])
+  user.password = newPassword
+  user.mustChangePassword = false
+}
