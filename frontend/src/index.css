@@ -1,19 +1,44 @@
+@import '@fontsource/be-vietnam-pro/latin-400.css';
+@import '@fontsource/be-vietnam-pro/latin-500.css';
+@import '@fontsource/be-vietnam-pro/latin-600.css';
+@import '@fontsource/be-vietnam-pro/latin-700.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-500.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-700.css';
+
 :root {
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  font-family: 'Be Vietnam Pro', system-ui, 'Segoe UI', sans-serif;
+  font-size: 14px;
   line-height: 1.5;
-  color: #1f2933;
-  background-color: #f7f7f5;
+  color: #1f2340;
+  background-color: #eaf4fb;
 }
 
 body {
   margin: 0;
+  background: #eaf4fb;
 }
 
+:focus-visible {
+  outline: 2px solid #1c9acc;
+  outline-offset: 2px;
+}
+
+@keyframes route-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.route-fade {
+  animation: route-fade-in 150ms ease-out;
+}
+
+/* Used by the placeholder HomePage until Task 8 removes it. */
 .page {
   max-width: 720px;
   margin: 0 auto;
@@ -29,11 +54,20 @@ body {
 }
 
 .status-up {
-  background: #d1f2dc;
-  color: #14532d;
+  background: #dcfce7;
+  color: #166534;
 }
 
 .status-unreachable {
-  background: #fde2e1;
-  color: #7f1d1d;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
