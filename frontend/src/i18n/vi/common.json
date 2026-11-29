@@ -1,0 +1,24 @@
+{
+  "app": {
+    "name": "THƯ VIỆN HCMIU",
+    "subtitle": "Trường Đại học Quốc tế – ĐHQG TP.HCM"
+  },
+  "footer": {
+    "copyright": "© 2026 Thư viện Trường Đại học Quốc tế – ĐHQG TP.HCM",
+    "hours": "Giờ mở cửa: 7:30–20:00, thứ Hai–thứ Bảy"
+  },
+  "demoTag": "DEMO",
+  "action": {
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "retry": "Thử lại",
+    "search": "Tìm kiếm",
+    "back": "Quay lại",
+    "close": "Đóng"
+  },
+  "state": {
+    "loading": "Đang tải...",
+    "empty": "Không có dữ liệu"
+  }
+}

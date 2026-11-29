@@ -1,0 +1,24 @@
+{
+  "app": {
+    "name": "HCMIU LIBRARY",
+    "subtitle": "International University – VNU-HCM"
+  },
+  "footer": {
+    "copyright": "© 2026 Library of the International University – VNU-HCM",
+    "hours": "Open 7:30–20:00, Monday–Saturday"
+  },
+  "demoTag": "DEMO",
+  "action": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "retry": "Retry",
+    "search": "Search",
+    "back": "Back",
+    "close": "Close"
+  },
+  "state": {
+    "loading": "Loading...",
+    "empty": "No data"
+  }
+}
