@@ -15,10 +15,46 @@
     "retry": "Thử lại",
     "search": "Tìm kiếm",
     "back": "Quay lại",
-    "close": "Đóng"
+    "close": "Đóng",
+    "home": "Về trang chủ",
+    "findBooks": "Tìm sách"
   },
   "state": {
     "loading": "Đang tải...",
     "empty": "Không có dữ liệu"
+  },
+  "barcode": {
+    "label": "Quét hoặc nhập mã vạch"
+  },
+  "status": {
+    "loan": {
+      "ACTIVE": "Đang mượn",
+      "OVERDUE": "Quá hạn",
+      "RETURNED": "Đã trả"
+    },
+    "copy": {
+      "AVAILABLE": "Sẵn sàng",
+      "ON_LOAN": "Đang cho mượn",
+      "ON_HOLD": "Đang giữ chỗ",
+      "LOST": "Thất lạc",
+      "DAMAGED": "Hư hỏng",
+      "WITHDRAWN": "Đã thanh lý"
+    },
+    "reservation": {
+      "PENDING": "Đang chờ",
+      "READY": "Sẵn sàng nhận",
+      "FULFILLED": "Đã nhận",
+      "CANCELLED": "Đã hủy",
+      "EXPIRED": "Hết hạn"
+    },
+    "fine": {
+      "UNPAID": "Chưa thanh toán",
+      "PAID": "Đã thanh toán",
+      "WAIVED": "Đã miễn"
+    },
+    "user": {
+      "ACTIVE": "Hoạt động",
+      "DEACTIVATED": "Đã khóa"
+    }
   }
 }
