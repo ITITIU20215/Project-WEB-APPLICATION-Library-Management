@@ -1,0 +1,61 @@
+{
+  "availability": {
+    "available": "Còn {{available}}/{{total}} bản",
+    "none": "Hết bản",
+    "noneWaiting_one": "Hết bản · {{count}} người đang chờ",
+    "noneWaiting_other": "Hết bản · {{count}} người đang chờ",
+    "noCopies": "Chưa có bản nào"
+  },
+  "field": {
+    "authors": "Tác giả",
+    "categories": "Thể loại",
+    "publisher": "Nhà xuất bản",
+    "year": "Năm xuất bản",
+    "language": "Ngôn ngữ",
+    "pages": "Số trang",
+    "isbn": "ISBN",
+    "shelf": "Vị trí kệ",
+    "shelfValue": "Kệ {{location}}"
+  },
+  "detail": {
+    "status": "Tình trạng",
+    "info": "Thông tin sách",
+    "about": "Giới thiệu",
+    "noDescription": "Chưa có phần giới thiệu.",
+    "notFound": "Không tìm thấy sách này"
+  },
+  "hold": {
+    "place": "Đặt giữ",
+    "placed": "Đã đặt giữ sách",
+    "position": "Bạn đứng thứ {{position}} trong hàng chờ",
+    "ready": "Sách đang chờ bạn nhận đến {{date}}",
+    "hint": "Khi có bản được trả, thư viện giữ sách cho bạn và gửi thông báo."
+  },
+  "wishlist": {
+    "add": "Muốn đọc",
+    "added": "Đã thêm vào Muốn đọc",
+    "removed": "Đã bỏ khỏi Muốn đọc",
+    "addLabel": "Thêm vào danh sách Muốn đọc",
+    "removeLabel": "Bỏ khỏi danh sách Muốn đọc"
+  },
+  "reviews": {
+    "title": "Đánh giá",
+    "average_one": "{{rating}}/5 · {{count}} đánh giá",
+    "average_other": "{{rating}}/5 · {{count}} đánh giá",
+    "none": "Chưa có đánh giá nào",
+    "write": "Viết đánh giá",
+    "yours": "Đánh giá của bạn",
+    "rating": "Số sao",
+    "comment": "Nhận xét",
+    "commentPlaceholder": "Chia sẻ cảm nhận của bạn (không bắt buộc)",
+    "submit": "Gửi đánh giá",
+    "update": "Cập nhật",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "deleteConfirm": "Xóa đánh giá này?",
+    "saved": "Đã lưu đánh giá",
+    "deleted": "Đã xóa đánh giá",
+    "loginToReview": "Đăng nhập để viết đánh giá",
+    "ratingRequired": "Vui lòng chọn số sao"
+  }
+}

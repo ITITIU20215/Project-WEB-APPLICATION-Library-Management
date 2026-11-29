@@ -1,0 +1,38 @@
+{
+  "title": "Find books",
+  "subtitle": "Search by title, author or ISBN",
+  "placeholder": "Enter a title, author or ISBN",
+  "filters": {
+    "title": "Filters",
+    "open": "Filters",
+    "category": "Category",
+    "allCategories": "All categories",
+    "language": "Language",
+    "anyLanguage": "Any",
+    "year": "Publication year",
+    "yearFrom": "From",
+    "yearTo": "To",
+    "available": "Available now",
+    "clear": "Clear filters",
+    "clearSearch": "Clear search",
+    "showResults": "Show results"
+  },
+  "language": {
+    "vi": "Vietnamese",
+    "en": "English"
+  },
+  "sort": {
+    "label": "Sort by",
+    "relevance": "Best match",
+    "title": "Title (A–Z)",
+    "year": "Newest edition",
+    "popular": "Most borrowed",
+    "newest": "Recently added"
+  },
+  "results": {
+    "count_one": "{{count}} book found",
+    "count_other": "{{count}} books found",
+    "empty": "No books found",
+    "emptyHint": "Try another keyword or remove some filters."
+  }
+}

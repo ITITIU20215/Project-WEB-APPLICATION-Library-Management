@@ -128,6 +128,19 @@ export function buildCirculation({ rand, users, books, copies }) {
   addLoan(copiesOf('Clean Code')[1], other(6), '2026-11-18', '2026-12-02')
   addHold('Clean Code', other(7), '2026-11-25')
 
+  // Clean Architecture: every copy out to other members and nobody waiting,
+  // so the member can place the first hold on it (E2E-03).
+  copiesOf('Clean Architecture')
+    .filter((c) => c.status === 'AVAILABLE')
+    .forEach((c, i) =>
+      addLoan(
+        c,
+        other(9 + i),
+        addDays('2026-11-21', i),
+        addDays('2026-12-05', i),
+      ),
+    )
+
   // Earlier returned loans that produced the unpaid fines.
   const returnedFined = (title, who, checkout, due, returned) => {
     const loan = addLoan(copiesOf(title)[0], who, checkout, due, {

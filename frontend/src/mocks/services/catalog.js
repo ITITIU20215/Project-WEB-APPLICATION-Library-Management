@@ -32,6 +32,24 @@ export function availability(db, bookId) {
   return { availableCopies: available, totalCopies: total }
 }
 
+// Proposal for F03/F05 BookSummary (UI shell): where to find the book and how
+// many members wait for it. The shelf is that of an AVAILABLE copy, else of
+// any copy still in the collection.
+function shelfAndQueue(db, bookId) {
+  const copies = db.copies.filter(
+    (c) => c.bookId === bookId && c.status !== 'WITHDRAWN',
+  )
+  const shelf =
+    copies.find((c) => c.status === 'AVAILABLE' && c.location) ??
+    copies.find((c) => c.location)
+  return {
+    shelfLocation: shelf?.location ?? null,
+    waitingCount: db.reservations.filter(
+      (r) => r.bookId === bookId && r.status === 'PENDING',
+    ).length,
+  }
+}
+
 function rating(db, bookId) {
   const list = db.reviews.filter((r) => r.bookId === bookId)
   const sum = list.reduce((s, r) => s + r.rating, 0)
@@ -66,6 +84,7 @@ export function toBookSummary(db, book) {
     language: book.language,
     publicationYear: book.publicationYear,
     ...availability(db, book.id),
+    ...shelfAndQueue(db, book.id),
     ...rating(db, book.id),
   }
 }
@@ -87,6 +106,7 @@ export function toBookDetail(db, book) {
     })),
     publisher: publisher ? { id: publisher.id, name: publisher.name } : null,
     ...availability(db, book.id),
+    ...shelfAndQueue(db, book.id),
     ...rating(db, book.id),
   }
 }

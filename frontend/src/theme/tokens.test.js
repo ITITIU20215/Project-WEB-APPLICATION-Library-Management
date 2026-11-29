@@ -24,6 +24,13 @@ test('accent fails AA on white, so it is never used as text', () => {
   assert.ok(contrastRatio(tokens.accent, '#FFFFFF') < 4.5)
 })
 
+test('white cover initials pass AA on every cover colour', () => {
+  assert.ok(tokens.cover.length >= 5)
+  for (const bg of tokens.cover) {
+    assert.ok(contrastRatio('#FFFFFF', bg) >= 4.5, bg)
+  }
+})
+
 test('status chips pass AA', () => {
   for (const { bg, fg } of Object.values(tokens.status)) {
     assert.ok(contrastRatio(fg, bg) >= 4.5)

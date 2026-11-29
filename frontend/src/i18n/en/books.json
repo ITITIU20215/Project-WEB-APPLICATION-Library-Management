@@ -1,0 +1,61 @@
+{
+  "availability": {
+    "available": "{{available}} of {{total}} available",
+    "none": "All on loan",
+    "noneWaiting_one": "All on loan · {{count}} person waiting",
+    "noneWaiting_other": "All on loan · {{count}} people waiting",
+    "noCopies": "No copies yet"
+  },
+  "field": {
+    "authors": "Authors",
+    "categories": "Categories",
+    "publisher": "Publisher",
+    "year": "Year",
+    "language": "Language",
+    "pages": "Pages",
+    "isbn": "ISBN",
+    "shelf": "Shelf",
+    "shelfValue": "Shelf {{location}}"
+  },
+  "detail": {
+    "status": "Availability",
+    "info": "Book details",
+    "about": "About this book",
+    "noDescription": "No description yet.",
+    "notFound": "This book was not found"
+  },
+  "hold": {
+    "place": "Place hold",
+    "placed": "Hold placed",
+    "position": "You are #{{position}} in the queue",
+    "ready": "Ready for you to pick up until {{date}}",
+    "hint": "When a copy comes back, the library keeps it for you and sends a notification."
+  },
+  "wishlist": {
+    "add": "Want to read",
+    "added": "Added to Want to read",
+    "removed": "Removed from Want to read",
+    "addLabel": "Add to your Want to read list",
+    "removeLabel": "Remove from your Want to read list"
+  },
+  "reviews": {
+    "title": "Reviews",
+    "average_one": "{{rating}}/5 · {{count}} review",
+    "average_other": "{{rating}}/5 · {{count}} reviews",
+    "none": "No reviews yet",
+    "write": "Write a review",
+    "yours": "Your review",
+    "rating": "Rating",
+    "comment": "Comment",
+    "commentPlaceholder": "Share what you thought (optional)",
+    "submit": "Post review",
+    "update": "Update",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this review?",
+    "saved": "Review saved",
+    "deleted": "Review deleted",
+    "loginToReview": "Log in to write a review",
+    "ratingRequired": "Please choose a rating"
+  }
+}

@@ -15,6 +15,11 @@ const AccountPage = lazyPage(() => import('../pages/auth/AccountPage.jsx'))
 const ChangePasswordPage = lazyPage(
   () => import('../pages/auth/ChangePasswordPage.jsx'),
 )
+const SearchPage = lazyPage(() => import('../pages/search/SearchPage.jsx'))
+const BookDetailPage = lazyPage(
+  () => import('../pages/books/BookDetailPage.jsx'),
+)
+const RulesPage = lazyPage(() => import('../pages/RulesPage.jsx'))
 const Placeholder = lazyPage(() => import('../pages/PlaceholderPage.jsx'))
 
 const page = (Page) => (
@@ -39,11 +44,11 @@ export const routes = [
   {
     element: <AppLayout />,
     children: [
-      open('/', Placeholder),
-      open('/search', Placeholder),
-      open('/categories/:id', Placeholder),
-      open('/books/:id', Placeholder),
-      open('/rules', Placeholder),
+      open('/', SearchPage),
+      open('/search', SearchPage),
+      open('/categories/:id', SearchPage),
+      open('/books/:id', BookDetailPage),
+      open('/rules', RulesPage),
 
       guarded('/account', AccountPage),
       guarded('/account/password', ChangePasswordPage),

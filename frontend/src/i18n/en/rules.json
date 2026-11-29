@@ -1,0 +1,31 @@
+{
+  "title": "Library rules",
+  "subtitle": "These apply to every member. The library sets the values below and may change them.",
+  "loans": {
+    "title": "Borrowing",
+    "limit_one": "You can borrow up to {{count}} book at a time.",
+    "limit_other": "You can borrow up to {{count}} books at a time.",
+    "period_one": "Each loan lasts {{count}} day.",
+    "period_other": "Each loan lasts {{count}} days.",
+    "renewals_one": "You can renew each book up to {{count}} time; the new due date counts from the day you renew.",
+    "renewals_other": "You can renew each book up to {{count}} times; the new due date counts from the day you renew.",
+    "noRenewals": "Loans cannot be renewed.",
+    "renewBlocked": "Overdue books, and books another member has on hold, cannot be renewed."
+  },
+  "fines": {
+    "title": "Fines",
+    "perDay": "Late returns cost {{amount}} for each day overdue.",
+    "block": "Once your unpaid fines reach {{amount}}, you cannot borrow or place holds until you pay.",
+    "pay": "Pay fines at the librarian desk."
+  },
+  "holds": {
+    "title": "Holds",
+    "when": "You can only place a hold on a book with no copy available; holds are served first come, first served.",
+    "pickup_one": "When the book comes back, you have {{count}} day to pick it up at the desk. After that, the hold expires.",
+    "pickup_other": "When the book comes back, you have {{count}} days to pick it up at the desk. After that, the hold expires.",
+    "notify": "The library sends you a notification when the book is ready."
+  },
+  "hours": {
+    "title": "Opening hours"
+  }
+}
