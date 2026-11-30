@@ -1,6 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { formatDate, formatDateTime, formatMoney } from './format.js'
+import {
+  formatDate,
+  formatDateTime,
+  formatMoney,
+  libraryToday,
+} from './format.js'
+
+test('libraryToday is the Vietnam calendar day, not the UTC one', () => {
+  assert.equal(libraryToday(new Date('2026-11-28T18:30:00Z')), '2026-11-29')
+  assert.equal(libraryToday(new Date('2026-11-28T16:59:00Z')), '2026-11-28')
+})
 
 const IRREGULAR = new RegExp('[\u202f\u00a0]', 'g')
 const norm = (s) => s.replace(IRREGULAR, ' ')

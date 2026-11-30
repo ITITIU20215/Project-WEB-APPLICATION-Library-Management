@@ -8,6 +8,7 @@ import { reservationHandlers } from './reservations.js'
 import { reviewHandlers } from './reviews.js'
 import { searchHandlers } from './search.js'
 import { settingsHandlers } from './settings.js'
+import { userHandlers } from './users.js'
 import { wishlistHandlers } from './wishlist.js'
 
 // searchHandlers must precede catalogHandlers so /books/search is not read as /books/:id.
@@ -23,4 +24,5 @@ export const handlers = [
   ...reservationHandlers,
   ...fineHandlers,
   ...notificationHandlers,
+  ...userHandlers,
 ]

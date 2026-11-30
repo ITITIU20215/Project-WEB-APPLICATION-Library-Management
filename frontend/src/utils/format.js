@@ -54,6 +54,16 @@ function dateParts(value) {
   })
 }
 
+// Today's date (yyyy-MM-dd) in the library time zone.
+export function libraryToday(now = new Date()) {
+  const { year, month, day } = partsOf(now, {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  })
+  return `${year}-${month}-${day}`
+}
+
 export function formatDate(value, lang) {
   const { year, month, day } = dateParts(value)
   if (lang === 'vi') return `${day}/${month}/${year}`

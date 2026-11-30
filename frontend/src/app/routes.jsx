@@ -26,6 +26,12 @@ const MyReservationsPage = lazyPage(
 )
 const MyFinesPage = lazyPage(() => import('../pages/my/MyFinesPage.jsx'))
 const MyWishlistPage = lazyPage(() => import('../pages/my/MyWishlistPage.jsx'))
+const CheckoutPage = lazyPage(() => import('../pages/desk/CheckoutPage.jsx'))
+const ReturnPage = lazyPage(() => import('../pages/desk/ReturnPage.jsx'))
+const CopyLookupPage = lazyPage(
+  () => import('../pages/staff/CopyLookupPage.jsx'),
+)
+const HoldShelfPage = lazyPage(() => import('../pages/staff/HoldShelfPage.jsx'))
 const Placeholder = lazyPage(() => import('../pages/PlaceholderPage.jsx'))
 
 const page = (Page) => (
@@ -64,12 +70,12 @@ export const routes = [
       guarded('/my/fines', MyFinesPage),
       guarded('/my/wishlist', MyWishlistPage),
 
-      guarded('/desk/checkout', Placeholder),
-      guarded('/desk/return', Placeholder),
+      guarded('/desk/checkout', CheckoutPage),
+      guarded('/desk/return', ReturnPage),
 
       guarded('/staff', Placeholder),
-      guarded('/staff/copies/lookup', Placeholder),
-      guarded('/staff/reservations', Placeholder),
+      guarded('/staff/copies/lookup', CopyLookupPage),
+      guarded('/staff/reservations', HoldShelfPage),
       guarded('/staff/loans', Placeholder),
       guarded('/staff/books/new', Placeholder),
       guarded('/staff/books/:id/edit', Placeholder),

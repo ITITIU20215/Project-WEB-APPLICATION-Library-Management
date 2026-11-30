@@ -1,0 +1,131 @@
+.desk-barcode {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+.desk-hint {
+  margin: 0;
+  color: #5b6475;
+}
+
+/* Member picker */
+.member-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.member-card__name {
+  font-size: 16px;
+  font-weight: 600;
+}
+.member-card__email {
+  color: #5b6475;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.member-card__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  margin: 12px 0 0;
+}
+.member-card__stats dt {
+  color: #5b6475;
+  font-size: 12px;
+}
+.member-card__stats dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Copy preview */
+.copy-preview {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid #d5e5f1;
+  border-radius: 8px;
+}
+.copy-preview__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.copy-preview__title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.copy-preview__meta {
+  color: #5b6475;
+  font-size: 13px;
+}
+.copy-preview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Return result */
+.return-card {
+  padding: 14px 16px;
+  border: 1px solid;
+  border-radius: 8px;
+}
+.return-card__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+.return-card__meta {
+  margin-top: 2px;
+  color: #1f2340;
+  font-size: 13px;
+}
+.return-card__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 0;
+  font-weight: 600;
+  list-style: none;
+}
+
+/* Session list */
+.session-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.session-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid #d5e5f1;
+}
+.session-item:first-child {
+  border-top: 0;
+}
+.session-item__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 50%;
+}
+.session-item__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.session-item__title {
+  font-weight: 500;
+}
+.session-item__meta {
+  color: #5b6475;
+  font-size: 13px;
+}
