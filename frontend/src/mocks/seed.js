@@ -54,6 +54,54 @@ const SETTINGS = [
   ['hold.pickup.days', 3, 'INT', 1, 14, 'Days to pick up a ready hold'],
 ]
 
+// F13 entries for the seeded history: checkouts, returns, payments and the
+// second librarian's account, oldest first.
+function buildAuditLogs({ users, copies, loans, payments }) {
+  const admin = users.find((u) => u.role === 'ADMIN')
+  const barcodeOf = (loan) => copies.find((c) => c.id === loan.copyId).barcode
+  const entries = [
+    ...users
+      .filter((u) => u.email === 'librarian2@demo.local')
+      .map((u) => ({
+        actorId: admin.id,
+        action: 'USER_CREATED',
+        entityType: 'USER',
+        entityId: u.id,
+        details: { email: u.email, role: u.role },
+        createdAt: '2026-08-15T02:00:00.000Z',
+      })),
+    ...loans.map((l) => ({
+      actorId: l.issuedBy,
+      action: 'LOAN_CHECKOUT',
+      entityType: 'LOAN',
+      entityId: l.id,
+      details: { barcode: barcodeOf(l), memberId: l.memberId },
+      createdAt: l.checkoutAt,
+    })),
+    ...loans
+      .filter((l) => l.returnedAt)
+      .map((l) => ({
+        actorId: l.returnedTo,
+        action: 'LOAN_RETURN',
+        entityType: 'LOAN',
+        entityId: l.id,
+        details: { barcode: barcodeOf(l) },
+        createdAt: l.returnedAt,
+      })),
+    ...payments.map((p) => ({
+      actorId: p.receivedBy,
+      action: 'FINE_PAYMENT',
+      entityType: 'FINE',
+      entityId: p.fineId,
+      details: { amount: p.amount, method: p.method },
+      createdAt: p.createdAt,
+    })),
+  ]
+  return entries
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+    .map((e, i) => ({ id: i + 1, ...e }))
+}
+
 export function createSeed() {
   const rand = mulberry32(42)
   const pick = (list) => list[Math.floor(rand() * list.length)]
@@ -107,6 +155,6 @@ export function createSeed() {
     })),
     ...catalog,
     ...circulation,
-    auditLogs: [],
+    auditLogs: buildAuditLogs({ users, ...catalog, ...circulation }),
   }
 }

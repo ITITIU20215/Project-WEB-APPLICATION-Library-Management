@@ -13,12 +13,15 @@ export default function DataTable({
   rowClassName,
   emptyMessage,
   emptyAction,
+  expandable,
+  refreshKey,
 }) {
   const [searchParams, setSearchParams] = useSearchParams()
   const { page, size } = readPageParams(searchParams)
+  // refreshKey: change it to fetch the same page again (after an action).
   const { data, error, loading, reload } = useApi(
     () => fetchPage({ page, size, ...filters }),
-    [page, size, filters],
+    [page, size, filters, refreshKey],
   )
 
   if (error) return <ErrorState error={error} onRetry={reload} />
@@ -36,6 +39,7 @@ export default function DataTable({
         dataSource={rows}
         rowKey={rowKey}
         rowClassName={rowClassName}
+        expandable={expandable}
         loading={loading}
         pagination={false}
         scroll={{ x: 'max-content' }}

@@ -1,0 +1,49 @@
+{
+  "col": {
+    "time": "Time",
+    "actor": "By",
+    "action": "Action",
+    "record": "Record"
+  },
+  "system": "System",
+  "empty": "No history yet",
+  "noDetails": "No details",
+  "entity": {
+    "LOAN": "Loan #{{id}}",
+    "FINE": "Fine #{{id}}",
+    "USER": "User #{{id}}",
+    "SETTING": "Setting {{id}}",
+    "COPY": "Copy #{{id}}",
+    "BOOK": "Book #{{id}}",
+    "RESERVATION": "Hold #{{id}}"
+  },
+  "action": {
+    "LOAN_CHECKOUT": "Checkout",
+    "LOAN_RETURN": "Return",
+    "LOAN_RENEW": "Renewal",
+    "FINE_PAYMENT": "Fine payment",
+    "FINE_WAIVED": "Fine waived",
+    "USER_CREATED": "Account created",
+    "USER_ROLE_CHANGED": "Role changed",
+    "USER_STATUS_CHANGED": "Account status changed",
+    "SETTING_CHANGED": "Setting changed",
+    "COPY_STATUS_CHANGED": "Copy status changed",
+    "BOOK_DELETED": "Book deleted",
+    "HOLD_EXPIRED": "Hold expired"
+  },
+  "detail": {
+    "barcode": "Barcode",
+    "memberId": "Member ID",
+    "fineId": "Fine ID",
+    "dueDate": "Due date",
+    "renewCount": "Renewals",
+    "amount": "Amount",
+    "method": "Method",
+    "reason": "Reason",
+    "email": "Email",
+    "role": "Role",
+    "key": "Setting",
+    "from": "Before",
+    "to": "After"
+  }
+}

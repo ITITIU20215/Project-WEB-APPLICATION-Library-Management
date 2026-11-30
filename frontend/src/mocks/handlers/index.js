@@ -1,3 +1,4 @@
+import { auditHandlers } from './audit.js'
 import { authHandlers } from './auth.js'
 import { catalogHandlers } from './catalog.js'
 import { circulationHandlers } from './circulation.js'
@@ -25,4 +26,5 @@ export const handlers = [
   ...fineHandlers,
   ...notificationHandlers,
   ...userHandlers,
+  ...auditHandlers,
 ]

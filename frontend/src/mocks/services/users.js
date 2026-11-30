@@ -1,8 +1,20 @@
+import { nowIso } from '../clock.js'
 import { MockError } from '../errors.js'
 import { paginate } from '../paging.js'
-import { toUserResponse } from './auth.js'
+import { audit, nextIdIn } from './audit.js'
+import {
+  EMAIL_RE,
+  PASSWORD_RE,
+  fullNameError,
+  invalid,
+  phoneError,
+  toUserResponse,
+} from './auth.js'
 import { fold } from './catalog.js'
 import { outstanding } from './fines.js'
+
+const STAFF_ROLES = ['LIBRARIAN', 'ADMIN']
+const STATUSES = ['ACTIVE', 'DEACTIVATED']
 
 // F02: a Librarian works with members only; an Admin sees everyone.
 const isAdmin = (viewer) => viewer?.role === 'ADMIN'
@@ -39,6 +51,99 @@ export function requireVisibleUser(db, id, viewer) {
     throw new MockError(403, 'Access denied')
   }
   return user
+}
+
+// POST /users (Admin), F02 BR-1: staff only, must change the password.
+export function createStaff(db, body = {}, admin) {
+  const { fullName, phone, role, temporaryPassword } = body
+  const email = String(body.email ?? '')
+    .trim()
+    .toLowerCase()
+  const fieldErrors = [fullNameError(fullName), phoneError(phone)].filter(
+    Boolean,
+  )
+  if (!EMAIL_RE.test(email) || email.length > 255)
+    fieldErrors.push({
+      field: 'email',
+      message: 'must be a well-formed email address',
+    })
+  if (!temporaryPassword || !PASSWORD_RE.test(temporaryPassword))
+    fieldErrors.push({
+      field: 'temporaryPassword',
+      message: 'must be 8-72 characters with a letter and a digit',
+    })
+  if (role === 'MEMBER') {
+    throw new MockError(400, 'Members register themselves', {
+      code: 'MEMBER_SELF_REGISTER',
+    })
+  }
+  if (!STAFF_ROLES.includes(role))
+    fieldErrors.push({ field: 'role', message: 'must be LIBRARIAN or ADMIN' })
+  if (fieldErrors.length) throw invalid(fieldErrors)
+  if (db.users.some((u) => u.email === email)) {
+    throw new MockError(409, 'Email already registered', {
+      code: 'EMAIL_EXISTS',
+    })
+  }
+
+  const user = {
+    id: nextIdIn(db.users),
+    email,
+    fullName: String(fullName).trim(),
+    phone: phone || null,
+    role,
+    status: 'ACTIVE',
+    mustChangePassword: true,
+    createdAt: nowIso(),
+    password: temporaryPassword,
+  }
+  db.users.push(user)
+  audit(db, {
+    actorId: admin.id,
+    action: 'USER_CREATED',
+    entityType: 'USER',
+    entityId: user.id,
+    details: { email, role },
+  })
+  return toUserResponse(user)
+}
+
+const activeAdmins = (db) =>
+  db.users.filter((u) => u.role === 'ADMIN' && u.status === 'ACTIVE').length
+
+// PATCH /users/{id}/status, F02 BR-2..BR-5.
+export function changeStatus(db, id, status, viewer) {
+  const user = requireVisibleUser(db, id, viewer)
+  if (!STATUSES.includes(status)) {
+    throw invalid([
+      { field: 'status', message: 'must be ACTIVE or DEACTIVATED' },
+    ])
+  }
+  if (user.id === viewer.id) {
+    throw new MockError(403, 'You cannot change your own status', {
+      code: 'SELF_CHANGE',
+    })
+  }
+  if (user.status === status) return toUserResponse(user)
+  if (
+    status === 'DEACTIVATED' &&
+    user.role === 'ADMIN' &&
+    activeAdmins(db) <= 1
+  ) {
+    throw new MockError(409, 'The last active admin cannot be deactivated', {
+      code: 'LAST_ADMIN',
+    })
+  }
+  const from = user.status
+  user.status = status
+  audit(db, {
+    actorId: viewer.id,
+    action: 'USER_STATUS_CHANGED',
+    entityType: 'USER',
+    entityId: user.id,
+    details: { from, to: status },
+  })
+  return toUserResponse(user)
 }
 
 // UserDetailResponse = UserResponse + activeLoanCount, pendingReservationCount, outstandingFines.

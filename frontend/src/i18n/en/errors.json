@@ -36,5 +36,9 @@
   "FINE_NOT_FOUND": "Fine not found",
   "FINE_NOT_UNPAID": "This fine has already been settled",
   "PAYMENT_EXCEEDS_BALANCE": "The amount is more than what is owed",
-  "NOTIFICATION_NOT_FOUND": "Notification not found"
+  "NOTIFICATION_NOT_FOUND": "Notification not found",
+  "SELF_CHANGE": "You cannot change your own account",
+  "LAST_ADMIN": "The last active administrator cannot be deactivated",
+  "MEMBER_SELF_REGISTER": "Members register themselves; they are not created here",
+  "INVALID_DATE_RANGE": "The start date must not be after the end date"
 }

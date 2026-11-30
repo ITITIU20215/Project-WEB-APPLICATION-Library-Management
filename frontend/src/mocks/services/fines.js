@@ -121,7 +121,7 @@ export function waiveFine(db, { fineId, reason, adminId }) {
   fine.updatedAt = nowIso()
   audit(db, {
     actorId: adminId,
-    action: 'FINE_WAIVE',
+    action: 'FINE_WAIVED',
     entityType: 'FINE',
     entityId: fine.id,
     details: { reason: text },

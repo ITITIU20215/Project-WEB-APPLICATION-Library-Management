@@ -89,5 +89,5 @@ test('waiveFine sets WAIVED and stores the reason; reason is required', () => {
   assert.equal(fine.waiveReason, 'Sick leave')
   assert.equal(fine.waivedBy, admin.id)
   assert.equal(outstanding(db, fine.memberId), 0)
-  assert.equal(db.auditLogs.at(-1).action, 'FINE_WAIVE')
+  assert.equal(db.auditLogs.at(-1).action, 'FINE_WAIVED')
 })

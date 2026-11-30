@@ -36,5 +36,9 @@
   "FINE_NOT_FOUND": "Không tìm thấy khoản phạt",
   "FINE_NOT_UNPAID": "Khoản phạt này đã được xử lý",
   "PAYMENT_EXCEEDS_BALANCE": "Số tiền vượt quá số còn nợ",
-  "NOTIFICATION_NOT_FOUND": "Không tìm thấy thông báo"
+  "NOTIFICATION_NOT_FOUND": "Không tìm thấy thông báo",
+  "SELF_CHANGE": "Bạn không thể tự thay đổi tài khoản của chính mình",
+  "LAST_ADMIN": "Không thể khóa quản trị viên cuối cùng còn hoạt động",
+  "MEMBER_SELF_REGISTER": "Bạn đọc tự đăng ký tài khoản, không tạo ở đây",
+  "INVALID_DATE_RANGE": "Ngày bắt đầu không được sau ngày kết thúc"
 }

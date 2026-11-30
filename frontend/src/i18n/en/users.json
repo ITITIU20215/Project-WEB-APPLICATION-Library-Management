@@ -1,0 +1,67 @@
+{
+  "list": {
+    "subtitle": "Find members by name, email or phone",
+    "subtitleAdmin": "Every account: members and staff",
+    "search": "Name, email or phone",
+    "filterRole": "All roles",
+    "filterStatus": "All statuses",
+    "empty": "No users match these filters"
+  },
+  "col": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "role": "Role",
+    "status": "Status",
+    "created": "Created"
+  },
+  "detail": {
+    "loans": "On loan",
+    "holds": "Open holds",
+    "fines": "Unpaid fines",
+    "tab": {
+      "profile": "Profile",
+      "loans": "Loans",
+      "holds": "Holds",
+      "fines": "Fines",
+      "history": "History"
+    },
+    "mustChangePassword": "Must change the temporary password at next login",
+    "self": "This is your account",
+    "deactivate": "Deactivate account",
+    "reactivate": "Reactivate account",
+    "deactivateTitle": "Deactivate {{name}}'s account?",
+    "deactivateBody": "They will no longer be able to log in or borrow. Their records stay.",
+    "deactivateLoans_one": "They still have {{count}} book on loan. The loan stays open until it is returned.",
+    "deactivateLoans_other": "They still have {{count}} books on loan. The loans stay open until they are returned.",
+    "reactivateTitle": "Reactivate {{name}}'s account?",
+    "reactivateBody": "They will be able to log in and borrow again.",
+    "deactivated": "Deactivated {{name}}'s account",
+    "reactivated": "Reactivated {{name}}'s account",
+    "empty": {
+      "loans": "No loans yet",
+      "holds": "No holds yet",
+      "fines": "No fines"
+    }
+  },
+  "create": {
+    "subtitle": "The new account must change its password at first login",
+    "account": "Account details",
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "role": "Role",
+    "roleHint": {
+      "LIBRARIAN": "Desk, books, members and fines",
+      "ADMIN": "Everything, plus staff, settings and the audit log"
+    },
+    "password": "Temporary password",
+    "passwordHelp": "At least 8 characters with a letter and a digit. Hand it to the person directly.",
+    "submit": "Create account",
+    "created": "Created the account for {{name}}",
+    "required": "Please fill in this field",
+    "invalidEmail": "Enter a valid email",
+    "invalidPhone": "Digits, + and spaces only (8–20 characters)",
+    "invalidPassword": "At least 8 characters with a letter and a digit"
+  }
+}

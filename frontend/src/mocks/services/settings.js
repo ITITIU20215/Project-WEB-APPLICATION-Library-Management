@@ -36,10 +36,10 @@ export function updateSetting(db, key, value, user = null) {
   s.updatedBy = user ? { id: user.id, fullName: user.fullName } : null
   audit(db, {
     actorId: user?.id ?? null,
-    action: 'SETTING_UPDATE',
+    action: 'SETTING_CHANGED',
     entityType: 'SETTING',
     entityId: key,
-    details: { from: previous, to: num },
+    details: { key, from: String(previous), to: String(num) },
   })
   return toResponse(s)
 }

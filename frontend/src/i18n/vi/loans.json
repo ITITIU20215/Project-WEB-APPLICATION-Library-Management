@@ -40,5 +40,18 @@
   "empty": {
     "current": "Bạn chưa mượn sách nào",
     "history": "Chưa có sách nào đã trả"
+  },
+  "staff": {
+    "title": "Phiếu mượn",
+    "subtitle": "Tất cả phiếu mượn, lọc theo trạng thái và bạn đọc",
+    "filter": {
+      "status": "Mọi trạng thái",
+      "overdue": "Chỉ phiếu quá hạn",
+      "member": "Lọc theo bạn đọc"
+    },
+    "col": {
+      "member": "Bạn đọc"
+    },
+    "empty": "Không có phiếu mượn nào khớp bộ lọc"
   }
 }

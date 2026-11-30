@@ -1,6 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readPageParams, writePageParams } from './pageParams.js'
+import {
+  readFilters,
+  readPageParams,
+  writeFilterParam,
+  writePageParams,
+} from './pageParams.js'
 
 test('reads page and size', () => {
   assert.deepEqual(readPageParams(new URLSearchParams('?page=2&size=50')), {
@@ -33,4 +38,33 @@ test('write keeps other params', () => {
   assert.equal(next.get('tab'), 'x')
   assert.equal(next.get('page'), '3')
   assert.equal(next.get('size'), '50')
+})
+
+test('a filter change goes back to the first page', () => {
+  const next = writeFilterParam(
+    new URLSearchParams('?status=ACTIVE&page=3&size=50'),
+    'memberId',
+    7,
+  )
+  assert.equal(next.toString(), 'status=ACTIVE&size=50&memberId=7')
+  const cleared = writeFilterParam(next, 'status', null)
+  assert.equal(cleared.has('status'), false)
+  assert.equal(
+    writeFilterParam(cleared, 'overdue', false).has('overdue'),
+    false,
+  )
+})
+
+test('readFilters keeps only valid values', () => {
+  const sp = new URLSearchParams(
+    '?status=UNPAID&q=%20%20&memberId=abc&bookId=4&overdue=true&x=1',
+  )
+  assert.deepEqual(
+    readFilters(sp, {
+      strings: ['status', 'q'],
+      ids: ['memberId', 'bookId'],
+      flags: ['overdue'],
+    }),
+    { status: 'UNPAID', bookId: 4, overdue: true },
+  )
 })
