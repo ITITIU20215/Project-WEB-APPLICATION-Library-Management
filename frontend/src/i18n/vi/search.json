@@ -1,0 +1,38 @@
+{
+  "title": "Tìm sách",
+  "subtitle": "Tra cứu theo tên sách, tác giả hoặc ISBN",
+  "placeholder": "Nhập tên sách, tác giả hoặc ISBN",
+  "filters": {
+    "title": "Bộ lọc",
+    "open": "Bộ lọc",
+    "category": "Thể loại",
+    "allCategories": "Tất cả thể loại",
+    "language": "Ngôn ngữ",
+    "anyLanguage": "Tất cả",
+    "year": "Năm xuất bản",
+    "yearFrom": "Từ năm",
+    "yearTo": "Đến năm",
+    "available": "Chỉ sách còn bản",
+    "clear": "Xóa bộ lọc",
+    "clearSearch": "Xóa từ khóa",
+    "showResults": "Xem kết quả"
+  },
+  "language": {
+    "vi": "Tiếng Việt",
+    "en": "Tiếng Anh"
+  },
+  "sort": {
+    "label": "Sắp xếp",
+    "relevance": "Phù hợp nhất",
+    "title": "Tên sách (A–Z)",
+    "year": "Năm xuất bản mới nhất",
+    "popular": "Mượn nhiều nhất",
+    "newest": "Mới nhập về"
+  },
+  "results": {
+    "count_one": "Tìm thấy {{count}} sách",
+    "count_other": "Tìm thấy {{count}} sách",
+    "empty": "Không tìm thấy sách nào",
+    "emptyHint": "Thử từ khóa khác hoặc xóa bớt bộ lọc."
+  }
+}

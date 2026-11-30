@@ -17,6 +17,8 @@ export const tokens = {
   line: '#D5E5F1',
   text: '#1F2340',
   muted: '#5B6475',
+  // Book cover blocks (white initials), one per category in turn.
+  cover: ['#2E3191', '#0E6E96', '#166534', '#92400E', '#9F1239'],
   status: {
     success: { bg: '#DCFCE7', fg: '#166534' },
     warning: { bg: '#FEF3C7', fg: '#92400E' },

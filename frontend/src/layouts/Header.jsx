@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import logo from '../assets/hcmiu-logo.svg'
 import { useAuth } from '../context/AuthContext.jsx'
+import NotificationBell from '../features/notifications/NotificationBell.jsx'
 import { useLanguage } from '../i18n/useLanguage.js'
 import { tokens } from '../theme/tokens.js'
 
@@ -105,9 +106,13 @@ export default function Header({ onToggleMenu }) {
         />
         <BrandBlock />
       </div>
-      <Space className="app-header__right" size={12}>
+      <Space className="app-header__right" size={isMobile ? 6 : 12}>
         <LanguageSwitch />
-        {role === 'MEMBER' && <span className="app-header__bell-slot" />}
+        {role === 'MEMBER' && (
+          <span className="app-header__bell-slot">
+            <NotificationBell />
+          </span>
+        )}
         {user ? (
           <Dropdown
             menu={{ items: menuItems, onClick: onMenuClick }}

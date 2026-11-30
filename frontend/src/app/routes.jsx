@@ -15,6 +15,17 @@ const AccountPage = lazyPage(() => import('../pages/auth/AccountPage.jsx'))
 const ChangePasswordPage = lazyPage(
   () => import('../pages/auth/ChangePasswordPage.jsx'),
 )
+const SearchPage = lazyPage(() => import('../pages/search/SearchPage.jsx'))
+const BookDetailPage = lazyPage(
+  () => import('../pages/books/BookDetailPage.jsx'),
+)
+const RulesPage = lazyPage(() => import('../pages/RulesPage.jsx'))
+const MyLoansPage = lazyPage(() => import('../pages/my/MyLoansPage.jsx'))
+const MyReservationsPage = lazyPage(
+  () => import('../pages/my/MyReservationsPage.jsx'),
+)
+const MyFinesPage = lazyPage(() => import('../pages/my/MyFinesPage.jsx'))
+const MyWishlistPage = lazyPage(() => import('../pages/my/MyWishlistPage.jsx'))
 const Placeholder = lazyPage(() => import('../pages/PlaceholderPage.jsx'))
 
 const page = (Page) => (
@@ -39,19 +50,19 @@ export const routes = [
   {
     element: <AppLayout />,
     children: [
-      open('/', Placeholder),
-      open('/search', Placeholder),
-      open('/categories/:id', Placeholder),
-      open('/books/:id', Placeholder),
-      open('/rules', Placeholder),
+      open('/', SearchPage),
+      open('/search', SearchPage),
+      open('/categories/:id', SearchPage),
+      open('/books/:id', BookDetailPage),
+      open('/rules', RulesPage),
 
       guarded('/account', AccountPage),
       guarded('/account/password', ChangePasswordPage),
 
-      guarded('/my/loans', Placeholder),
-      guarded('/my/reservations', Placeholder),
-      guarded('/my/fines', Placeholder),
-      guarded('/my/wishlist', Placeholder),
+      guarded('/my/loans', MyLoansPage),
+      guarded('/my/reservations', MyReservationsPage),
+      guarded('/my/fines', MyFinesPage),
+      guarded('/my/wishlist', MyWishlistPage),
 
       guarded('/desk/checkout', Placeholder),
       guarded('/desk/return', Placeholder),

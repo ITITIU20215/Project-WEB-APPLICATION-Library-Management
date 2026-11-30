@@ -1,4 +1,6 @@
 import { nowIso } from './clock.js'
+import { buildCatalog } from './seed/catalog.js'
+import { buildCirculation } from './seed/history.js'
 
 function mulberry32(seed) {
   let a = seed
@@ -83,6 +85,14 @@ export function createSeed() {
     )
   }
 
+  const catalog = buildCatalog(rand, createdAt)
+  const circulation = buildCirculation({
+    rand,
+    users,
+    books: catalog.books,
+    copies: catalog.copies,
+  })
+
   return {
     users,
     settings: SETTINGS.map(([key, value, type, min, max, description]) => ({
@@ -95,18 +105,8 @@ export function createSeed() {
       updatedAt: createdAt,
       updatedBy: null,
     })),
-    books: [],
-    authors: [],
-    categories: [],
-    publishers: [],
-    copies: [],
-    loans: [],
-    reservations: [],
-    fines: [],
-    payments: [],
-    notifications: [],
-    reviews: [],
-    wishlist: [],
+    ...catalog,
+    ...circulation,
     auditLogs: [],
   }
 }

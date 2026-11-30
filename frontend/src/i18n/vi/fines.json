@@ -1,0 +1,24 @@
+{
+  "title": "Tiền phạt",
+  "subtitle": "Các khoản phạt trả sách trễ và lịch sử thanh toán",
+  "balance": "Số tiền bạn đang nợ",
+  "balanceHint": "Bị khóa mượn khi nợ từ {{amount}}. Thanh toán tại quầy thủ thư.",
+  "noBalance": "Bạn không còn khoản phạt nào chưa trả",
+  "blocked": "Đang bị khóa mượn",
+  "blockedHint": "Tiền phạt chưa trả ({{outstanding}}) đã đạt hạn mức {{threshold}}. Bạn không mượn hay đặt giữ được sách cho đến khi thanh toán tại quầy.",
+  "list": "Các khoản phạt",
+  "daysOverdue_one": "Trễ {{count}} ngày",
+  "daysOverdue_other": "Trễ {{count}} ngày",
+  "dueReturned": "Hạn trả {{due}} · Đã trả {{returned}}",
+  "amount": "Số tiền",
+  "paid": "Đã trả",
+  "outstanding": "Còn nợ",
+  "payments": "Lịch sử thanh toán",
+  "noPayments": "Chưa có khoản thanh toán nào",
+  "waived": "Đã miễn: {{reason}}",
+  "method": {
+    "CASH": "Tiền mặt",
+    "TRANSFER": "Chuyển khoản"
+  },
+  "empty": "Bạn chưa có khoản phạt nào"
+}

@@ -1,0 +1,194 @@
+.book-cover {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  object-fit: cover;
+  user-select: none;
+}
+
+/* Result card: the title link stretches over the whole card. */
+.book-card {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  min-width: 0;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #d5e5f1;
+  border-radius: 8px;
+  transition: background-color 150ms;
+}
+.book-card:hover {
+  background: #eaf4fb;
+}
+.book-card:focus-within {
+  outline: 2px solid #1c9acc;
+  outline-offset: 2px;
+}
+.book-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.book-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #1f2340;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.book-card__title:hover {
+  color: #0e7aa6;
+}
+.book-card__title:focus-visible {
+  outline: none;
+}
+.book-card__title::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.book-card__meta,
+.book-card__shelf {
+  overflow: hidden;
+  color: #5b6475;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.book-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+.book-card__rating {
+  color: #5b6475;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.book-card__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Book detail */
+.book-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.book-status__meta {
+  color: #5b6475;
+  font-size: 13px;
+}
+.book-status__hint {
+  margin: 0;
+  color: #5b6475;
+  font-size: 12.5px;
+}
+.book-description {
+  margin: 0;
+  white-space: pre-line;
+}
+.book-isbn {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+.hold-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e40af;
+  font-weight: 500;
+}
+.hold-status:hover {
+  color: #1e40af;
+  text-decoration: underline;
+}
+.hold-status--ready {
+  background: #dcfce7;
+  color: #166534;
+}
+.hold-status--ready:hover {
+  color: #166534;
+}
+
+/* Reviews */
+.review-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: #5b6475;
+  font-size: 13px;
+}
+.review-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.review-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #d5e5f1;
+}
+.review-item:first-child {
+  border-top: 0;
+}
+.review-item__body {
+  flex: 1;
+  min-width: 0;
+}
+.review-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.review-item__name {
+  font-weight: 600;
+}
+.review-item__date {
+  color: #5b6475;
+  font-size: 12.5px;
+}
+.review-item__comment {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.review-mine {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #eaf4fb;
+}
+.review-mine__title {
+  margin-bottom: 8px;
+  color: #5b6475;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Quy định thư viện",
+  "subtitle": "Áp dụng cho mọi bạn đọc. Các mức dưới đây do thư viện cài đặt và có thể thay đổi.",
+  "loans": {
+    "title": "Mượn sách",
+    "limit_one": "Bạn được mượn tối đa {{count}} cuốn cùng lúc.",
+    "limit_other": "Bạn được mượn tối đa {{count}} cuốn cùng lúc.",
+    "period_one": "Mỗi lần mượn kéo dài {{count}} ngày.",
+    "period_other": "Mỗi lần mượn kéo dài {{count}} ngày.",
+    "renewals_one": "Mỗi cuốn được gia hạn tối đa {{count}} lần; hạn trả mới tính từ ngày gia hạn.",
+    "renewals_other": "Mỗi cuốn được gia hạn tối đa {{count}} lần; hạn trả mới tính từ ngày gia hạn.",
+    "noRenewals": "Sách mượn không được gia hạn.",
+    "renewBlocked": "Không gia hạn được sách đã quá hạn hoặc đang có bạn đọc khác đặt giữ."
+  },
+  "fines": {
+    "title": "Tiền phạt",
+    "perDay": "Trả sách trễ bị phạt {{amount}} cho mỗi ngày quá hạn.",
+    "block": "Khi tiền phạt chưa thanh toán từ {{amount}} trở lên, bạn tạm thời không mượn hoặc đặt giữ được sách.",
+    "pay": "Thanh toán tiền phạt tại quầy thủ thư."
+  },
+  "holds": {
+    "title": "Đặt giữ",
+    "when": "Bạn chỉ đặt giữ được sách đang hết bản; người đặt trước được nhận trước.",
+    "pickup_one": "Khi sách về, bạn có {{count}} ngày để đến quầy nhận. Quá thời hạn, lượt giữ hết hiệu lực.",
+    "pickup_other": "Khi sách về, bạn có {{count}} ngày để đến quầy nhận. Quá thời hạn, lượt giữ hết hiệu lực.",
+    "notify": "Thư viện gửi thông báo khi sách sẵn sàng."
+  },
+  "hours": {
+    "title": "Giờ mở cửa"
+  }
+}

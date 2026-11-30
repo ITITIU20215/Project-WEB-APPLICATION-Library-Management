@@ -5,6 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   height: 60px;
   padding: 0 16px;
   line-height: normal;
@@ -34,11 +35,14 @@
 }
 .app-header__name {
   min-width: 0;
+  overflow: hidden;
   line-height: 1.2;
 }
 .app-header__title {
+  overflow: hidden;
   font-weight: 700;
   color: #2e3191;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 .app-header__subtitle {

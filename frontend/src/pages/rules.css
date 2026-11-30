@@ -1,0 +1,15 @@
+.rules-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+}
+.rules-list li::marker {
+  color: #2e3191;
+}

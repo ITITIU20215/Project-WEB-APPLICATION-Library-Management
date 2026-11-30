@@ -1,0 +1,15 @@
+{
+  "bell": "Notifications",
+  "bellUnread_one": "Notifications, {{count}} unread",
+  "bellUnread_other": "Notifications, {{count}} unread",
+  "title": "Notifications",
+  "markAllRead": "Mark all as read",
+  "empty": "You have no notifications",
+  "unread": "Unread",
+  "type": {
+    "DUE_SOON": "“{{title}}” is due soon ({{date}})",
+    "OVERDUE": "“{{title}}” has been overdue since {{date}}",
+    "HOLD_READY": "“{{title}}” is ready — pick it up by {{date}}",
+    "other": "You have a new notification"
+  }
+}

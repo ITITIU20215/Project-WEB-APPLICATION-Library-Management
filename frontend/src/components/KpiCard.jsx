@@ -2,8 +2,15 @@ import { Card, Progress, Statistic } from 'antd'
 import { Link } from 'react-router'
 import { tokens } from '../theme/tokens.js'
 
+// progress = { value, max, warnAt? }: amber from warnAt, red once max is reached.
 export default function KpiCard({ label, value, hint, progress, to }) {
+  const full = progress != null && progress.value >= progress.max
   const warn = progress?.warnAt != null && progress.value >= progress.warnAt
+  const stroke = full
+    ? tokens.status.danger.fg
+    : warn
+      ? tokens.status.warning.fg
+      : tokens.primary
   const body = (
     <Card size="small" hoverable={Boolean(to)} style={{ height: '100%' }}>
       <Statistic
@@ -25,7 +32,7 @@ export default function KpiCard({ label, value, hint, progress, to }) {
           percent={Math.min(100, (progress.value / progress.max) * 100)}
           showInfo={false}
           size="small"
-          strokeColor={warn ? tokens.status.danger.fg : tokens.primary}
+          strokeColor={stroke}
         />
       )}
       {hint && (
