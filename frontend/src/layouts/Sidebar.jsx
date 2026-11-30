@@ -30,7 +30,7 @@ import { useTranslation } from 'react-i18next'
 import { useAuth } from '../context/AuthContext.jsx'
 import { tokens } from '../theme/tokens.js'
 import { menuFor, selectedPath } from './menu.js'
-import { useMenuBadges } from './useMenuBadges.js'
+import { useMenuBadges } from '../features/notifications/useMenuBadges.js'
 
 const ICONS = {
   AuditOutlined,

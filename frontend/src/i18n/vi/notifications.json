@@ -1,0 +1,15 @@
+{
+  "bell": "Thông báo",
+  "bellUnread_one": "Thông báo, {{count}} chưa đọc",
+  "bellUnread_other": "Thông báo, {{count}} chưa đọc",
+  "title": "Thông báo",
+  "markAllRead": "Đánh dấu đã đọc tất cả",
+  "empty": "Bạn chưa có thông báo nào",
+  "unread": "Chưa đọc",
+  "type": {
+    "DUE_SOON": "“{{title}}” sắp đến hạn trả ({{date}})",
+    "OVERDUE": "“{{title}}” đã quá hạn trả từ {{date}}",
+    "HOLD_READY": "“{{title}}” đã sẵn sàng, mời bạn đến nhận trước {{date}}",
+    "other": "Bạn có một thông báo mới"
+  }
+}

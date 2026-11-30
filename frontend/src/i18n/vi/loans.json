@@ -1,0 +1,44 @@
+{
+  "title": "Sách đang mượn",
+  "subtitle": "Theo dõi hạn trả và gia hạn sách của bạn",
+  "kpi": {
+    "loans": "Đang mượn",
+    "loansHint": "Tối đa {{max}} cuốn cùng lúc",
+    "fines": "Tiền phạt chưa trả",
+    "finesHint": "Bị khóa mượn từ {{amount}}",
+    "holds": "Đặt giữ",
+    "holdsReady_one": "{{count}} cuốn đang chờ bạn nhận",
+    "holdsReady_other": "{{count}} cuốn đang chờ bạn nhận",
+    "holdsNone": "Chưa có sách nào sẵn sàng nhận"
+  },
+  "overdueAlert_one": "Bạn có {{count}} cuốn sách quá hạn. Hãy trả sớm để không phát sinh thêm tiền phạt.",
+  "overdueAlert_other": "Bạn có {{count}} cuốn sách quá hạn. Hãy trả sớm để không phát sinh thêm tiền phạt.",
+  "tab": {
+    "current": "Đang mượn",
+    "history": "Lịch sử"
+  },
+  "col": {
+    "book": "Sách",
+    "checkout": "Ngày mượn",
+    "due": "Hạn trả",
+    "returned": "Ngày trả",
+    "renewals": "Đã gia hạn",
+    "status": "Trạng thái",
+    "actions": "Thao tác"
+  },
+  "daysOverdue_one": "Quá hạn {{count}} ngày",
+  "daysOverdue_other": "Quá hạn {{count}} ngày",
+  "renewals": "{{count}}/{{max}} lần",
+  "renew": "Gia hạn",
+  "renewed": "Đã gia hạn. Hạn trả mới: {{date}}",
+  "renewBlocked": {
+    "overdue": "Sách đã quá hạn, hãy trả sách",
+    "limit": "Đã gia hạn tối đa",
+    "fines": "Đang bị khóa vì tiền phạt",
+    "reserved": "Có bạn đọc khác đang đặt giữ"
+  },
+  "empty": {
+    "current": "Bạn chưa mượn sách nào",
+    "history": "Chưa có sách nào đã trả"
+  }
+}

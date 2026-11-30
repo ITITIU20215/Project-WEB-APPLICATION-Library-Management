@@ -1,0 +1,21 @@
+{
+  "title": "Đặt giữ",
+  "subtitle": "Sách bạn đang chờ và sách đã sẵn sàng để nhận",
+  "tab": {
+    "open": "Đang mở",
+    "past": "Đã xong"
+  },
+  "readyUntil": "Sẵn sàng nhận đến {{date}}",
+  "copyBarcode": "Mã bản sao",
+  "readyHint": "Mang thẻ sinh viên đến quầy thủ thư để nhận sách.",
+  "position": "Vị trí {{position}} trong hàng chờ",
+  "placedOn": "Đặt ngày {{date}}",
+  "cancel": "Hủy đặt giữ",
+  "cancelConfirm": "Hủy đặt giữ “{{title}}”?",
+  "cancelReady": "Sách đã được giữ cho bạn. Nếu hủy, sách sẽ chuyển cho người kế tiếp.",
+  "cancelled": "Đã hủy đặt giữ",
+  "empty": {
+    "open": "Bạn chưa đặt giữ cuốn sách nào",
+    "past": "Chưa có lượt đặt giữ nào kết thúc"
+  }
+}

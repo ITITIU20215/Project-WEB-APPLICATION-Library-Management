@@ -86,6 +86,30 @@ test('fines: member 20 000 UNPAID, blocked 60 000 UNPAID', () => {
   assert.equal(sum('blocked@demo.local'), 60000)
 })
 
+test('member has one PAID fine with a full CASH payment', () => {
+  const member = user('member@demo.local')
+  const paid = seed.fines.filter(
+    (f) => f.memberId === member.id && f.status === 'PAID',
+  )
+  assert.equal(paid.length, 1)
+  const payments = seed.payments.filter((p) => p.fineId === paid[0].id)
+  assert.equal(payments.length, 1)
+  assert.equal(payments[0].amount, paid[0].amount)
+  assert.equal(payments[0].method, 'CASH')
+})
+
+test('member has 2 unread notifications: OVERDUE (IU-003388) and DUE_SOON', () => {
+  const member = user('member@demo.local')
+  const mine = seed.notifications.filter((n) => n.userId === member.id)
+  const unread = mine.filter((n) => !n.read)
+  assert.deepEqual(unread.map((n) => n.type).sort(), ['DUE_SOON', 'OVERDUE'])
+  const overdue = unread.find((n) => n.type === 'OVERDUE')
+  const loan = seed.loans.find((l) => l.id === overdue.loanId)
+  assert.equal(loan.copyId, copy('IU-003388').id)
+  assert.equal(overdue.params.bookTitle.length > 0, true)
+  assert.equal(mine.length - unread.length, 1)
+})
+
 test('history spreads returned loans across 2026-11-01..2026-11-28', () => {
   const perDay = {}
   for (const l of seed.loans) {

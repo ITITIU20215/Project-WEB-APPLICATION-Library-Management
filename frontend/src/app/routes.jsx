@@ -20,6 +20,12 @@ const BookDetailPage = lazyPage(
   () => import('../pages/books/BookDetailPage.jsx'),
 )
 const RulesPage = lazyPage(() => import('../pages/RulesPage.jsx'))
+const MyLoansPage = lazyPage(() => import('../pages/my/MyLoansPage.jsx'))
+const MyReservationsPage = lazyPage(
+  () => import('../pages/my/MyReservationsPage.jsx'),
+)
+const MyFinesPage = lazyPage(() => import('../pages/my/MyFinesPage.jsx'))
+const MyWishlistPage = lazyPage(() => import('../pages/my/MyWishlistPage.jsx'))
 const Placeholder = lazyPage(() => import('../pages/PlaceholderPage.jsx'))
 
 const page = (Page) => (
@@ -53,10 +59,10 @@ export const routes = [
       guarded('/account', AccountPage),
       guarded('/account/password', ChangePasswordPage),
 
-      guarded('/my/loans', Placeholder),
-      guarded('/my/reservations', Placeholder),
-      guarded('/my/fines', Placeholder),
-      guarded('/my/wishlist', Placeholder),
+      guarded('/my/loans', MyLoansPage),
+      guarded('/my/reservations', MyReservationsPage),
+      guarded('/my/fines', MyFinesPage),
+      guarded('/my/wishlist', MyWishlistPage),
 
       guarded('/desk/checkout', Placeholder),
       guarded('/desk/return', Placeholder),

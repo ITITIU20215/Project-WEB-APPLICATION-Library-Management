@@ -23,13 +23,16 @@ const HISTORY_TO = '2026-11-28'
 
 const pad = (n) => String(n).padStart(2, '0')
 
-// Mutates `copies` (statuses) and returns loans, reservations, fines, reviews, wishlist.
+// Mutates `copies` (statuses) and returns loans, reservations, fines,
+// payments, reviews, wishlist and notifications.
 export function buildCirculation({ rand, users, books, copies }) {
   const loans = []
   const reservations = []
   const fines = []
   const reviews = []
   const wishlist = []
+  const payments = []
+  const notifications = []
 
   const user = (email) => users.find((u) => u.email === email)
   const book = (title) => books.find((b) => b.title === title)
@@ -149,7 +152,7 @@ export function buildCirculation({ rand, users, books, copies }) {
     addFine(loan, who)
     return loan
   }
-  returnedFined(
+  const lateLoan = returnedFined(
     'Clean Architecture',
     member,
     '2026-10-20',
@@ -181,6 +184,48 @@ export function buildCirculation({ rand, users, books, copies }) {
       returnedDate: '2026-11-12',
     },
   )
+
+  // A fine the member already paid in full, for the payment history.
+  const paidLoan = returnedFined(
+    'University Physics',
+    member,
+    '2026-09-15',
+    '2026-09-29',
+    '2026-10-02',
+  )
+  const paidFine = fines.at(-1)
+  paidFine.status = 'PAID'
+  paidFine.updatedAt = paidLoan.returnedAt
+  payments.push({
+    id: payments.length + 1,
+    fineId: paidFine.id,
+    amount: paidFine.amount,
+    method: 'CASH',
+    receivedBy: staff.id,
+    createdAt: paidLoan.returnedAt,
+  })
+
+  // Member notifications (F11): two unread, one read.
+  const activeLoanOf = (barcode) =>
+    loans.find((l) => l.copyId === copy(barcode).id && l.status === 'ACTIVE')
+  const notifyMember = (type, loan, createdDate, read) => {
+    const title = books.find(
+      (b) => b.id === copies.find((c) => c.id === loan.copyId).bookId,
+    ).title
+    notifications.push({
+      id: notifications.length + 1,
+      userId: member.id,
+      type,
+      params: { loanId: loan.id, bookTitle: title, dueDate: loan.dueDate },
+      loanId: loan.id,
+      reservationId: null,
+      read,
+      createdAt: timeOf(createdDate),
+    })
+  }
+  notifyMember('OVERDUE', lateLoan, '2026-11-04', true)
+  notifyMember('OVERDUE', activeLoanOf('IU-003388'), '2026-11-23', false)
+  notifyMember('DUE_SOON', activeLoanOf('IU-004512'), '2026-11-27', false)
 
   // A few more active loans for other members, two of them overdue.
   const pool = () =>
@@ -284,5 +329,13 @@ export function buildCirculation({ rand, users, books, copies }) {
   wish(other(0), 'Design Patterns', '2026-11-11')
   wish(other(1), 'Campbell Biology', '2026-11-14')
 
-  return { loans, reservations, fines, reviews, wishlist }
+  return {
+    loans,
+    reservations,
+    fines,
+    payments,
+    reviews,
+    wishlist,
+    notifications,
+  }
 }

@@ -1,0 +1,24 @@
+{
+  "title": "My fines",
+  "subtitle": "Late-return fines and your payment history",
+  "balance": "You owe",
+  "balanceHint": "Borrowing is blocked from {{amount}}. Pay at the librarian desk.",
+  "noBalance": "You have no unpaid fines",
+  "blocked": "Borrowing blocked",
+  "blockedHint": "Your unpaid fines ({{outstanding}}) have reached the limit of {{threshold}}. You cannot borrow or place holds until you pay at the desk.",
+  "list": "Fines",
+  "daysOverdue_one": "{{count}} day late",
+  "daysOverdue_other": "{{count}} days late",
+  "dueReturned": "Due {{due}} · Returned {{returned}}",
+  "amount": "Amount",
+  "paid": "Paid",
+  "outstanding": "Outstanding",
+  "payments": "Payment history",
+  "noPayments": "No payments yet",
+  "waived": "Waived: {{reason}}",
+  "method": {
+    "CASH": "Cash",
+    "TRANSFER": "Bank transfer"
+  },
+  "empty": "You have no fines"
+}

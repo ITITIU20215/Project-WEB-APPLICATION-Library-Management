@@ -107,9 +107,6 @@ export function createSeed() {
     })),
     ...catalog,
     ...circulation,
-    fines: circulation.fines,
-    payments: [],
-    notifications: [],
     auditLogs: [],
   }
 }

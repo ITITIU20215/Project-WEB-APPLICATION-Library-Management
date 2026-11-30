@@ -1,0 +1,21 @@
+{
+  "title": "My holds",
+  "subtitle": "Books you are waiting for and books ready to pick up",
+  "tab": {
+    "open": "Open",
+    "past": "Past"
+  },
+  "readyUntil": "Ready for pickup until {{date}}",
+  "copyBarcode": "Copy barcode",
+  "readyHint": "Bring your student card to the librarian desk to pick it up.",
+  "position": "Position {{position}} in the queue",
+  "placedOn": "Placed on {{date}}",
+  "cancel": "Cancel hold",
+  "cancelConfirm": "Cancel your hold on “{{title}}”?",
+  "cancelReady": "This copy is being kept for you. If you cancel, it goes to the next member in line.",
+  "cancelled": "Hold cancelled",
+  "empty": {
+    "open": "You have no holds",
+    "past": "No finished holds yet"
+  }
+}

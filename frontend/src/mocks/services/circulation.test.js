@@ -127,8 +127,10 @@ test('returning IU-000402 readies the member hold for 3 days and notifies them',
   assert.equal(reservation.expiresAt, '2026-12-02')
   assert.equal(reservation.copyId, copy(db, 'IU-000402').id)
   assert.equal(copy(db, 'IU-000402').status, 'ON_HOLD')
-  const note = db.notifications.find((n) => n.userId === member.id)
-  assert.equal(note.type, 'HOLD_READY')
+  const note = db.notifications.find(
+    (n) => n.userId === member.id && n.type === 'HOLD_READY',
+  )
+  assert.equal(note.reservationId, reservation.id)
   assert.equal(note.read, false)
 })
 

@@ -1,0 +1,44 @@
+{
+  "title": "My loans",
+  "subtitle": "Track due dates and renew your books",
+  "kpi": {
+    "loans": "On loan",
+    "loansHint": "Up to {{max}} at a time",
+    "fines": "Unpaid fines",
+    "finesHint": "Borrowing is blocked from {{amount}}",
+    "holds": "Holds",
+    "holdsReady_one": "{{count}} book ready for pickup",
+    "holdsReady_other": "{{count}} books ready for pickup",
+    "holdsNone": "Nothing ready for pickup yet"
+  },
+  "overdueAlert_one": "You have {{count}} overdue book. Please return it soon to stop the fine from growing.",
+  "overdueAlert_other": "You have {{count}} overdue books. Please return them soon to stop the fines from growing.",
+  "tab": {
+    "current": "Current",
+    "history": "History"
+  },
+  "col": {
+    "book": "Book",
+    "checkout": "Borrowed",
+    "due": "Due",
+    "returned": "Returned",
+    "renewals": "Renewals",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "daysOverdue_one": "{{count}} day overdue",
+  "daysOverdue_other": "{{count}} days overdue",
+  "renewals": "{{count}} of {{max}}",
+  "renew": "Renew",
+  "renewed": "Renewed. New due date: {{date}}",
+  "renewBlocked": {
+    "overdue": "Overdue — please return it",
+    "limit": "Renewal limit reached",
+    "fines": "Blocked by unpaid fines",
+    "reserved": "Another member has it on hold"
+  },
+  "empty": {
+    "current": "You have no books on loan",
+    "history": "No returned books yet"
+  }
+}
