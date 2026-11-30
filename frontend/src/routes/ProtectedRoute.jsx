@@ -5,7 +5,7 @@ import ForbiddenPage from '../pages/ForbiddenPage.jsx'
 import { canAccess } from './access.js'
 
 export default function ProtectedRoute({ roles = [], children }) {
-  const { role, status } = useAuth()
+  const { role, status, signedOutFrom } = useAuth()
   const location = useLocation()
 
   if (status === 'loading') {
@@ -18,6 +18,8 @@ export default function ProtectedRoute({ roles = [], children }) {
     )
   }
   if (status === 'guest') {
+    // Signing out here: go home, not to the login page (spec §6.2).
+    if (signedOutFrom === location.pathname) return <Navigate to="/" replace />
     const redirect = encodeURIComponent(location.pathname + location.search)
     return <Navigate to={`/login?redirect=${redirect}`} replace />
   }
