@@ -1,0 +1,56 @@
+{
+  "group": {
+    "find": "Discover",
+    "mine": "My library",
+    "overview": "Overview",
+    "desk": "Desk",
+    "manage": "Manage",
+    "reports": "Reports",
+    "system": "System"
+  },
+  "item": {
+    "search": "Find books",
+    "rules": "Library rules",
+    "myLoans": "My loans",
+    "myReservations": "Holds",
+    "myFines": "Fines",
+    "wishlist": "Wishlist",
+    "dashboard": "Overview",
+    "checkout": "Check out",
+    "return": "Check in",
+    "copyLookup": "Barcode lookup",
+    "holdShelf": "Hold shelf",
+    "loans": "Loans",
+    "books": "Books",
+    "catalog": "Catalog",
+    "users": "Members",
+    "fines": "Fines",
+    "reportOverdue": "Overdue",
+    "reportCirculation": "Circulation",
+    "reportTopBooks": "Most borrowed",
+    "reportActiveMembers": "Active members",
+    "createStaff": "Create staff",
+    "settings": "Settings",
+    "auditLog": "Audit log"
+  },
+  "header": {
+    "login": "Log in",
+    "register": "Register",
+    "account": "Account",
+    "changePassword": "Change password",
+    "logout": "Log out",
+    "resetDemo": "Reset demo data",
+    "menuToggle": "Toggle menu",
+    "languageSwitch": "Select language",
+    "resetDemoDone": "Demo data has been reset"
+  },
+  "sidebar": {
+    "collapse": "Collapse menu",
+    "expand": "Expand menu"
+  },
+  "role": {
+    "MEMBER": "Member",
+    "LIBRARIAN": "Librarian",
+    "ADMIN": "Administrator"
+  }
+}

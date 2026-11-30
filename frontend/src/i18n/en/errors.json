@@ -1,0 +1,8 @@
+{
+  "network": "Cannot reach the server",
+  "unknown": "Something went wrong. Please try again.",
+  "forbidden": "You do not have access to this page",
+  "notFound": "Page not found",
+  "validation": "Invalid data. Please check and try again.",
+  "EMAIL_EXISTS": "This email is already registered"
+}

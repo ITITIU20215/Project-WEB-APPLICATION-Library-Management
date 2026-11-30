@@ -1,0 +1,8 @@
+{
+  "network": "Không kết nối được máy chủ",
+  "unknown": "Đã có lỗi xảy ra. Vui lòng thử lại.",
+  "forbidden": "Bạn không có quyền truy cập trang này",
+  "notFound": "Không tìm thấy trang",
+  "validation": "Dữ liệu không hợp lệ. Vui lòng kiểm tra lại.",
+  "EMAIL_EXISTS": "Email này đã được đăng ký"
+}

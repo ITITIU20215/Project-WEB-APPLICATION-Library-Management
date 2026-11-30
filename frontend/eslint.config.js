@@ -6,7 +6,7 @@ import prettier from 'eslint-config-prettier'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'dist-demo', 'mock-public/mockServiceWorker.js']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -18,6 +18,10 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+  },
+  {
+    files: ['vite/**/*.js', 'scripts/**/*.js', 'vite.config.js'],
+    languageOptions: { globals: globals.node },
   },
   prettier,
 ])

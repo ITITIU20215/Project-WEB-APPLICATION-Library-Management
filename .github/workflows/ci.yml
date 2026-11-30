@@ -35,4 +35,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
+      - run: npm test
       - run: npm run build
+      - run: npm run check:prod-clean
+      - run: npm run build:demo

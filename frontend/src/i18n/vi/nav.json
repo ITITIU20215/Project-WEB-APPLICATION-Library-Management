@@ -1,0 +1,56 @@
+{
+  "group": {
+    "find": "Tra cứu",
+    "mine": "Của tôi",
+    "overview": "Tổng quan",
+    "desk": "Quầy",
+    "manage": "Quản lý",
+    "reports": "Báo cáo",
+    "system": "Hệ thống"
+  },
+  "item": {
+    "search": "Tìm sách",
+    "rules": "Quy định thư viện",
+    "myLoans": "Sách đang mượn",
+    "myReservations": "Đặt giữ",
+    "myFines": "Tiền phạt",
+    "wishlist": "Muốn đọc",
+    "dashboard": "Tổng quan",
+    "checkout": "Cho mượn",
+    "return": "Nhận trả",
+    "copyLookup": "Tra mã vạch",
+    "holdShelf": "Kệ giữ sách",
+    "loans": "Phiếu mượn",
+    "books": "Sách",
+    "catalog": "Danh mục",
+    "users": "Bạn đọc",
+    "fines": "Tiền phạt",
+    "reportOverdue": "Quá hạn",
+    "reportCirculation": "Lưu thông",
+    "reportTopBooks": "Sách mượn nhiều",
+    "reportActiveMembers": "Bạn đọc tích cực",
+    "createStaff": "Tạo nhân viên",
+    "settings": "Cài đặt",
+    "auditLog": "Nhật ký"
+  },
+  "header": {
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "account": "Tài khoản",
+    "changePassword": "Đổi mật khẩu",
+    "logout": "Đăng xuất",
+    "resetDemo": "Đặt lại dữ liệu demo",
+    "menuToggle": "Mở hoặc đóng menu",
+    "languageSwitch": "Chọn ngôn ngữ",
+    "resetDemoDone": "Đã đặt lại dữ liệu demo"
+  },
+  "sidebar": {
+    "collapse": "Thu gọn menu",
+    "expand": "Mở rộng menu"
+  },
+  "role": {
+    "MEMBER": "Bạn đọc",
+    "LIBRARIAN": "Thủ thư",
+    "ADMIN": "Quản trị viên"
+  }
+}
