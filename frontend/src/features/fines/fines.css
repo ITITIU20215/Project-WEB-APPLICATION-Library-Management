@@ -1,0 +1,39 @@
+.fine-dialog__summary {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid #d5e5f1;
+  border-radius: 8px;
+}
+.fine-dialog__book {
+  font-weight: 600;
+}
+.fine-dialog__meta {
+  color: #5b6475;
+  font-size: 13px;
+}
+.fine-dialog__money {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 0;
+}
+.fine-dialog__money dt {
+  color: #5b6475;
+  font-size: 12px;
+}
+.fine-dialog__money dd {
+  margin: 0;
+  font-weight: 600;
+}
+.fine-dialog__owed {
+  color: #991b1b;
+}
+.fine-dialog__hint {
+  margin: 0 0 12px;
+  color: #5b6475;
+}
+.fine-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

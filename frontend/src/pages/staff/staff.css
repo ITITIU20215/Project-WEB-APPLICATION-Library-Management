@@ -1,0 +1,81 @@
+/* Filters above a staff table; they stack on phones. */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+.filter-bar > .ant-select,
+.filter-bar > .ant-input-search {
+  width: min(100%, 200px);
+}
+.filter-bar > .filter-bar__wide,
+.filter-bar > .ant-input-search.filter-bar__wide {
+  width: min(100%, 340px);
+}
+
+.staff-cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.staff-cell__sub {
+  color: #5b6475;
+  font-size: 12px;
+}
+.staff-barcode {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+.staff-nowrap {
+  white-space: nowrap;
+}
+.staff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.staff-row--overdue > td {
+  background: #fff7f7;
+}
+.staff-owed {
+  color: #991b1b;
+}
+
+/* User detail */
+.user-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.user-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 14px 0 0;
+}
+.user-stats dt {
+  color: #5b6475;
+  font-size: 12px;
+}
+.user-stats dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 480px) {
+  .user-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Create staff */
+.staff-form {
+  max-width: 560px;
+}
+.role-option__hint {
+  display: block;
+  color: #5b6475;
+  font-size: 12px;
+}

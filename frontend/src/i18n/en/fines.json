@@ -20,5 +20,40 @@
     "CASH": "Cash",
     "TRANSFER": "Bank transfer"
   },
-  "empty": "You have no fines"
+  "empty": "You have no fines",
+  "staff": {
+    "title": "Fines",
+    "subtitle": "Late-return fines, payments and waivers",
+    "filter": {
+      "status": "All statuses",
+      "member": "Filter by member"
+    },
+    "col": {
+      "member": "Member",
+      "book": "Book",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "pay": "Record payment",
+    "waive": "Waive",
+    "empty": "No fines match these filters"
+  },
+  "payDialog": {
+    "title": "Record payment",
+    "amount": "Amount received",
+    "method": "Method",
+    "submit": "Record",
+    "done": "Recorded {{amount}} for {{member}}",
+    "amountRequired": "Enter the amount",
+    "amountMax": "At most {{amount}}"
+  },
+  "waiveDialog": {
+    "title": "Waive fine",
+    "hint": "The fine is closed without payment. Earlier payments stay on record.",
+    "reason": "Reason",
+    "reasonPlaceholder": "For example: illness, with a hospital certificate",
+    "reasonRequired": "Enter a reason for the waiver",
+    "submit": "Waive fine",
+    "done": "Waived the fine for {{member}}"
+  }
 }

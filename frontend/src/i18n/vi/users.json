@@ -1,0 +1,67 @@
+{
+  "list": {
+    "subtitle": "Tìm bạn đọc theo tên, email hoặc số điện thoại",
+    "subtitleAdmin": "Mọi tài khoản: bạn đọc và nhân viên",
+    "search": "Tên, email hoặc số điện thoại",
+    "filterRole": "Mọi vai trò",
+    "filterStatus": "Mọi trạng thái",
+    "empty": "Không có người dùng nào khớp bộ lọc"
+  },
+  "col": {
+    "name": "Họ tên",
+    "email": "Email",
+    "phone": "Điện thoại",
+    "role": "Vai trò",
+    "status": "Trạng thái",
+    "created": "Ngày tạo"
+  },
+  "detail": {
+    "loans": "Đang mượn",
+    "holds": "Đang đặt giữ",
+    "fines": "Tiền phạt chưa trả",
+    "tab": {
+      "profile": "Hồ sơ",
+      "loans": "Phiếu mượn",
+      "holds": "Đặt giữ",
+      "fines": "Tiền phạt",
+      "history": "Lịch sử"
+    },
+    "mustChangePassword": "Phải đổi mật khẩu tạm ở lần đăng nhập tới",
+    "self": "Đây là tài khoản của bạn",
+    "deactivate": "Khóa tài khoản",
+    "reactivate": "Mở khóa tài khoản",
+    "deactivateTitle": "Khóa tài khoản của {{name}}?",
+    "deactivateBody": "Người này sẽ không đăng nhập và mượn sách được nữa. Dữ liệu cũ vẫn được giữ.",
+    "deactivateLoans_one": "Họ vẫn đang mượn {{count}} cuốn. Phiếu mượn vẫn mở cho đến khi trả sách.",
+    "deactivateLoans_other": "Họ vẫn đang mượn {{count}} cuốn. Các phiếu mượn vẫn mở cho đến khi trả sách.",
+    "reactivateTitle": "Mở khóa tài khoản của {{name}}?",
+    "reactivateBody": "Người này sẽ đăng nhập và mượn sách lại được.",
+    "deactivated": "Đã khóa tài khoản của {{name}}",
+    "reactivated": "Đã mở khóa tài khoản của {{name}}",
+    "empty": {
+      "loans": "Chưa có phiếu mượn nào",
+      "holds": "Chưa có lượt đặt giữ nào",
+      "fines": "Không có khoản phạt nào"
+    }
+  },
+  "create": {
+    "subtitle": "Tài khoản mới phải đổi mật khẩu ở lần đăng nhập đầu tiên",
+    "account": "Thông tin tài khoản",
+    "fullName": "Họ tên",
+    "email": "Email",
+    "phone": "Điện thoại",
+    "role": "Vai trò",
+    "roleHint": {
+      "LIBRARIAN": "Quầy mượn trả, sách, bạn đọc và tiền phạt",
+      "ADMIN": "Toàn quyền, thêm nhân viên, cài đặt và nhật ký"
+    },
+    "password": "Mật khẩu tạm",
+    "passwordHelp": "Ít nhất 8 ký tự, có chữ và số. Đưa trực tiếp cho người dùng.",
+    "submit": "Tạo tài khoản",
+    "created": "Đã tạo tài khoản cho {{name}}",
+    "required": "Vui lòng nhập trường này",
+    "invalidEmail": "Email không hợp lệ",
+    "invalidPhone": "Chỉ gồm số, dấu + và khoảng trắng (8–20 ký tự)",
+    "invalidPassword": "Ít nhất 8 ký tự, có cả chữ và số"
+  }
+}

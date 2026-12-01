@@ -36,14 +36,17 @@ function initialState() {
 export function AuthProvider({ children }) {
   const [state, setState] = useState(initialState)
 
-  const logout = useCallback(() => {
+  // `from`: the page the user signed out on. That page sends them to /;
+  // other protected pages (and an expired session, a 401) go to
+  // /login?redirect=… as usual.
+  const logout = useCallback(({ from = null } = {}) => {
     setAuthToken(null)
     writeStoredAuth(getStorage(), null)
-    setState({ token: null, user: null, status: 'guest' })
+    setState({ token: null, user: null, status: 'guest', signedOutFrom: from })
   }, [])
 
   useEffect(() => {
-    onUnauthorized(logout)
+    onUnauthorized(() => logout())
     return () => onUnauthorized(null)
   }, [logout])
 
@@ -87,6 +90,7 @@ export function AuthProvider({ children }) {
       user: state.user,
       role: state.user?.role ?? null,
       status: state.status,
+      signedOutFrom: state.signedOutFrom ?? null,
       login,
       logout,
       refreshMe,

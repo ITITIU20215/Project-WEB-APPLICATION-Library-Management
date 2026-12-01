@@ -1,0 +1,82 @@
+{
+  "member": {
+    "step": "1. Bạn đọc",
+    "search": "Tìm theo tên hoặc email",
+    "noMatch": "Không tìm thấy bạn đọc",
+    "change": "Đổi bạn đọc",
+    "loans": "Đang mượn",
+    "fines": "Tiền phạt chưa trả",
+    "finesOf": "{{amount}} / hạn mức {{limit}}",
+    "warning": {
+      "inactive": "Tài khoản bạn đọc đang bị khóa.",
+      "blocked": "Bạn đọc đang bị khóa mượn vì tiền phạt chưa trả.",
+      "limit": "Bạn đọc đã mượn đủ số sách tối đa.",
+      "overdue_one": "Bạn đọc có {{count}} cuốn quá hạn.",
+      "overdue_other": "Bạn đọc có {{count}} cuốn quá hạn."
+    }
+  },
+  "checkout": {
+    "title": "Cho mượn",
+    "subtitle": "Chọn bạn đọc, quét mã sách rồi xác nhận",
+    "step": "2. Quét sách",
+    "pickFirst": "Chọn bạn đọc trước khi quét sách.",
+    "scan": "Quét hoặc nhập mã vạch sách",
+    "dueIn_one": "Hạn trả: {{count}} ngày kể từ hôm nay",
+    "dueIn_other": "Hạn trả: {{count}} ngày kể từ hôm nay",
+    "notLendable": "Bản sao này không cho mượn được lúc này.",
+    "heldNote": "Bản sao đang được giữ; chỉ cho mượn được nếu giữ cho bạn đọc này.",
+    "confirm": "Xác nhận cho mượn ↵",
+    "cancel": "Bỏ qua",
+    "done": "Đã cho mượn “{{title}}”. Hạn trả {{date}}",
+    "sessionItem": "{{member}} · hạn trả {{date}}"
+  },
+  "return": {
+    "title": "Nhận trả",
+    "subtitle": "Quét mã sách, nhấn Enter là trả ngay",
+    "scan": "Quét hoặc nhập mã vạch sách được trả",
+    "result": "Kết quả",
+    "borrower": "Người mượn: {{name}}",
+    "onTime": "Trả đúng hạn",
+    "overdue": "Trả trễ (hạn trả {{due}}) · tiền phạt {{amount}}",
+    "heldFor": "Đặt lên kệ giữ sách cho {{name}}",
+    "toShelf": "Đưa sách về kệ {{location}}",
+    "toShelfNoLocation": "Đưa sách về kệ",
+    "waiting": "Quét sách được trả để xem kết quả."
+  },
+  "session": {
+    "title": "Trong phiên này",
+    "empty": "Chưa có giao dịch nào trong phiên này"
+  },
+  "lookup": {
+    "title": "Tra mã vạch",
+    "subtitle": "Quét mã để xem bản sao thuộc sách nào, đang ở đâu",
+    "scan": "Quét hoặc nhập mã vạch",
+    "book": "Sách",
+    "isbn": "ISBN",
+    "status": "Trạng thái",
+    "location": "Vị trí kệ",
+    "acquired": "Ngày nhập",
+    "waiting": "Quét một mã vạch để xem thông tin."
+  },
+  "holds": {
+    "title": "Kệ giữ sách",
+    "subtitle": "Sách đang giữ chờ bạn đọc đến nhận và hàng chờ đặt giữ",
+    "tab": {
+      "ready": "Sẵn sàng nhận",
+      "queue": "Hàng chờ"
+    },
+    "col": {
+      "barcode": "Mã vạch",
+      "book": "Sách",
+      "member": "Bạn đọc",
+      "readyAt": "Sẵn sàng từ",
+      "expires": "Giữ đến",
+      "position": "Thứ tự",
+      "placed": "Ngày đặt"
+    },
+    "expired": "Đã quá hạn nhận",
+    "filterBook": "Lọc theo sách",
+    "emptyReady": "Không có sách nào đang chờ nhận",
+    "emptyQueue": "Không có ai trong hàng chờ"
+  }
+}

@@ -16,7 +16,9 @@
   "INVALID_PARAM": "Tham số tìm kiếm không hợp lệ",
   "NOT_OWNER": "Bạn không có quyền với mục này",
   "MEMBER_NOT_FOUND": "Không tìm thấy bạn đọc",
-  "COPY_NOT_AVAILABLE": "Bản sao này không sẵn sàng để cho mượn",
+  "COPY_NOT_AVAILABLE": "Bản sao {{barcode}} không cho mượn được (đang ở trạng thái {{status}})",
+  "MEMBER_NOT_ACTIVE": "Tài khoản bạn đọc đang bị khóa",
+  "USER_NOT_FOUND": "Không tìm thấy người dùng",
   "LOAN_NOT_FOUND": "Không tìm thấy phiếu mượn",
   "NO_ACTIVE_LOAN": "Bản sao này không có phiếu mượn đang mở",
   "LOAN_LIMIT_REACHED": "Đã đạt giới hạn mượn ({{limit}} cuốn)",
@@ -34,5 +36,9 @@
   "FINE_NOT_FOUND": "Không tìm thấy khoản phạt",
   "FINE_NOT_UNPAID": "Khoản phạt này đã được xử lý",
   "PAYMENT_EXCEEDS_BALANCE": "Số tiền vượt quá số còn nợ",
-  "NOTIFICATION_NOT_FOUND": "Không tìm thấy thông báo"
+  "NOTIFICATION_NOT_FOUND": "Không tìm thấy thông báo",
+  "SELF_CHANGE": "Bạn không thể tự thay đổi tài khoản của chính mình",
+  "LAST_ADMIN": "Không thể khóa quản trị viên cuối cùng còn hoạt động",
+  "MEMBER_SELF_REGISTER": "Bạn đọc tự đăng ký tài khoản, không tạo ở đây",
+  "INVALID_DATE_RANGE": "Ngày bắt đầu không được sau ngày kết thúc"
 }

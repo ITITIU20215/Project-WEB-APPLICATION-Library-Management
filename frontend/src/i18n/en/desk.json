@@ -1,0 +1,82 @@
+{
+  "member": {
+    "step": "1. Member",
+    "search": "Search by name or email",
+    "noMatch": "No member found",
+    "change": "Change member",
+    "loans": "On loan",
+    "fines": "Unpaid fines",
+    "finesOf": "{{amount}} / limit {{limit}}",
+    "warning": {
+      "inactive": "This member account is deactivated.",
+      "blocked": "Borrowing is blocked by unpaid fines.",
+      "limit": "The member has reached the loan limit.",
+      "overdue_one": "The member has {{count}} overdue book.",
+      "overdue_other": "The member has {{count}} overdue books."
+    }
+  },
+  "checkout": {
+    "title": "Checkout",
+    "subtitle": "Pick the member, scan the book, then confirm",
+    "step": "2. Scan the book",
+    "pickFirst": "Pick a member before scanning.",
+    "scan": "Scan or enter the book barcode",
+    "dueIn_one": "Due in {{count}} day from today",
+    "dueIn_other": "Due in {{count}} days from today",
+    "notLendable": "This copy cannot be lent right now.",
+    "heldNote": "This copy is on hold; it can only go to the member it is held for.",
+    "confirm": "Confirm checkout ↵",
+    "cancel": "Skip",
+    "done": "Checked out “{{title}}”. Due {{date}}",
+    "sessionItem": "{{member}} · due {{date}}"
+  },
+  "return": {
+    "title": "Return",
+    "subtitle": "Scan the book; Enter returns it at once",
+    "scan": "Scan or enter the returned book barcode",
+    "result": "Result",
+    "borrower": "Borrowed by {{name}}",
+    "onTime": "Returned on time",
+    "overdue": "Returned late (due {{due}}) · fine {{amount}}",
+    "heldFor": "Put it on the hold shelf for {{name}}",
+    "toShelf": "Put it back on shelf {{location}}",
+    "toShelfNoLocation": "Put it back on the shelf",
+    "waiting": "Scan a returned book to see the result."
+  },
+  "session": {
+    "title": "This session",
+    "empty": "Nothing yet in this session"
+  },
+  "lookup": {
+    "title": "Barcode lookup",
+    "subtitle": "Scan a barcode to see which book it is and where it is",
+    "scan": "Scan or enter a barcode",
+    "book": "Book",
+    "isbn": "ISBN",
+    "status": "Status",
+    "location": "Shelf",
+    "acquired": "Acquired",
+    "waiting": "Scan a barcode to see its details."
+  },
+  "holds": {
+    "title": "Hold shelf",
+    "subtitle": "Books waiting for pickup, and the hold queue",
+    "tab": {
+      "ready": "Ready",
+      "queue": "Queue"
+    },
+    "col": {
+      "barcode": "Barcode",
+      "book": "Book",
+      "member": "Member",
+      "readyAt": "Ready since",
+      "expires": "Held until",
+      "position": "Position",
+      "placed": "Placed"
+    },
+    "expired": "Pickup time passed",
+    "filterBook": "Filter by book",
+    "emptyReady": "Nothing waiting for pickup",
+    "emptyQueue": "Nobody in the queue"
+  }
+}

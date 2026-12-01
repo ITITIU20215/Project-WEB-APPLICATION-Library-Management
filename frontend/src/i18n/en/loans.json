@@ -40,5 +40,18 @@
   "empty": {
     "current": "You have no books on loan",
     "history": "No returned books yet"
+  },
+  "staff": {
+    "title": "Loans",
+    "subtitle": "Every loan, filtered by status and member",
+    "filter": {
+      "status": "All statuses",
+      "overdue": "Overdue only",
+      "member": "Filter by member"
+    },
+    "col": {
+      "member": "Member"
+    },
+    "empty": "No loans match these filters"
   }
 }

@@ -1,0 +1,22 @@
+.audit-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+.audit-details > div {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.audit-details dt {
+  color: #5b6475;
+}
+.audit-details dd {
+  margin: 0;
+}
+.audit-muted {
+  color: #5b6475;
+  font-size: 13px;
+}

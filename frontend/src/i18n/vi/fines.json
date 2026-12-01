@@ -20,5 +20,40 @@
     "CASH": "Tiền mặt",
     "TRANSFER": "Chuyển khoản"
   },
-  "empty": "Bạn chưa có khoản phạt nào"
+  "empty": "Bạn chưa có khoản phạt nào",
+  "staff": {
+    "title": "Tiền phạt",
+    "subtitle": "Các khoản phạt trả trễ, ghi nhận thanh toán và miễn phạt",
+    "filter": {
+      "status": "Mọi trạng thái",
+      "member": "Lọc theo bạn đọc"
+    },
+    "col": {
+      "member": "Bạn đọc",
+      "book": "Sách",
+      "status": "Trạng thái",
+      "actions": "Thao tác"
+    },
+    "pay": "Ghi nhận thanh toán",
+    "waive": "Miễn phạt",
+    "empty": "Không có khoản phạt nào khớp bộ lọc"
+  },
+  "payDialog": {
+    "title": "Ghi nhận thanh toán",
+    "amount": "Số tiền nhận",
+    "method": "Hình thức",
+    "submit": "Ghi nhận",
+    "done": "Đã ghi nhận {{amount}} cho {{member}}",
+    "amountRequired": "Nhập số tiền",
+    "amountMax": "Tối đa {{amount}}"
+  },
+  "waiveDialog": {
+    "title": "Miễn khoản phạt",
+    "hint": "Khoản phạt được đóng mà không cần thanh toán. Các lần thanh toán trước vẫn được giữ lại.",
+    "reason": "Lý do",
+    "reasonPlaceholder": "Ví dụ: ốm có giấy xác nhận của bệnh viện",
+    "reasonRequired": "Nhập lý do miễn phạt",
+    "submit": "Miễn phạt",
+    "done": "Đã miễn khoản phạt của {{member}}"
+  }
 }

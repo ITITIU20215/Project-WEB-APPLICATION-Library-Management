@@ -1,0 +1,49 @@
+{
+  "col": {
+    "time": "Thời gian",
+    "actor": "Người thực hiện",
+    "action": "Thao tác",
+    "record": "Đối tượng"
+  },
+  "system": "Hệ thống",
+  "empty": "Chưa có lịch sử nào",
+  "noDetails": "Không có chi tiết",
+  "entity": {
+    "LOAN": "Phiếu mượn #{{id}}",
+    "FINE": "Khoản phạt #{{id}}",
+    "USER": "Người dùng #{{id}}",
+    "SETTING": "Cài đặt {{id}}",
+    "COPY": "Bản sao #{{id}}",
+    "BOOK": "Sách #{{id}}",
+    "RESERVATION": "Đặt giữ #{{id}}"
+  },
+  "action": {
+    "LOAN_CHECKOUT": "Cho mượn",
+    "LOAN_RETURN": "Nhận trả",
+    "LOAN_RENEW": "Gia hạn",
+    "FINE_PAYMENT": "Thanh toán tiền phạt",
+    "FINE_WAIVED": "Miễn tiền phạt",
+    "USER_CREATED": "Tạo tài khoản",
+    "USER_ROLE_CHANGED": "Đổi vai trò",
+    "USER_STATUS_CHANGED": "Đổi trạng thái tài khoản",
+    "SETTING_CHANGED": "Đổi cài đặt",
+    "COPY_STATUS_CHANGED": "Đổi trạng thái bản sao",
+    "BOOK_DELETED": "Xóa sách",
+    "HOLD_EXPIRED": "Đặt giữ hết hạn"
+  },
+  "detail": {
+    "barcode": "Mã vạch",
+    "memberId": "Mã bạn đọc",
+    "fineId": "Mã khoản phạt",
+    "dueDate": "Hạn trả",
+    "renewCount": "Số lần gia hạn",
+    "amount": "Số tiền",
+    "method": "Hình thức",
+    "reason": "Lý do",
+    "email": "Email",
+    "role": "Vai trò",
+    "key": "Cài đặt",
+    "from": "Trước",
+    "to": "Sau"
+  }
+}

@@ -59,8 +59,10 @@ export default function Header({ onToggleMenu }) {
 
   const redirect = encodeURIComponent(location.pathname + location.search)
 
+  // `from` makes this protected page go to / (not /login?redirect=…) even
+  // while the next page is still loading.
   const onLogout = () => {
-    logout()
+    logout({ from: location.pathname })
     message.success(tAuth('toast.loggedOut'), 3)
     navigate('/')
   }
@@ -72,7 +74,7 @@ export default function Header({ onToggleMenu }) {
     ) {
       const { resetDb } = await import('../mocks/db.js')
       resetDb()
-      logout()
+      logout({ from: location.pathname })
       message.success(t('header.resetDemoDone'), 3)
       navigate('/')
     }

@@ -1,8 +1,8 @@
 import { MockError } from '../errors.js'
 import { nowIso } from '../clock.js'
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const PASSWORD_RE = /^(?=.*[A-Za-z])(?=.*\d).{8,72}$/
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+export const PASSWORD_RE = /^(?=.*[A-Za-z])(?=.*\d).{8,72}$/
 const PHONE_RE = /^[0-9+ ]{8,20}$/
 
 export function toUserResponse(user) {
@@ -11,15 +11,15 @@ export function toUserResponse(user) {
   return rest
 }
 
-const invalid = (fieldErrors) =>
+export const invalid = (fieldErrors) =>
   new MockError(400, 'Validation failed', { fieldErrors })
 
-const fullNameError = (fullName) =>
+export const fullNameError = (fullName) =>
   !fullName || !String(fullName).trim() || String(fullName).length > 150
     ? { field: 'fullName', message: 'must not be blank (max 150)' }
     : null
 
-const phoneError = (phone) =>
+export const phoneError = (phone) =>
   phone && !PHONE_RE.test(phone)
     ? { field: 'phone', message: 'must match ^[0-9+ ]{8,20}$' }
     : null

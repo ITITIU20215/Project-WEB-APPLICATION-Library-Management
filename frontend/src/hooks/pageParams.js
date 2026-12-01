@@ -16,6 +16,38 @@ export function readPageParams(searchParams) {
   }
 }
 
+// Sets (or, for an empty value, removes) one list filter and goes back to
+// the first page.
+export function writeFilterParam(searchParams, key, value) {
+  const next = new URLSearchParams(searchParams)
+  if (value === null || value === undefined || value === '' || value === false)
+    next.delete(key)
+  else next.set(key, String(value))
+  next.delete('page')
+  return next
+}
+
+// The filters a list page reads from the URL: strings as they are, `ids` as
+// positive numbers and `flags` as true; anything missing or invalid is left out.
+export function readFilters(
+  searchParams,
+  { strings = [], ids = [], flags = [] },
+) {
+  const out = {}
+  for (const key of strings) {
+    const v = searchParams.get(key)?.trim()
+    if (v) out[key] = v
+  }
+  for (const key of ids) {
+    const n = Number(searchParams.get(key))
+    if (Number.isInteger(n) && n > 0) out[key] = n
+  }
+  for (const key of flags) {
+    if (searchParams.get(key) === 'true') out[key] = true
+  }
+  return out
+}
+
 export function writePageParams(searchParams, { page, size }) {
   const next = new URLSearchParams(searchParams)
   next.set('page', String(page))
