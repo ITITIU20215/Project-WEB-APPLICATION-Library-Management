@@ -23,8 +23,10 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .cors(withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                // F01: replace permitAll with JWT auth
-                .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(PublicEndpoints.matcher()).permitAll()
+                        // F01: add the JWT filter and change this to anyRequest().authenticated().
+                        .anyRequest().permitAll());
         return http.build();
     }
 
