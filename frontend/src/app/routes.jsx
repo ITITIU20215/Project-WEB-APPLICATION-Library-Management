@@ -41,6 +41,7 @@ const CreateStaffPage = lazyPage(
   () => import('../pages/staff/CreateStaffPage.jsx'),
 )
 const FineListPage = lazyPage(() => import('../pages/staff/FineListPage.jsx'))
+const AuditLogPage = lazyPage(() => import('../pages/staff/AuditLogPage.jsx'))
 const Placeholder = lazyPage(() => import('../pages/PlaceholderPage.jsx'))
 
 const page = (Page) => (
@@ -100,7 +101,7 @@ export const routes = [
       guarded('/staff/reports/top-books', Placeholder),
       guarded('/staff/reports/active-members', Placeholder),
       guarded('/staff/settings', Placeholder),
-      guarded('/staff/audit', Placeholder),
+      guarded('/staff/audit', AuditLogPage),
 
       { path: '*', element: <NotFoundPage /> },
     ],

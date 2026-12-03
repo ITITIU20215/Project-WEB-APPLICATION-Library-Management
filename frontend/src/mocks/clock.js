@@ -5,6 +5,13 @@ export const today = () => MOCK_TODAY
 export const nowIso = () => MOCK_NOW
 
 const DAY_MS = 86400000
+// Asia/Ho_Chi_Minh is UTC+7 all year (no daylight saving).
+const LIBRARY_OFFSET_MS = 7 * 3600000
+
+// The library's calendar day (yyyy-MM-dd) of a UTC timestamp, as the backend
+// counts days for date filters.
+export const libraryDay = (iso) =>
+  new Date(Date.parse(iso) + LIBRARY_OFFSET_MS).toISOString().slice(0, 10)
 const toMs = (date) => Date.parse(`${date}T00:00:00Z`)
 
 export function addDays(date, n) {

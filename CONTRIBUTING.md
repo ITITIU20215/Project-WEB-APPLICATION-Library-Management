@@ -23,7 +23,7 @@
 - **Errors:** throw `ApiException` with a code from `docs/07-api-conventions.md` (Error codes). Catch `DataIntegrityViolationException` for unique constraints and throw a `409` with its code.
 - **Who is calling:** `CurrentUser.require()` in services, `@AuthenticationPrincipal CurrentUser` in controllers, `@WithLibraryUser(id, role)` in tests.
 - **Security:** every endpoint needs a token except those in `PublicEndpoints`. Check roles on controller methods with `@PreAuthorize("hasAnyRole('LIBRARIAN', 'ADMIN')")`; `hasRole('LIBRARIAN')` alone shuts out Admins. In a `@WebMvcTest`, add `@ImportSecurityConfig` (test package `com.library.support`) to run the project's security rules; without it Spring Boot's default security applies instead.
-- **Audit:** call `AuditService.record(...)` for the actions F13 lists, from the start; it is a no-op until F13.
+- **Audit:** call `AuditService.record(action, entityType, entityId, details)` for the actions F13 lists, from a `@Transactional` service method. The entry is written in that transaction, so a rolled-back action leaves none, and a call outside a transaction throws. Record types are `LOAN`, `FINE`, `USER`, `SETTING`, `COPY`, `BOOK` and `RESERVATION`. In unit tests, mock `AuditService`.
 - **Time:** inject `java.time.Clock` (or `LibraryTime`) instead of calling `LocalDate.now()`.
 - **Migrations:** `V1`–`V14` are applied and never edited. New migrations use your own number range, so two branches never claim the same version:
 

@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import DateText from '../../components/DateText.jsx'
 import AuditDetails from './AuditDetails.jsx'
+import { recordId } from './auditView.js'
 
 // Audit row columns. The History tab shows details inline; the audit page
-// (Task 16) adds the record column and expands the details instead.
+// adds the record column and expands the details instead.
 export function useAuditColumns({
   withRecord = false,
   withDetails = true,
@@ -30,8 +31,8 @@ export function useAuditColumns({
       title: t('col.record'),
       render: (_, e) =>
         t(`entity.${e.entityType}`, {
-          id: e.entityId,
-          defaultValue: `${e.entityType} #${e.entityId}`,
+          id: recordId(e),
+          defaultValue: `${e.entityType} #${recordId(e)}`,
         }),
     },
     withDetails && {

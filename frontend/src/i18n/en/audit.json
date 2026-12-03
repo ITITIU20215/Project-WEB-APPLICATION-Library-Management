@@ -45,5 +45,28 @@
     "key": "Setting",
     "from": "Before",
     "to": "After"
+  },
+  "page": {
+    "title": "Audit log",
+    "subtitle": "Who did what, to which record, and when"
+  },
+  "filter": {
+    "actor": "By",
+    "action": "Action",
+    "entityType": "Record type",
+    "entityId": "Record ID",
+    "dates": "Date range",
+    "from": "From",
+    "to": "To"
+  },
+  "emptyLog": "No log entries match the filters",
+  "entityType": {
+    "LOAN": "Loan",
+    "FINE": "Fine",
+    "USER": "User",
+    "SETTING": "Setting",
+    "COPY": "Copy",
+    "BOOK": "Book",
+    "RESERVATION": "Hold"
   }
 }

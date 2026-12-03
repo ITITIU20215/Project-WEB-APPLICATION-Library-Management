@@ -38,7 +38,7 @@ export function updateSetting(db, key, value, user = null) {
     actorId: user?.id ?? null,
     action: 'SETTING_CHANGED',
     entityType: 'SETTING',
-    entityId: key,
+    entityId: null,
     details: { key, from: String(previous), to: String(num) },
   })
   return toResponse(s)

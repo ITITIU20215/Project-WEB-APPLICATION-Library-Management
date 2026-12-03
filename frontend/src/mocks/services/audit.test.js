@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { libraryDay } from '../clock.js'
 import { createSeed } from '../seed.js'
 import { AUDIT_ACTIONS, listAuditLogs } from './audit.js'
 import { recordPayment } from './fines.js'
@@ -45,12 +46,29 @@ test('filters by record, action and date range', () => {
     returns.content.every(
       (e) =>
         e.action === 'LOAN_RETURN' &&
-        e.createdAt.slice(0, 10) >= '2026-11-10' &&
-        e.createdAt.slice(0, 10) <= '2026-11-12',
+        libraryDay(e.createdAt) >= '2026-11-10' &&
+        libraryDay(e.createdAt) <= '2026-11-12',
     ),
   )
   assert.throws(
     () => listAuditLogs(db, params('from=2026-11-12&to=2026-11-10')),
     (e) => e.status === 400 && e.code === 'INVALID_DATE_RANGE',
   )
+})
+
+test('date filters count days in the library time zone, like the backend', () => {
+  const db = createSeed()
+  db.auditLogs = []
+  // 00:30 on 3 December in Hanoi is still 2 December in UTC.
+  db.auditLogs.push({
+    id: 1,
+    actorId: null,
+    action: 'HOLD_EXPIRED',
+    entityType: 'RESERVATION',
+    entityId: 3,
+    details: null,
+    createdAt: '2026-12-02T17:30:00.000Z',
+  })
+  assert.equal(listAuditLogs(db, params('from=2026-12-03')).totalElements, 1)
+  assert.equal(listAuditLogs(db, params('to=2026-12-02')).totalElements, 0)
 })
