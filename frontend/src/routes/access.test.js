@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   canAccess,
+  forcedPasswordChangePath,
   isStaff,
   postLoginPath,
   safeRedirect,
@@ -53,4 +54,13 @@ test('postLoginPath', () => {
   assert.equal(postLoginPath({ role: 'MEMBER' }, 'https://evil.com'), '/search')
   assert.equal(postLoginPath({ role: 'MEMBER' }, '/staff'), '/search')
   assert.equal(postLoginPath({ role: 'LIBRARIAN' }, '/staff/audit'), '/staff')
+})
+
+test('forcedPasswordChangePath', () => {
+  const admin = { role: 'ADMIN', mustChangePassword: true }
+  assert.equal(forcedPasswordChangePath(admin, '/staff'), '/account/password')
+  assert.equal(forcedPasswordChangePath(admin, '/account'), '/account/password')
+  assert.equal(forcedPasswordChangePath(admin, '/account/password'), null)
+  assert.equal(forcedPasswordChangePath({ role: 'ADMIN' }, '/staff'), null)
+  assert.equal(forcedPasswordChangePath(null, '/staff'), null)
 })

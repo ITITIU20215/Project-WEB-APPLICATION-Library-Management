@@ -2,10 +2,10 @@ import { Navigate, useLocation } from 'react-router'
 import { Spin } from 'antd'
 import { useAuth } from '../context/AuthContext.jsx'
 import ForbiddenPage from '../pages/ForbiddenPage.jsx'
-import { canAccess } from './access.js'
+import { canAccess, forcedPasswordChangePath } from './access.js'
 
 export default function ProtectedRoute({ roles = [], children }) {
-  const { role, status, signedOutFrom } = useAuth()
+  const { user, role, status, signedOutFrom } = useAuth()
   const location = useLocation()
 
   if (status === 'loading') {
@@ -23,6 +23,8 @@ export default function ProtectedRoute({ roles = [], children }) {
     const redirect = encodeURIComponent(location.pathname + location.search)
     return <Navigate to={`/login?redirect=${redirect}`} replace />
   }
+  const forced = forcedPasswordChangePath(user, location.pathname)
+  if (forced) return <Navigate to={forced} replace />
   if (!canAccess(role, roles)) return <ForbiddenPage />
   return children
 }

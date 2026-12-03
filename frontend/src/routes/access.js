@@ -47,8 +47,18 @@ export function safeRedirect(redirect) {
   return redirect
 }
 
+export const CHANGE_PASSWORD_PATH = '/account/password'
+
+// F01 BR-7: until the password is changed the backend answers 403 to almost
+// everything, so signed-in pages send the user to the change-password page.
+export function forcedPasswordChangePath(user, pathname) {
+  return user?.mustChangePassword && pathname !== CHANGE_PASSWORD_PATH
+    ? CHANGE_PASSWORD_PATH
+    : null
+}
+
 export function postLoginPath(user, redirect) {
-  if (user?.mustChangePassword) return '/account/password'
+  if (user?.mustChangePassword) return CHANGE_PASSWORD_PATH
   const target = safeRedirect(redirect)
   if (target && canAccess(user?.role, rolesFor(target))) return target
   return isStaff(user?.role) ? '/staff' : '/search'
