@@ -1,8 +1,10 @@
 package com.library.common;
 
+import java.time.LocalDate;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.TypeMismatchException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -35,6 +37,31 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         ErrorResponse body = ErrorResponse.of(status, ErrorResponse.VALIDATION_CODE, "Validation failed",
                 pathOf(request), fieldErrors, null);
         return ResponseEntity.status(status).headers(headers).body(body);
+    }
+
+    /**
+     * A query or path parameter of the wrong type ({@code ?from=yesterday}, {@code /books/abc}): a
+     * validation error on that parameter, like the frontend mock, instead of Spring's message that names
+     * Java types.
+     */
+    @Override
+    protected ResponseEntity<Object> handleTypeMismatch(TypeMismatchException ex, HttpHeaders headers,
+            HttpStatusCode status, WebRequest request) {
+        String field = ex.getPropertyName() != null ? ex.getPropertyName() : "value";
+        List<FieldErrorItem> fieldErrors = List.of(new FieldErrorItem(field, typeHint(ex.getRequiredType())));
+        ErrorResponse body = ErrorResponse.of(status, ErrorResponse.VALIDATION_CODE, "Validation failed",
+                pathOf(request), fieldErrors, null);
+        return ResponseEntity.status(status).headers(headers).body(body);
+    }
+
+    private static String typeHint(Class<?> type) {
+        if (type == LocalDate.class) {
+            return "must be a date (yyyy-MM-dd)";
+        }
+        if (type != null && (Number.class.isAssignableFrom(type) || type == long.class || type == int.class)) {
+            return "must be a number";
+        }
+        return "has an invalid value";
     }
 
     /** Business errors from services: status, code, message and params as thrown. */

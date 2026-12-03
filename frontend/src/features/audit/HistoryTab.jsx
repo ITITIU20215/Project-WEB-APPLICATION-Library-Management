@@ -4,7 +4,6 @@ import DataTable from '../../components/DataTable.jsx'
 import { useAuditColumns } from './useAuditColumns.jsx'
 
 // F13: one record's history (Admin only; callers hide it for others).
-// Task 16's audit page reuses useAuditColumns and AuditDetails.
 export default function HistoryTab({ entityType, entityId }) {
   const { t } = useTranslation('audit')
   const columns = useAuditColumns()

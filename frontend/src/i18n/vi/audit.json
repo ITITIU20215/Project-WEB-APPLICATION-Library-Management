@@ -45,5 +45,28 @@
     "key": "Cài đặt",
     "from": "Trước",
     "to": "Sau"
+  },
+  "page": {
+    "title": "Nhật ký thao tác",
+    "subtitle": "Ai đã làm gì, với bản ghi nào và khi nào"
+  },
+  "filter": {
+    "actor": "Người thực hiện",
+    "action": "Thao tác",
+    "entityType": "Loại bản ghi",
+    "entityId": "Mã bản ghi",
+    "dates": "Khoảng ngày",
+    "from": "Từ ngày",
+    "to": "Đến ngày"
+  },
+  "emptyLog": "Không có mục nhật ký nào khớp bộ lọc",
+  "entityType": {
+    "LOAN": "Phiếu mượn",
+    "FINE": "Khoản phạt",
+    "USER": "Người dùng",
+    "SETTING": "Cài đặt",
+    "COPY": "Bản sao",
+    "BOOK": "Sách",
+    "RESERVATION": "Đặt giữ"
   }
 }

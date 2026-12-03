@@ -1,4 +1,4 @@
-import { nowIso } from '../clock.js'
+import { libraryDay, nowIso } from '../clock.js'
 import { MockError } from '../errors.js'
 import { paginate } from '../paging.js'
 
@@ -65,7 +65,8 @@ export function toAuditLogResponse(db, entry) {
   }
 }
 
-// GET /audit-logs?actorId=&action=&entityType=&entityId=&from=&to= (newest first).
+// GET /audit-logs?actorId=&action=&entityType=&entityId=&from=&to= (newest
+// first). from and to are library days, both inclusive.
 export function listAuditLogs(db, searchParams) {
   const from = dateParam(searchParams, 'from')
   const to = dateParam(searchParams, 'to')
@@ -80,7 +81,7 @@ export function listAuditLogs(db, searchParams) {
   const entityId = searchParams.get('entityId')
   const rows = db.auditLogs
     .filter((e) => {
-      const day = e.createdAt.slice(0, 10)
+      const day = libraryDay(e.createdAt)
       return (
         (!actorId || e.actorId === Number(actorId)) &&
         (!action || e.action === action) &&
