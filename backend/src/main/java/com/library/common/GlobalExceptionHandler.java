@@ -32,8 +32,17 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         List<FieldErrorItem> fieldErrors = ex.getBindingResult().getFieldErrors().stream()
                 .map(error -> new FieldErrorItem(error.getField(), error.getDefaultMessage()))
                 .toList();
-        ErrorResponse body = ErrorResponse.of(status, "Validation failed", pathOf(request), fieldErrors);
+        ErrorResponse body = ErrorResponse.of(status, ErrorResponse.VALIDATION_CODE, "Validation failed",
+                pathOf(request), fieldErrors, null);
         return ResponseEntity.status(status).headers(headers).body(body);
+    }
+
+    /** Business errors from services: status, code, message and params as thrown. */
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity<ErrorResponse> handleApiException(ApiException ex, WebRequest request) {
+        ErrorResponse body = ErrorResponse.of(ex.getStatus(), ex.getCode(), ex.getMessage(), pathOf(request),
+                List.of(), ex.getParams());
+        return ResponseEntity.status(ex.getStatus()).body(body);
     }
 
     @Override
