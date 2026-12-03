@@ -45,7 +45,7 @@ cp .env.example .env
 copy .env.example .env
 ```
 
-The defaults work out of the box. If port `3307` is already in use on your machine, change `MYSQL_HOST_PORT` in `.env`; the backend picks up the same value.
+The defaults work out of the box, including a development-only `JWT_SECRET` (the backend does not start without one; use a fresh value anywhere else). If port `3307` is already in use on your machine, change `MYSQL_HOST_PORT` in `.env`; the backend picks up the same value.
 
 ### 2. Database
 
@@ -151,6 +151,7 @@ Conventions:
 ## Troubleshooting
 
 - **`/bin/sh^M: bad interpreter`** when running `./mvnw`: the file was checked out with CRLF line endings. Delete `backend/mvnw` and restore it with `git checkout -- backend/mvnw`; `.gitattributes` makes Git write it with LF.
+- **Backend fails with "JWT_SECRET (app.jwt.secret) must be at least 32 bytes":** your `.env` is older than the login feature. Copy the `JWT_SECRET` line from `.env.example` into `.env`.
 - **Port 3307 already in use:** set another `MYSQL_HOST_PORT` in `.env`, then `docker compose up -d` again.
 - **Frontend shows "Backend: unreachable":** start the backend and check http://localhost:8080/api/v1/health.
 - **Flyway checksum mismatch:** an applied migration was edited. Revert the edit and add a new migration instead.

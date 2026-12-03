@@ -35,11 +35,11 @@ export function login(db, { email, password } = {}) {
     (u) => u.email === String(email).trim().toLowerCase(),
   )
   if (!user || user.password !== password) {
-    throw new MockError(401, 'Invalid email or password')
+    throw new MockError(401, 'Invalid email or password', {
+      code: 'INVALID_CREDENTIALS',
+    })
   }
-  if (user.status === 'DEACTIVATED') {
-    throw new MockError(403, 'Account is deactivated')
-  }
+  if (user.status === 'DEACTIVATED') throw deactivated()
   return {
     accessToken: `mock.${user.id}`,
     tokenType: 'Bearer',
@@ -100,11 +100,35 @@ function bearer(request) {
   return header.startsWith('Bearer ') ? header.slice(7) : null
 }
 
+const deactivated = () =>
+  new MockError(403, 'Account is deactivated', { code: 'ACCOUNT_DEACTIVATED' })
+
+// BR-7: while mustChangePassword is set, only these two calls are allowed.
+function allowedBeforePasswordChange(request) {
+  const path = new URL(request.url).pathname
+  return (
+    (request.method === 'GET' && path.endsWith('/api/v1/auth/me')) ||
+    (request.method === 'PUT' && path.endsWith('/api/v1/auth/me/password'))
+  )
+}
+
+// Same checks, codes and order as the backend's JwtAuthenticationFilter.
 export function requireUser(db, request) {
-  const user = userFromToken(db, bearer(request))
-  if (!user) throw new MockError(401, 'Invalid or expired token')
-  if (user.status === 'DEACTIVATED')
-    throw new MockError(403, 'Account is deactivated')
+  const token = bearer(request)
+  if (!token)
+    throw new MockError(401, 'Authentication required', {
+      code: 'UNAUTHORIZED',
+    })
+  const user = userFromToken(db, token)
+  if (!user)
+    throw new MockError(401, 'Invalid or expired token', {
+      code: 'INVALID_TOKEN',
+    })
+  if (user.status === 'DEACTIVATED') throw deactivated()
+  if (user.mustChangePassword && !allowedBeforePasswordChange(request))
+    throw new MockError(403, 'Password change required', {
+      code: 'PASSWORD_CHANGE_REQUIRED',
+    })
   return user
 }
 
@@ -130,8 +154,7 @@ export function changePassword(
   user,
   { currentPassword, newPassword } = {},
 ) {
-  if (user.password !== currentPassword)
-    throw new MockError(403, 'Current password is incorrect')
+  // Validation (400) comes before the password check (403), as in the backend.
   if (!newPassword || !PASSWORD_RE.test(newPassword))
     throw invalid([
       {
@@ -139,6 +162,10 @@ export function changePassword(
         message: 'must be 8-72 characters with a letter and a digit',
       },
     ])
+  if (user.password !== currentPassword)
+    throw new MockError(403, 'Current password is incorrect', {
+      code: 'WRONG_PASSWORD',
+    })
   user.password = newPassword
   user.mustChangePassword = false
 }

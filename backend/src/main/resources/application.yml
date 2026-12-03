@@ -18,6 +18,10 @@ spring:
 app:
   # Decides which calendar day "today" is (due dates, fines, hold expiry). Timestamps stay in UTC.
   timezone: ${APP_TIMEZONE:Asia/Ho_Chi_Minh}
+  jwt:
+    # HMAC key for access tokens, at least 32 bytes. Required: there is no default.
+    secret: ${JWT_SECRET:}
+    expiration: 60m
   cors:
     allowed-origins:
       - http://localhost:5173
