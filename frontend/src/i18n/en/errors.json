@@ -47,6 +47,8 @@
   "LAST_ADMIN": "The last active administrator cannot be deactivated or demoted",
   "MEMBER_SELF_REGISTER": "Members register themselves; they are not created here",
   "INVALID_DATE_RANGE": "The start date must not be after the end date",
+  "INVALID_PERIOD": "Choose a month, or give both a start and an end date (not both ways)",
+  "PERIOD_TOO_LONG": "The period must not be longer than {{maxDays}} days",
   "ISBN_EXISTS": "A book with ISBN {{isbn}} already exists",
   "BOOK_HAS_COPIES": "Remove or withdraw its copies first",
   "AUTHOR_NOT_FOUND": "Author not found",

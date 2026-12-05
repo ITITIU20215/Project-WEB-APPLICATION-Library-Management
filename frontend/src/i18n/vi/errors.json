@@ -47,6 +47,8 @@
   "LAST_ADMIN": "Không thể khóa hoặc hạ quyền quản trị viên cuối cùng còn hoạt động",
   "MEMBER_SELF_REGISTER": "Bạn đọc tự đăng ký tài khoản, không tạo ở đây",
   "INVALID_DATE_RANGE": "Ngày bắt đầu không được sau ngày kết thúc",
+  "INVALID_PERIOD": "Chọn một tháng, hoặc nhập đủ ngày bắt đầu và ngày kết thúc (không dùng cả hai cách)",
+  "PERIOD_TOO_LONG": "Khoảng thời gian không được dài quá {{maxDays}} ngày",
   "ISBN_EXISTS": "Đã có sách với ISBN {{isbn}}",
   "BOOK_HAS_COPIES": "Hãy xóa hoặc thanh lý các bản sao của sách trước",
   "AUTHOR_NOT_FOUND": "Không tìm thấy tác giả",
