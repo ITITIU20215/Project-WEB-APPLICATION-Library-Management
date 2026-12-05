@@ -44,7 +44,21 @@
   "PAYMENT_EXCEEDS_BALANCE": "Số tiền vượt quá số còn nợ",
   "NOTIFICATION_NOT_FOUND": "Không tìm thấy thông báo",
   "SELF_CHANGE": "Bạn không thể tự thay đổi tài khoản của chính mình",
-  "LAST_ADMIN": "Không thể khóa quản trị viên cuối cùng còn hoạt động",
+  "LAST_ADMIN": "Không thể khóa hoặc hạ quyền quản trị viên cuối cùng còn hoạt động",
   "MEMBER_SELF_REGISTER": "Bạn đọc tự đăng ký tài khoản, không tạo ở đây",
-  "INVALID_DATE_RANGE": "Ngày bắt đầu không được sau ngày kết thúc"
+  "INVALID_DATE_RANGE": "Ngày bắt đầu không được sau ngày kết thúc",
+  "ISBN_EXISTS": "Đã có sách với ISBN {{isbn}}",
+  "BOOK_HAS_COPIES": "Hãy xóa hoặc thanh lý các bản sao của sách trước",
+  "AUTHOR_NOT_FOUND": "Không tìm thấy tác giả",
+  "CATEGORY_NOT_FOUND": "Không tìm thấy thể loại",
+  "PUBLISHER_NOT_FOUND": "Không tìm thấy nhà xuất bản",
+  "AUTHOR_IN_USE": "Tác giả này đang có sách nên không xóa được",
+  "CATEGORY_IN_USE": "Thể loại này đang có sách nên không xóa được",
+  "PUBLISHER_IN_USE": "Nhà xuất bản này đang có sách nên không xóa được",
+  "CATEGORY_EXISTS": "Đã có thể loại tên \"{{name}}\"",
+  "PUBLISHER_EXISTS": "Đã có nhà xuất bản tên \"{{name}}\"",
+  "DUPLICATE_BARCODE": "Mã vạch {{barcode}} bị nhập hai lần",
+  "BARCODE_EXISTS": "Mã vạch {{barcode}} đã tồn tại",
+  "COPY_STATUS_NOT_ALLOWED": "Không thể chuyển bản sao từ {{from}} sang {{to}} bằng tay",
+  "COPY_HAS_LOANS": "Bản sao {{barcode}} đã từng được mượn nên không xóa được"
 }

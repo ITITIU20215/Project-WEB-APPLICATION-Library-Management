@@ -146,6 +146,46 @@ export function changeStatus(db, id, status, viewer) {
   return toUserResponse(user)
 }
 
+const ROLES = ['MEMBER', 'LIBRARIAN', 'ADMIN']
+
+// PATCH /users/{id}/role (Admin; the handler checks it), F02 BR-3, BR-4.
+export function changeRole(db, id, role, viewer) {
+  const user = requireVisibleUser(db, id, viewer)
+  if (!ROLES.includes(role)) {
+    throw new MockError(400, 'Validation failed', {
+      code: 'validation',
+      fieldErrors: [
+        { field: 'role', message: 'must be MEMBER, LIBRARIAN or ADMIN' },
+      ],
+    })
+  }
+  if (user.id === viewer.id) {
+    throw new MockError(403, 'You cannot change your own role', {
+      code: 'SELF_CHANGE',
+    })
+  }
+  if (user.role === role) return toUserResponse(user)
+  if (
+    user.role === 'ADMIN' &&
+    user.status === 'ACTIVE' &&
+    activeAdmins(db) <= 1
+  ) {
+    throw new MockError(409, 'The last active admin cannot be demoted', {
+      code: 'LAST_ADMIN',
+    })
+  }
+  const from = user.role
+  user.role = role
+  audit(db, {
+    actorId: viewer.id,
+    action: 'USER_ROLE_CHANGED',
+    entityType: 'USER',
+    entityId: user.id,
+    details: { from, to: role },
+  })
+  return toUserResponse(user)
+}
+
 // UserDetailResponse = UserResponse + activeLoanCount, pendingReservationCount, outstandingFines.
 export function toUserDetail(db, user) {
   return {
