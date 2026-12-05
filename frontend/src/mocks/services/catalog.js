@@ -1,3 +1,4 @@
+import { isValidIsbn, normalizeIsbn } from '../../utils/isbn.js'
 import { nowIso, today } from '../clock.js'
 import { MockError } from '../errors.js'
 import { paginate } from '../paging.js'
@@ -21,7 +22,7 @@ export function fold(text) {
     .toLowerCase()
 }
 
-export const normalizeIsbn = (text) => String(text ?? '').replace(/[-\s]/g, '')
+export { normalizeIsbn, isValidIsbn }
 
 export function availability(db, bookId) {
   let available = 0
@@ -229,23 +230,6 @@ const invalid = (fieldErrors) =>
 const conflict = (message, code, params) =>
   new MockError(409, message, { code, params })
 const blank = (v) => v == null || !String(v).trim()
-
-// ISBN-10 (last digit may be X) or ISBN-13, checksum verified (F03 BR-1).
-export function isValidIsbn(raw) {
-  const s = normalizeIsbn(raw).toUpperCase()
-  if (/^\d{9}[\dX]$/.test(s)) {
-    let sum = 0
-    for (let i = 0; i < 10; i++)
-      sum += (s[i] === 'X' ? 10 : Number(s[i])) * (10 - i)
-    return sum % 11 === 0
-  }
-  if (/^\d{13}$/.test(s)) {
-    let sum = 0
-    for (let i = 0; i < 13; i++) sum += Number(s[i]) * (i % 2 ? 3 : 1)
-    return sum % 10 === 0
-  }
-  return false
-}
 
 function idList(db, collection, ids, field, label) {
   if (!Array.isArray(ids) || ids.length === 0)

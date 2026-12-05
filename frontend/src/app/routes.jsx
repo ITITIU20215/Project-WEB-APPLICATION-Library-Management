@@ -33,6 +33,7 @@ const CopyLookupPage = lazyPage(
 )
 const HoldShelfPage = lazyPage(() => import('../pages/staff/HoldShelfPage.jsx'))
 const LoanListPage = lazyPage(() => import('../pages/staff/LoanListPage.jsx'))
+const BookFormPage = lazyPage(() => import('../pages/staff/BookFormPage.jsx'))
 const UserListPage = lazyPage(() => import('../pages/staff/UserListPage.jsx'))
 const UserDetailPage = lazyPage(
   () => import('../pages/staff/UserDetailPage.jsx'),
@@ -87,8 +88,8 @@ export const routes = [
       guarded('/staff/copies/lookup', CopyLookupPage),
       guarded('/staff/reservations', HoldShelfPage),
       guarded('/staff/loans', LoanListPage),
-      guarded('/staff/books/new', Placeholder),
-      guarded('/staff/books/:id/edit', Placeholder),
+      guarded('/staff/books/new', BookFormPage),
+      guarded('/staff/books/:id/edit', BookFormPage),
       guarded('/staff/catalog/authors', Placeholder),
       guarded('/staff/catalog/categories', Placeholder),
       guarded('/staff/catalog/publishers', Placeholder),

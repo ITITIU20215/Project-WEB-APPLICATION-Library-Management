@@ -1,0 +1,33 @@
+{
+  "bookForm": {
+    "newTitle": "Add book",
+    "newSubtitle": "Enter the title details. Copies are added later on the book page.",
+    "editTitle": "Edit book",
+    "general": "General",
+    "publishing": "Publishing",
+    "isbn": "ISBN",
+    "isbnHelp": "ISBN-10 or ISBN-13, hyphens allowed",
+    "invalidIsbn": "Invalid ISBN (check digit does not match)",
+    "title": "Title",
+    "subtitle": "Subtitle",
+    "authors": "Authors",
+    "authorsPlaceholder": "Type to find authors",
+    "categories": "Categories",
+    "publisher": "Publisher",
+    "noPublisher": "None",
+    "year": "Publication year",
+    "yearRange": "Year from 1450 to {{max}}",
+    "language": "Language",
+    "pages": "Pages",
+    "pagesMin": "Pages must be greater than 0",
+    "coverUrl": "Cover image (URL)",
+    "invalidUrl": "The URL must start with http:// or https://",
+    "description": "Description",
+    "required": "Please fill in this field",
+    "pickOne": "Pick at least one",
+    "create": "Add book",
+    "save": "Save changes",
+    "created": "Added \"{{title}}\"",
+    "saved": "Saved \"{{title}}\""
+  }
+}
