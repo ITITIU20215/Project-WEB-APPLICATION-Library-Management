@@ -24,6 +24,9 @@ import com.library.review.repository.ReviewRepository;
 import com.library.review.repository.WishlistItemRepository;
 import com.library.review.service.ReviewService;
 import com.library.review.service.WishlistService;
+import com.library.search.dto.BookSummary;
+import com.library.search.query.SearchSummaryQuery;
+import com.library.search.service.BookSummaries;
 import com.library.user.entity.User;
 import com.library.user.repository.UserRepository;
 import java.time.Clock;
@@ -56,8 +59,8 @@ import org.testcontainers.mysql.MySQLContainer;
  */
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import({ReviewService.class, WishlistService.class, BookRatingQuery.class, JpaAuditingConfig.class,
-        ReviewIntegrationTest.MovableTime.class})
+@Import({ReviewService.class, WishlistService.class, BookRatingQuery.class, SearchSummaryQuery.class,
+        BookSummaries.class, JpaAuditingConfig.class, ReviewIntegrationTest.MovableTime.class})
 @Testcontainers(disabledWithoutDocker = true)
 class ReviewIntegrationTest {
 
@@ -257,6 +260,30 @@ class ReviewIntegrationTest {
         assertThat(wishlist.existsById(id)).isFalse();
 
         assertError(() -> wishlistService.add(999_999L, as(member1)), HttpStatus.NOT_FOUND, "BOOK_NOT_FOUND");
+    }
+
+    @Test
+    void theWishlistListsTheMembersBooksNewestFirstAsSearchResults() {
+        clock.set("2026-12-01T02:00:00Z");
+        wishlistService.add(bookA.getId(), as(member1));
+        wishlistService.add(bookA.getId(), as(member2));
+        clock.set("2026-12-02T02:00:00Z");
+        wishlistService.add(bookB.getId(), as(member1));
+        wishlistService.add(bookC.getId(), as(member1));
+        review(member2, bookA, 4, "2026-12-03T02:00:00Z");
+
+        List<BookSummary> mine = wishlistService.list(as(member1));
+
+        // Same time: the higher book id first, so the order never changes between calls.
+        assertThat(mine).extracting(BookSummary::id)
+                .containsExactly(bookC.getId(), bookB.getId(), bookA.getId());
+        BookSummary a = mine.get(2);
+        assertThat(a.title()).isEqualTo(bookA.getTitle());
+        assertThat(a.totalCopies()).isPositive();
+        assertThat(a.averageRating()).isEqualTo(4.0);
+        assertThat(a.reviewCount()).isEqualTo(1);
+        assertThat(wishlistService.list(as(member2))).extracting(BookSummary::id).containsExactly(bookA.getId());
+        assertThat(wishlistService.list(as(member3))).isEmpty();
     }
 
     private User user(String email) {
