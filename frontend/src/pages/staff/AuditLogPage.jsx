@@ -122,8 +122,14 @@ export default function AuditLogPage() {
           filters={filters}
           emptyMessage={t('emptyLog')}
           expandable={{
-            expandedRowRender: (e) => <AuditDetails details={e.details} />,
-            rowExpandable: (e) => detailRows(e.details).length > 0,
+            // A fixed expand column makes the expanded row as wide as the
+            // visible table, not the scrolled width, so on a phone the
+            // details wrap instead of running off screen.
+            fixed: 'left',
+            expandedRowRender: (e) => (
+              <AuditDetails details={e.details} action={e.action} />
+            ),
+            rowExpandable: (e) => detailRows(e.details, e.action).length > 0,
           }}
         />
       </ContentCard>

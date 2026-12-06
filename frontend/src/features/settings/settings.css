@@ -1,0 +1,63 @@
+.settings-note {
+  margin-bottom: 16px;
+}
+
+.setting-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 8px 24px;
+  align-items: start;
+  padding: 14px 4px;
+}
+.setting-row + .setting-row {
+  border-top: 1px solid #d5e5f1;
+}
+.setting-row__label {
+  display: block;
+  font-weight: 600;
+  color: #1f2340;
+}
+.setting-row__help {
+  margin-top: 2px;
+  color: #5b6475;
+  font-size: 13px;
+}
+.setting-row__meta {
+  margin-top: 4px;
+  color: #5b6475;
+  font-size: 12px;
+}
+.setting-row__control {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.setting-row__input {
+  flex: 1;
+  min-width: 0;
+}
+.setting-row__hint {
+  min-height: 20px;
+  margin-top: 4px;
+  color: #5b6475;
+  font-size: 12px;
+}
+.setting-row__hint--error {
+  color: #991b1b;
+}
+.setting-row__actions {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .setting-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .setting-row__control {
+    flex-wrap: wrap;
+  }
+  .setting-row__input {
+    flex-basis: 100%;
+  }
+}

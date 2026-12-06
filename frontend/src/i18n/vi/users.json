@@ -63,5 +63,24 @@
     "invalidEmail": "Email không hợp lệ",
     "invalidPhone": "Chỉ gồm số, dấu + và khoảng trắng (8–20 ký tự)",
     "invalidPassword": "Ít nhất 8 ký tự, có cả chữ và số"
+  },
+  "role": {
+    "open": "Đổi vai trò",
+    "title": "Đổi vai trò của {{name}}",
+    "current": "Vai trò hiện tại: {{role}}",
+    "currentTag": "hiện tại",
+    "hint": {
+      "MEMBER": "Mượn, đặt giữ sách và xem tiền phạt của mình",
+      "LIBRARIAN": "Quầy mượn trả, sách, bạn đọc và tiền phạt",
+      "ADMIN": "Toàn quyền, thêm nhân viên, cài đặt và nhật ký"
+    },
+    "note": {
+      "toAdmin": "Người này sẽ có toàn quyền, kể cả đổi vai trò và khóa tài khoản của người khác.",
+      "fromAdmin": "Người này sẽ mất quyền quản trị: thêm nhân viên, cài đặt và nhật ký.",
+      "toMember": "Người này sẽ không vào được quầy và các trang quản lý nữa.",
+      "memberRecords": "Phiếu mượn, lượt đặt giữ và tiền phạt hiện có của người này vẫn giữ nguyên."
+    },
+    "submit": "Đổi vai trò",
+    "changed": "Đã đổi vai trò của {{name}} thành {{role}}"
   }
 }

@@ -24,7 +24,7 @@ export const createAuthor = authors.create
 export const updateAuthor = authors.update
 export const deleteAuthor = authors.remove
 
-export const listCategories = () => categories.list()
+export const listCategories = (params) => categories.list(params)
 export const createCategory = categories.create
 export const updateCategory = categories.update
 export const deleteCategory = categories.remove

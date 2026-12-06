@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { createSeed } from '../seed.js'
 import { login } from './auth.js'
 import {
+  changeRole,
   changeStatus,
   createStaff,
   listUsers,
@@ -170,4 +171,67 @@ test('status changes refuse self, staff for librarians and the last admin', () =
     () => changeStatus(db, second.id, 'DEACTIVATED', admin),
     (e) => e.status === 409 && e.code === 'LAST_ADMIN',
   )
+})
+
+test('changeRole: admin promotes a member and the change is audited', () => {
+  const db = createSeed()
+  const admin = byEmail(db, 'admin@demo.local')
+  const member = byEmail(db, 'member@demo.local')
+  const res = changeRole(db, member.id, 'LIBRARIAN', admin)
+  assert.equal(res.role, 'LIBRARIAN')
+  const entry = db.auditLogs.at(-1)
+  assert.equal(entry.action, 'USER_ROLE_CHANGED')
+  assert.deepEqual(entry.details, { from: 'MEMBER', to: 'LIBRARIAN' })
+  // Same role again: no change, no new audit entry.
+  const count = db.auditLogs.length
+  changeRole(db, member.id, 'LIBRARIAN', admin)
+  assert.equal(db.auditLogs.length, count)
+})
+
+test('changeRole refuses a bad role, self and the last admin', () => {
+  const db = createSeed()
+  const admin = byEmail(db, 'admin@demo.local')
+  const member = byEmail(db, 'member@demo.local')
+  assert.throws(
+    () => changeRole(db, member.id, 'OWNER', admin),
+    (e) => e.status === 400 && e.code === 'validation',
+  )
+  assert.throws(
+    () => changeRole(db, admin.id, 'LIBRARIAN', admin),
+    (e) => e.status === 403 && e.code === 'SELF_CHANGE',
+  )
+  // Two active admins: one may demote the other.
+  const second = createStaff(
+    db,
+    staffBody({ email: 'boss3@demo.local', role: 'ADMIN' }),
+    admin,
+  )
+  assert.equal(changeRole(db, second.id, 'LIBRARIAN', admin).role, 'LIBRARIAN')
+  // `admin` is now the only ACTIVE admin. A deactivated admin account still
+  // holds the role, but demoting the last active one is refused.
+  const dormant = createStaff(
+    db,
+    staffBody({ email: 'boss4@demo.local', role: 'ADMIN' }),
+    admin,
+  )
+  changeStatus(db, dormant.id, 'DEACTIVATED', admin)
+  assert.throws(
+    () => changeRole(db, admin.id, 'MEMBER', dormant),
+    (e) => e.status === 409 && e.code === 'LAST_ADMIN',
+  )
+  // Demoting a deactivated admin is fine: it is not the last active one.
+  assert.equal(changeRole(db, dormant.id, 'LIBRARIAN', admin).role, 'LIBRARIAN')
+})
+
+test('changeRole is for admins only (the handler checks the role)', () => {
+  const db = createSeed()
+  const librarian = byEmail(db, 'librarian@demo.local')
+  const member = byEmail(db, 'member@demo.local')
+  // A librarian cannot even see staff, so a role change on staff is 403.
+  assert.throws(
+    () =>
+      changeRole(db, byEmail(db, 'admin@demo.local').id, 'MEMBER', librarian),
+    (e) => e.status === 403,
+  )
+  assert.equal(member.role, 'MEMBER')
 })

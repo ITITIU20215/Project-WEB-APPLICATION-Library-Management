@@ -1,0 +1,105 @@
+{
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Figures for {{date}}",
+    "refresh": "Refresh",
+    "today": "Today",
+    "loans": "Loans",
+    "holds": "Holds",
+    "library": "Collection and fines",
+    "card": {
+      "checkoutsToday": "Checkouts today",
+      "returnsToday": "Returns today",
+      "activeLoans": "On loan",
+      "overdueLoans": "Overdue",
+      "holdsReady": "Ready for pickup",
+      "holdsPending": "In the queue",
+      "unpaidFines": "Unpaid fines",
+      "collection": "Titles"
+    },
+    "hint": {
+      "overdueLoans": "Open the list to contact members",
+      "collection": "{{count}} copies"
+    },
+    "reports": "Reports"
+  },
+  "period": {
+    "label": "Report period",
+    "month": "By month",
+    "range": "Date range",
+    "thisMonth": "This month",
+    "from": "From",
+    "to": "To",
+    "rangeHint": "At most {{days}} days"
+  },
+  "csv": {
+    "export": "Export CSV",
+    "empty": "There is nothing to export",
+    "done": "Downloaded {{name}}"
+  },
+  "overdue": {
+    "title": "Overdue loans",
+    "subtitle": "Active loans past their due date, longest overdue first. Fines are estimated up to today.",
+    "empty": "No loans are overdue",
+    "col": {
+      "member": "Member",
+      "email": "Email",
+      "phone": "Phone",
+      "book": "Book",
+      "barcode": "Barcode",
+      "dueDate": "Due date",
+      "daysOverdue": "Days overdue",
+      "estimatedFine": "Estimated fine"
+    },
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days"
+  },
+  "circulation": {
+    "title": "Monthly circulation",
+    "subtitle": "Checkouts and returns for each day of the month",
+    "total": {
+      "checkouts": "Checkouts",
+      "returns": "Returns",
+      "renewals": "Renewals",
+      "borrowers": "Members who borrowed",
+      "finesCreated": "Fines charged",
+      "finesCollected": "Fines collected"
+    },
+    "renewalsHint": "An estimate, from loans made in the month",
+    "chartTitle": "Checkouts and returns per day",
+    "view": {
+      "chart": "Chart",
+      "table": "Table"
+    },
+    "chartLabel": "Line chart of checkouts and returns per day in {{month}}",
+    "noActivity": "No checkouts or returns in the selected month",
+    "col": {
+      "date": "Date",
+      "checkouts": "Checkouts",
+      "returns": "Returns"
+    }
+  },
+  "topBooks": {
+    "title": "Most borrowed books",
+    "subtitle": "Ranked by checkouts in the period; ties go by title",
+    "limit": "Top {{count}}",
+    "limitLabel": "Books shown",
+    "empty": "No checkouts in this period",
+    "col": {
+      "rank": "Rank",
+      "book": "Book",
+      "loanCount": "Checkouts"
+    }
+  },
+  "activeMembers": {
+    "title": "Active members",
+    "subtitle": "Members with at least one checkout in the period, most checkouts first",
+    "count": "Members who borrowed",
+    "empty": "No member borrowed in this period",
+    "col": {
+      "member": "Member",
+      "email": "Email",
+      "loanCount": "Checkouts"
+    }
+  }
+}

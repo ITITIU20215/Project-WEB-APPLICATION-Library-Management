@@ -1,16 +1,20 @@
 import { Button, Col, Descriptions, Result, Row, Skeleton } from 'antd'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import { getBook } from '../../api/catalog.js'
 import ContentCard from '../../components/ContentCard.jsx'
 import ErrorState from '../../components/ErrorState.jsx'
 import PageHeader from '../../components/PageHeader.jsx'
+import { useAuth } from '../../context/AuthContext.jsx'
 import AvailabilityChip from '../../features/books/AvailabilityChip.jsx'
 import BookCover from '../../features/books/BookCover.jsx'
+import CopiesSection from '../../features/books/CopiesSection.jsx'
 import HoldButton from '../../features/books/HoldButton.jsx'
 import ReviewsSection from '../../features/books/ReviewsSection.jsx'
+import StaffBookActions from '../../features/books/StaffBookActions.jsx'
 import WishlistToggle from '../../features/books/WishlistToggle.jsx'
 import { useApi } from '../../hooks/useApi.js'
+import { isStaff } from '../../routes/access.js'
 import '../../features/books/books.css'
 
 const joinLinks = (items) =>
@@ -41,6 +45,8 @@ function DetailSkeleton() {
 export default function BookDetailPage() {
   const { t } = useTranslation(['books', 'search', 'nav', 'common'])
   const { id } = useParams()
+  const navigate = useNavigate()
+  const staff = isStaff(useAuth().role)
   const { data, error, reload } = useApi(() => getBook(id), [id])
   // useApi keeps the previous book while the next one loads.
   const book = data && String(data.id) === String(id) ? data : null
@@ -133,6 +139,10 @@ export default function BookDetailPage() {
           <>
             <WishlistToggle key={book.id} bookId={book.id} />
             <HoldButton book={book} onPlaced={reload} />
+            <StaffBookActions
+              book={book}
+              onDeleted={() => navigate('/search', { replace: true })}
+            />
           </>
         }
       />
@@ -157,7 +167,7 @@ export default function BookDetailPage() {
                   {t('field.shelfValue', { location: book.shelfLocation })}
                 </span>
               )}
-              {book.availableCopies === 0 && book.totalCopies > 0 && (
+              {!staff && book.availableCopies === 0 && book.totalCopies > 0 && (
                 <p className="book-status__hint">{t('hold.hint')}</p>
               )}
             </div>
@@ -177,7 +187,7 @@ export default function BookDetailPage() {
               {book.description || t('detail.noDescription')}
             </p>
           </ContentCard>
-          {/* Task 15: staff Edit/Delete actions and the Copies section (F04). */}
+          {staff && <CopiesSection book={book} onChanged={reload} />}
           <ReviewsSection bookId={book.id} />
         </Col>
       </Row>

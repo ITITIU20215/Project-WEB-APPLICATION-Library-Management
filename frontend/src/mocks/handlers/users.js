@@ -3,6 +3,7 @@ import { db } from '../db.js'
 import { api, handle } from '../http.js'
 import { requireRole } from '../services/auth.js'
 import {
+  changeRole,
   changeStatus,
   createStaff,
   listUsers,
@@ -39,6 +40,14 @@ export const userHandlers = [
       return HttpResponse.json(
         toUserDetail(db, requireVisibleUser(db, params.id, viewer)),
       )
+    }),
+  ),
+  http.patch(
+    api('/users/:id/role'),
+    handle(async ({ request, params }) => {
+      const admin = requireRole(db, request, ADMIN)
+      const { role } = await request.json()
+      return HttpResponse.json(changeRole(db, params.id, role, admin))
     }),
   ),
   http.patch(

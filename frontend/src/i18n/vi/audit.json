@@ -12,7 +12,7 @@
     "LOAN": "Phiếu mượn #{{id}}",
     "FINE": "Khoản phạt #{{id}}",
     "USER": "Người dùng #{{id}}",
-    "SETTING": "Cài đặt {{id}}",
+    "SETTING": "Cài đặt: {{id}}",
     "COPY": "Bản sao #{{id}}",
     "BOOK": "Sách #{{id}}",
     "RESERVATION": "Đặt giữ #{{id}}"
@@ -32,6 +32,8 @@
     "HOLD_EXPIRED": "Đặt giữ hết hạn"
   },
   "detail": {
+    "isbn": "ISBN",
+    "title": "Tên sách",
     "barcode": "Mã vạch",
     "memberId": "Mã bạn đọc",
     "fineId": "Mã khoản phạt",

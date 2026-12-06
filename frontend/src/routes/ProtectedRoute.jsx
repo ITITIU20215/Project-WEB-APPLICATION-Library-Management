@@ -1,8 +1,11 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, useLocation } from 'react-router'
 import { Spin } from 'antd'
 import { useAuth } from '../context/AuthContext.jsx'
-import ForbiddenPage from '../pages/ForbiddenPage.jsx'
 import { canAccess, forcedPasswordChangePath } from './access.js'
+
+// Lazy: antd Result and its illustration stay out of the first load.
+const ForbiddenPage = lazy(() => import('../pages/ForbiddenPage.jsx'))
 
 export default function ProtectedRoute({ roles = [], children }) {
   const { user, role, status, signedOutFrom } = useAuth()
@@ -25,6 +28,11 @@ export default function ProtectedRoute({ roles = [], children }) {
   }
   const forced = forcedPasswordChangePath(user, location.pathname)
   if (forced) return <Navigate to={forced} replace />
-  if (!canAccess(role, roles)) return <ForbiddenPage />
+  if (!canAccess(role, roles))
+    return (
+      <Suspense fallback={null}>
+        <ForbiddenPage />
+      </Suspense>
+    )
   return children
 }

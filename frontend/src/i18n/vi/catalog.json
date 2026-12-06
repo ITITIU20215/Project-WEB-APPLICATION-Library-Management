@@ -1,0 +1,120 @@
+{
+  "bookForm": {
+    "newTitle": "Thêm sách",
+    "newSubtitle": "Nhập thông tin đầu sách. Bản sao thêm sau ở trang chi tiết sách.",
+    "editTitle": "Sửa sách",
+    "general": "Thông tin chung",
+    "publishing": "Xuất bản",
+    "isbn": "ISBN",
+    "isbnHelp": "ISBN-10 hoặc ISBN-13, có thể có dấu gạch ngang",
+    "invalidIsbn": "ISBN không hợp lệ (sai số kiểm tra)",
+    "title": "Tên sách",
+    "subtitle": "Tên phụ",
+    "authors": "Tác giả",
+    "authorsPlaceholder": "Gõ để tìm tác giả",
+    "categories": "Thể loại",
+    "publisher": "Nhà xuất bản",
+    "noPublisher": "Không chọn",
+    "year": "Năm xuất bản",
+    "yearRange": "Năm từ 1450 đến {{max}}",
+    "language": "Ngôn ngữ",
+    "pages": "Số trang",
+    "pagesMin": "Số trang phải lớn hơn 0",
+    "coverUrl": "Ảnh bìa (URL)",
+    "invalidUrl": "URL phải bắt đầu bằng http:// hoặc https://",
+    "description": "Giới thiệu",
+    "required": "Vui lòng nhập thông tin này",
+    "pickOne": "Chọn ít nhất một mục",
+    "create": "Thêm sách",
+    "save": "Lưu thay đổi",
+    "created": "Đã thêm sách \"{{title}}\"",
+    "saved": "Đã lưu sách \"{{title}}\""
+  },
+  "bookActions": {
+    "add": "Thêm sách",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "deleteConfirm": "Xóa sách \"{{title}}\"?",
+    "deleteHint": "Chỉ xóa được sách chưa có bản sao nào. Việc xóa được ghi vào nhật ký.",
+    "deleted": "Đã xóa sách \"{{title}}\""
+  },
+  "copies": {
+    "title": "Bản sao",
+    "titleCount_one": "Bản sao ({{count}})",
+    "titleCount_other": "Bản sao ({{count}})",
+    "barcode": "Mã vạch",
+    "status": "Trạng thái",
+    "location": "Vị trí",
+    "acquiredAt": "Ngày nhập",
+    "actions": "Thao tác",
+    "add": "Thêm bản sao",
+    "empty": "Sách này chưa có bản sao nào",
+    "changeStatus": "Đổi trạng thái",
+    "statusConfirm": "Chuyển bản {{barcode}} sang \"{{status}}\"?",
+    "withdrawHint": "Bản đã thanh lý không cho mượn được nữa và không thể chuyển lại.",
+    "statusChanged": "Đã đổi trạng thái bản {{barcode}}",
+    "editLocation": "Sửa vị trí bản {{barcode}}",
+    "locationHelp": "Ví dụ: A-12. Để trống nếu chưa xếp kệ.",
+    "locationSaved": "Đã lưu vị trí bản {{barcode}}",
+    "delete": "Xóa",
+    "deleteConfirm": "Xóa bản {{barcode}}?",
+    "deleteHint": "Chỉ xóa được bản chưa từng cho mượn. Bản đã có lịch sử mượn thì chuyển sang \"Đã thanh lý\".",
+    "deleted": "Đã xóa bản {{barcode}}"
+  },
+  "addCopies": {
+    "title": "Thêm bản sao: {{title}}",
+    "hint": "Mỗi dòng là một bản. Quét mã vạch rồi nhấn Enter để sang dòng mới (tối đa {{max}} bản một lần).",
+    "addRow": "Thêm dòng",
+    "removeRow": "Xóa dòng {{n}}",
+    "required": "Nhập mã vạch",
+    "invalidBarcode": "3–50 ký tự: chữ, số hoặc dấu -",
+    "repeated": "Mã vạch này đã có ở dòng trên",
+    "submit": "Thêm",
+    "added_one": "Đã thêm {{count}} bản sao",
+    "added_other": "Đã thêm {{count}} bản sao"
+  },
+  "catalogPage": {
+    "title": "Danh mục",
+    "subtitle": "Tác giả, thể loại và nhà xuất bản để chọn khi thêm sách",
+    "tab": {
+      "authors": "Tác giả",
+      "categories": "Thể loại",
+      "publishers": "Nhà xuất bản"
+    },
+    "add": {
+      "authors": "Thêm tác giả",
+      "categories": "Thêm thể loại",
+      "publishers": "Thêm nhà xuất bản"
+    },
+    "search": {
+      "authors": "Tìm tác giả theo tên",
+      "categories": "Lọc thể loại theo tên",
+      "publishers": "Lọc nhà xuất bản theo tên"
+    },
+    "col": {
+      "name": "Tên",
+      "bio": "Giới thiệu",
+      "description": "Mô tả",
+      "bookCount": "Số sách",
+      "actions": "Thao tác"
+    },
+    "empty": {
+      "authors": "Chưa có tác giả nào",
+      "categories": "Chưa có thể loại nào",
+      "publishers": "Chưa có nhà xuất bản nào"
+    },
+    "noMatch": "Không có mục nào khớp \"{{q}}\"",
+    "authorsLimit": "Đang hiện {{count}} tác giả đầu tiên. Gõ tên để tìm tác giả khác.",
+    "nameRequired": "Nhập tên",
+    "nameMax": "Tên dài tối đa {{max}} ký tự",
+    "edit": "Sửa {{name}}",
+    "delete": "Xóa",
+    "deleteConfirm": "Xóa \"{{name}}\"?",
+    "deleteHint": "Chỉ xóa được khi không còn sách nào dùng mục này.",
+    "inUse_one": "Đang có {{count}} sách nên không xóa được",
+    "inUse_other": "Đang có {{count}} sách nên không xóa được",
+    "created": "Đã thêm \"{{name}}\"",
+    "saved": "Đã lưu \"{{name}}\"",
+    "deleted": "Đã xóa \"{{name}}\""
+  }
+}

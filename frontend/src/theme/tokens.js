@@ -19,6 +19,10 @@ export const tokens = {
   muted: '#5B6475',
   // Book cover blocks (white initials), one per category in turn.
   cover: ['#2E3191', '#0E6E96', '#166534', '#92400E', '#9F1239'],
+  // Chart series in fixed order (checkouts, returns). primary itself is too
+  // dark for a line, so the first is a lighter step of the same indigo.
+  chart: ['#4A4FC0', '#1C9ACC'],
+  chartGrid: '#E4ECF3',
   status: {
     success: { bg: '#DCFCE7', fg: '#166534' },
     warning: { bg: '#FEF3C7', fg: '#92400E' },

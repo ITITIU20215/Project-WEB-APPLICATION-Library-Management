@@ -15,8 +15,14 @@ const staffGroups = (adminReports) => [
   ]),
   group('manage', [
     item('/staff/loans', 'item.loans', 'SwapOutlined'),
-    item('/search', 'item.books', 'BookOutlined'),
-    item('/staff/catalog/authors', 'item.catalog', 'TagsOutlined'),
+    {
+      ...item('/search', 'item.books', 'BookOutlined'),
+      also: ['/books', '/staff/books'],
+    },
+    {
+      ...item('/staff/catalog/authors', 'item.catalog', 'TagsOutlined'),
+      also: ['/staff/catalog'],
+    },
     item('/staff/users', 'item.users', 'TeamOutlined'),
     item('/staff/fines', 'item.fines', 'DollarOutlined'),
   ]),
@@ -77,15 +83,20 @@ export function menuFor(role) {
   }
 }
 
-// Longest menu path that prefixes the pathname (segment-aware).
+// Menu path whose own path or `also` prefix is the longest one that prefixes
+// the pathname (segment-aware).
 export function selectedPath(groups, pathname) {
   let best = null
+  let bestLength = -1
   for (const g of groups)
     for (const i of g.items)
-      if (
-        (pathname === i.path || pathname.startsWith(`${i.path}/`)) &&
-        (!best || i.path.length > best.length)
-      )
-        best = i.path
+      for (const prefix of [i.path, ...(i.also ?? [])])
+        if (
+          (pathname === prefix || pathname.startsWith(`${prefix}/`)) &&
+          prefix.length > bestLength
+        ) {
+          best = i.path
+          bestLength = prefix.length
+        }
   return best
 }

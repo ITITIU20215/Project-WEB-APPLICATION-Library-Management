@@ -5,6 +5,7 @@ import { circulationHandlers } from './circulation.js'
 import { fineHandlers } from './fines.js'
 import { inventoryHandlers } from './inventory.js'
 import { notificationHandlers } from './notifications.js'
+import { reportHandlers } from './reports.js'
 import { reservationHandlers } from './reservations.js'
 import { reviewHandlers } from './reviews.js'
 import { searchHandlers } from './search.js'
@@ -27,4 +28,5 @@ export const handlers = [
   ...notificationHandlers,
   ...userHandlers,
   ...auditHandlers,
+  ...reportHandlers,
 ]
