@@ -1,0 +1,105 @@
+{
+  "dashboard": {
+    "title": "Tổng quan",
+    "subtitle": "Số liệu ngày {{date}}",
+    "refresh": "Làm mới",
+    "today": "Hôm nay",
+    "loans": "Phiếu mượn",
+    "holds": "Đặt giữ",
+    "library": "Kho sách và tiền phạt",
+    "card": {
+      "checkoutsToday": "Lượt mượn hôm nay",
+      "returnsToday": "Lượt trả hôm nay",
+      "activeLoans": "Đang cho mượn",
+      "overdueLoans": "Quá hạn",
+      "holdsReady": "Chờ bạn đọc nhận",
+      "holdsPending": "Đang xếp hàng",
+      "unpaidFines": "Tiền phạt chưa thu",
+      "collection": "Đầu sách"
+    },
+    "hint": {
+      "overdueLoans": "Xem danh sách để liên hệ bạn đọc",
+      "collection": "{{count}} bản sao"
+    },
+    "reports": "Báo cáo"
+  },
+  "period": {
+    "label": "Kỳ báo cáo",
+    "month": "Theo tháng",
+    "range": "Khoảng ngày",
+    "thisMonth": "Tháng này",
+    "from": "Từ ngày",
+    "to": "Đến ngày",
+    "rangeHint": "Tối đa {{days}} ngày"
+  },
+  "csv": {
+    "export": "Xuất CSV",
+    "empty": "Không có dữ liệu để xuất",
+    "done": "Đã tải {{name}}"
+  },
+  "overdue": {
+    "title": "Phiếu mượn quá hạn",
+    "subtitle": "Phiếu đang mượn đã qua hạn trả, quá hạn lâu nhất ở trên. Tiền phạt là ước tính đến hôm nay.",
+    "empty": "Không có phiếu mượn nào quá hạn",
+    "col": {
+      "member": "Bạn đọc",
+      "email": "Email",
+      "phone": "Số điện thoại",
+      "book": "Sách",
+      "barcode": "Mã vạch",
+      "dueDate": "Hạn trả",
+      "daysOverdue": "Số ngày quá hạn",
+      "estimatedFine": "Tiền phạt ước tính"
+    },
+    "days_one": "{{count}} ngày",
+    "days_other": "{{count}} ngày"
+  },
+  "circulation": {
+    "title": "Lưu thông theo tháng",
+    "subtitle": "Lượt mượn và trả mỗi ngày trong tháng",
+    "total": {
+      "checkouts": "Lượt mượn",
+      "returns": "Lượt trả",
+      "renewals": "Lượt gia hạn",
+      "borrowers": "Bạn đọc có mượn",
+      "finesCreated": "Tiền phạt phát sinh",
+      "finesCollected": "Tiền phạt đã thu"
+    },
+    "renewalsHint": "Ước tính, tính trên phiếu mượn trong tháng",
+    "chartTitle": "Lượt mượn và trả theo ngày",
+    "view": {
+      "chart": "Biểu đồ",
+      "table": "Bảng"
+    },
+    "chartLabel": "Biểu đồ đường lượt mượn và lượt trả mỗi ngày của tháng {{month}}",
+    "noActivity": "Không có lượt mượn hay trả nào trong tháng đã chọn",
+    "col": {
+      "date": "Ngày",
+      "checkouts": "Lượt mượn",
+      "returns": "Lượt trả"
+    }
+  },
+  "topBooks": {
+    "title": "Sách mượn nhiều nhất",
+    "subtitle": "Xếp theo số lượt mượn trong kỳ, cùng số lượt thì theo tên sách",
+    "limit": "Top {{count}}",
+    "limitLabel": "Số sách hiển thị",
+    "empty": "Không có lượt mượn nào trong kỳ này",
+    "col": {
+      "rank": "Hạng",
+      "book": "Sách",
+      "loanCount": "Số lượt mượn"
+    }
+  },
+  "activeMembers": {
+    "title": "Bạn đọc tích cực",
+    "subtitle": "Bạn đọc có ít nhất một lượt mượn trong kỳ, mượn nhiều nhất ở trên",
+    "count": "Bạn đọc có mượn sách",
+    "empty": "Không có bạn đọc nào mượn sách trong kỳ này",
+    "col": {
+      "member": "Bạn đọc",
+      "email": "Email",
+      "loanCount": "Số lượt mượn"
+    }
+  }
+}

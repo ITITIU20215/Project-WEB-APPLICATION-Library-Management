@@ -1,0 +1,73 @@
+/* F10 dashboard and reports */
+
+.dash-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+.dash-group__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5b6475;
+}
+.dash-card {
+  flex: 1;
+}
+/* Same height for every card, with or without a hint line. */
+.dash-card .ant-card {
+  min-height: 116px;
+}
+/* Overdue loans need action: a red edge, with the hint text saying why. */
+.dash-card--alert .ant-card {
+  border-left: 3px solid #991b1b;
+}
+.dash-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.dash-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.period-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.report-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+.report-totals {
+  margin-bottom: 16px;
+}
+.report-chart {
+  width: 100%;
+  height: 320px;
+}
+.report-cell {
+  display: flex;
+  flex-direction: column;
+}
+.report-cell__sub {
+  color: #5b6475;
+  font-size: 12px;
+}
+.report-num {
+  font-variant-numeric: tabular-nums;
+}
+.report-overdue-days {
+  color: #991b1b;
+  font-weight: 600;
+}

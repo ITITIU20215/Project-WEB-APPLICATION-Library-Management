@@ -31,6 +31,12 @@ test('white cover initials pass AA on every cover colour', () => {
   }
 })
 
+test('chart lines stand out from the white card (3:1 for graphics)', () => {
+  for (const c of tokens.chart) {
+    assert.ok(contrastRatio(c, '#FFFFFF') >= 3, c)
+  }
+})
+
 test('status chips pass AA', () => {
   for (const { bg, fg } of Object.values(tokens.status)) {
     assert.ok(contrastRatio(fg, bg) >= 4.5)
