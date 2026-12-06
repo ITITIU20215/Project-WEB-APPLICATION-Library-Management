@@ -3,17 +3,12 @@ package com.library.search.service;
 import com.library.catalog.entity.Book;
 import com.library.common.ApiException;
 import com.library.common.PageResponse;
-import com.library.review.dto.BookRating;
-import com.library.review.query.BookRatingQuery;
 import com.library.search.dto.BookSearchCriteria;
 import com.library.search.dto.BookSort;
-import com.library.search.dto.BookStats;
 import com.library.search.dto.BookSummary;
 import com.library.search.query.BookSearchQuery;
-import com.library.search.query.SearchSummaryQuery;
-import java.util.List;
-import java.util.Map;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -21,22 +16,18 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * The public catalog search (F05): the matching books of one page, each with its copy counts, shelf, queue
- * and rating. The counts come from {@link SearchSummaryQuery} until Hà's {@code BookStatsQuery} (R-01)
- * replaces it.
+ * and rating (see {@link BookSummaries}).
  */
 @Service
 @Transactional(readOnly = true)
 public class BookSearchService {
 
     private final BookSearchQuery searchQuery;
-    private final SearchSummaryQuery summaryQuery;
-    private final BookRatingQuery ratingQuery;
+    private final BookSummaries summaries;
 
-    public BookSearchService(BookSearchQuery searchQuery, SearchSummaryQuery summaryQuery,
-            BookRatingQuery ratingQuery) {
+    public BookSearchService(BookSearchQuery searchQuery, BookSummaries summaries) {
         this.searchQuery = searchQuery;
-        this.summaryQuery = summaryQuery;
-        this.ratingQuery = ratingQuery;
+        this.summaries = summaries;
     }
 
     /**
@@ -53,20 +44,7 @@ public class BookSearchService {
         }
         Page<Book> books = searchQuery.search(criteria, order,
                 PageRequest.of(pageable.getPageNumber(), pageable.getPageSize()));
-        List<Long> ids = books.getContent().stream().map(Book::getId).toList();
-        Map<Long, BookStats> stats = summaryQuery.statsOf(ids);
-        Map<Long, List<String>> authors = summaryQuery.authorNamesOf(ids);
-        Map<Long, Long> categories = summaryQuery.firstCategoryOf(ids);
-        Map<Long, BookRating> ratings = ratingQuery.forBooks(ids);
-        return PageResponse.from(books.map(book -> {
-            Long id = book.getId();
-            BookStats s = stats.getOrDefault(id, BookStats.NONE);
-            BookRating r = ratings.getOrDefault(id, BookRating.NONE);
-            Short year = book.getPublicationYear();
-            return new BookSummary(id, book.getIsbn(), book.getTitle(), authors.getOrDefault(id, List.of()),
-                    book.getCoverUrl(), categories.get(id), book.getLanguage(),
-                    year == null ? null : year.intValue(), s.availableCopies(), s.totalCopies(),
-                    s.shelfLocation(), s.waitingCount(), r.averageRating(), r.reviewCount());
-        }));
+        return PageResponse.from(new PageImpl<>(summaries.of(books.getContent()), books.getPageable(),
+                books.getTotalElements()));
     }
 }

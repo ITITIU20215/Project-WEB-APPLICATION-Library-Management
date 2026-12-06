@@ -24,8 +24,8 @@ import org.springframework.data.domain.Sort;
 class BookSearchServiceTest {
 
     private final BookSearchQuery query = mock(BookSearchQuery.class);
-    private final BookSearchService service = new BookSearchService(query, mock(SearchSummaryQuery.class),
-            mock(BookRatingQuery.class));
+    private final BookSearchService service = new BookSearchService(query,
+            new BookSummaries(mock(SearchSummaryQuery.class), mock(BookRatingQuery.class)));
 
     @Test
     void sortDefaultsToRelevanceWithAKeywordAndNewestWithout() {

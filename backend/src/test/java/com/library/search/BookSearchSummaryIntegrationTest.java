@@ -10,6 +10,7 @@ import com.library.search.dto.BookSummary;
 import com.library.search.query.BookSearchQuery;
 import com.library.search.query.SearchSummaryQuery;
 import com.library.search.service.BookSearchService;
+import com.library.search.service.BookSummaries;
 import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Map;
@@ -33,7 +34,8 @@ import org.testcontainers.mysql.MySQLContainer;
  */
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import({BookSearchQuery.class, SearchSummaryQuery.class, BookRatingQuery.class, BookSearchService.class})
+@Import({BookSearchQuery.class, SearchSummaryQuery.class, BookRatingQuery.class, BookSummaries.class,
+        BookSearchService.class})
 @Testcontainers(disabledWithoutDocker = true)
 class BookSearchSummaryIntegrationTest {
 
