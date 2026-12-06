@@ -29,5 +29,48 @@
     "save": "Lưu thay đổi",
     "created": "Đã thêm sách \"{{title}}\"",
     "saved": "Đã lưu sách \"{{title}}\""
+  },
+  "bookActions": {
+    "add": "Thêm sách",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "deleteConfirm": "Xóa sách \"{{title}}\"?",
+    "deleteHint": "Chỉ xóa được sách chưa có bản sao nào. Việc xóa được ghi vào nhật ký.",
+    "deleted": "Đã xóa sách \"{{title}}\""
+  },
+  "copies": {
+    "title": "Bản sao",
+    "titleCount_one": "Bản sao ({{count}})",
+    "titleCount_other": "Bản sao ({{count}})",
+    "barcode": "Mã vạch",
+    "status": "Trạng thái",
+    "location": "Vị trí",
+    "acquiredAt": "Ngày nhập",
+    "actions": "Thao tác",
+    "add": "Thêm bản sao",
+    "empty": "Sách này chưa có bản sao nào",
+    "changeStatus": "Đổi trạng thái",
+    "statusConfirm": "Chuyển bản {{barcode}} sang \"{{status}}\"?",
+    "withdrawHint": "Bản đã thanh lý không cho mượn được nữa và không thể chuyển lại.",
+    "statusChanged": "Đã đổi trạng thái bản {{barcode}}",
+    "editLocation": "Sửa vị trí bản {{barcode}}",
+    "locationHelp": "Ví dụ: A-12. Để trống nếu chưa xếp kệ.",
+    "locationSaved": "Đã lưu vị trí bản {{barcode}}",
+    "delete": "Xóa",
+    "deleteConfirm": "Xóa bản {{barcode}}?",
+    "deleteHint": "Chỉ xóa được bản chưa từng cho mượn. Bản đã có lịch sử mượn thì chuyển sang \"Đã thanh lý\".",
+    "deleted": "Đã xóa bản {{barcode}}"
+  },
+  "addCopies": {
+    "title": "Thêm bản sao: {{title}}",
+    "hint": "Mỗi dòng là một bản. Quét mã vạch rồi nhấn Enter để sang dòng mới (tối đa {{max}} bản một lần).",
+    "addRow": "Thêm dòng",
+    "removeRow": "Xóa dòng {{n}}",
+    "required": "Nhập mã vạch",
+    "invalidBarcode": "3–50 ký tự: chữ, số hoặc dấu -",
+    "repeated": "Mã vạch này đã có ở dòng trên",
+    "submit": "Thêm",
+    "added_one": "Đã thêm {{count}} bản sao",
+    "added_other": "Đã thêm {{count}} bản sao"
   }
 }
