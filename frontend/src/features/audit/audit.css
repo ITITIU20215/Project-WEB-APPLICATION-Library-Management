@@ -20,3 +20,30 @@
   color: #5b6475;
   font-size: 13px;
 }
+
+/* HistoryDrawer: one block per entry, newest first. */
+.audit-history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: opacity 150ms;
+}
+.audit-history--loading {
+  opacity: 0.55;
+}
+.audit-history__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  border-bottom: 1px solid #d5e5f1;
+}
+.audit-history__entry:first-child {
+  padding-top: 0;
+}
+.audit-history__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}

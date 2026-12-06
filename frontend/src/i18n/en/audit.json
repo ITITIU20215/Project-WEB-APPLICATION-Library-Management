@@ -8,6 +8,11 @@
   "system": "System",
   "empty": "No history yet",
   "noDetails": "No details",
+  "history": {
+    "button": "History",
+    "open": "Show the history of {{record}}",
+    "title": "History: {{record}}"
+  },
   "entity": {
     "LOAN": "Loan #{{id}}",
     "FINE": "Fine #{{id}}",

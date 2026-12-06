@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Tag } from 'antd'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -5,16 +6,21 @@ import { listLoans } from '../../api/circulation.js'
 import DataTable from '../../components/DataTable.jsx'
 import DateText from '../../components/DateText.jsx'
 import StatusChip from '../../components/StatusChip.jsx'
+import { useAuth } from '../../context/AuthContext.jsx'
+import HistoryDrawer, { HistoryButton } from '../audit/HistoryDrawer.jsx'
 import { tokens } from '../../theme/tokens.js'
 import '../../pages/staff/staff.css'
 
-// F06 staff loan table (GET /loans); overdue rows are tinted.
+// F06 staff loan table (GET /loans); overdue rows are tinted. Admins get a
+// History button per loan (F13).
 export default function LoanTable({
   filters,
   showMember = true,
   emptyMessage,
 }) {
   const { t } = useTranslation('loans')
+  const { role } = useAuth()
+  const [history, setHistory] = useState(null)
 
   const columns = [
     {
@@ -84,15 +90,25 @@ export default function LoanTable({
         <StatusChip kind="loan" status={l.overdue ? 'OVERDUE' : l.status} />
       ),
     },
+    role === 'ADMIN' && {
+      key: 'history',
+      title: '',
+      render: (_, l) => (
+        <HistoryButton entityType="LOAN" entityId={l.id} onOpen={setHistory} />
+      ),
+    },
   ].filter(Boolean)
 
   return (
-    <DataTable
-      columns={columns}
-      fetchPage={listLoans}
-      filters={filters}
-      rowClassName={(l) => (l.overdue ? 'staff-row--overdue' : '')}
-      emptyMessage={emptyMessage ?? t('staff.empty')}
-    />
+    <>
+      <DataTable
+        columns={columns}
+        fetchPage={listLoans}
+        filters={filters}
+        rowClassName={(l) => (l.overdue ? 'staff-row--overdue' : '')}
+        emptyMessage={emptyMessage ?? t('staff.empty')}
+      />
+      <HistoryDrawer record={history} onClose={() => setHistory(null)} />
+    </>
   )
 }
