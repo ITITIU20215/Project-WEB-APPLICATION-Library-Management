@@ -8,6 +8,11 @@
   "system": "Hệ thống",
   "empty": "Chưa có lịch sử nào",
   "noDetails": "Không có chi tiết",
+  "history": {
+    "button": "Lịch sử",
+    "open": "Xem lịch sử của {{record}}",
+    "title": "Lịch sử: {{record}}"
+  },
   "entity": {
     "LOAN": "Phiếu mượn #{{id}}",
     "FINE": "Khoản phạt #{{id}}",

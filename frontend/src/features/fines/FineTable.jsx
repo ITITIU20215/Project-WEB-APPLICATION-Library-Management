@@ -8,12 +8,14 @@ import DateText from '../../components/DateText.jsx'
 import MoneyText from '../../components/MoneyText.jsx'
 import StatusChip from '../../components/StatusChip.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
+import HistoryDrawer, { HistoryButton } from '../audit/HistoryDrawer.jsx'
 import RecordPaymentDialog from './RecordPaymentDialog.jsx'
 import WaiveFineDialog from './WaiveFineDialog.jsx'
 import '../../pages/staff/staff.css'
 
 // F08 staff fine table: Record payment for staff, Waive for Admins, on
-// UNPAID fines. `onChanged` runs after either action.
+// UNPAID fines. `onChanged` runs after either action. Admins also get a
+// History button on every fine (F13).
 export default function FineTable({
   filters,
   showMember = true,
@@ -24,6 +26,7 @@ export default function FineTable({
   const { role } = useAuth()
   const [paying, setPaying] = useState(null)
   const [waiving, setWaiving] = useState(null)
+  const [history, setHistory] = useState(null)
   const [version, setVersion] = useState(0)
 
   const done = () => {
@@ -84,23 +87,42 @@ export default function FineTable({
     {
       key: 'actions',
       title: t('staff.col.actions'),
-      render: (_, f) =>
-        f.status === 'UNPAID' ? (
-          <div className="staff-actions">
-            <Button size="small" type="primary" onClick={() => setPaying(f)}>
-              {t('staff.pay')}
-            </Button>
-            {role === 'ADMIN' && (
-              <Button size="small" danger onClick={() => setWaiving(f)}>
-                {t('staff.waive')}
+      render: (_, f) => {
+        const admin = role === 'ADMIN'
+        const historyButton = admin && (
+          <HistoryButton
+            entityType="FINE"
+            entityId={f.id}
+            onOpen={setHistory}
+          />
+        )
+        if (f.status === 'UNPAID')
+          return (
+            <div className="staff-actions">
+              <Button size="small" type="primary" onClick={() => setPaying(f)}>
+                {t('staff.pay')}
               </Button>
-            )}
-          </div>
-        ) : f.status === 'WAIVED' && f.waiveReason ? (
+              {admin && (
+                <Button size="small" danger onClick={() => setWaiving(f)}>
+                  {t('staff.waive')}
+                </Button>
+              )}
+              {historyButton}
+            </div>
+          )
+        const waived = f.status === 'WAIVED' && f.waiveReason && (
           <span className="staff-cell__sub">
             {t('waived', { reason: f.waiveReason })}
           </span>
-        ) : null,
+        )
+        if (!historyButton) return waived || null
+        return (
+          <div className="staff-actions">
+            {waived}
+            {historyButton}
+          </div>
+        )
+      },
     },
   ].filter(Boolean)
 
@@ -123,6 +145,7 @@ export default function FineTable({
         onClose={() => setWaiving(null)}
         onDone={done}
       />
+      <HistoryDrawer record={history} onClose={() => setHistory(null)} />
     </>
   )
 }
