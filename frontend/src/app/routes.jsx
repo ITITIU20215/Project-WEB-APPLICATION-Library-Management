@@ -44,6 +44,19 @@ const CreateStaffPage = lazyPage(
 )
 const FineListPage = lazyPage(() => import('../pages/staff/FineListPage.jsx'))
 const AuditLogPage = lazyPage(() => import('../pages/staff/AuditLogPage.jsx'))
+const DashboardPage = lazyPage(() => import('../pages/staff/DashboardPage.jsx'))
+const OverdueReportPage = lazyPage(
+  () => import('../pages/staff/reports/OverdueReportPage.jsx'),
+)
+const CirculationReportPage = lazyPage(
+  () => import('../pages/staff/reports/CirculationReportPage.jsx'),
+)
+const TopBooksReportPage = lazyPage(
+  () => import('../pages/staff/reports/TopBooksReportPage.jsx'),
+)
+const ActiveMembersReportPage = lazyPage(
+  () => import('../pages/staff/reports/ActiveMembersReportPage.jsx'),
+)
 const Placeholder = lazyPage(() => import('../pages/PlaceholderPage.jsx'))
 
 const page = (Page) => (
@@ -85,7 +98,7 @@ export const routes = [
       guarded('/desk/checkout', CheckoutPage),
       guarded('/desk/return', ReturnPage),
 
-      guarded('/staff', Placeholder),
+      guarded('/staff', DashboardPage),
       guarded('/staff/copies/lookup', CopyLookupPage),
       guarded('/staff/reservations', HoldShelfPage),
       guarded('/staff/loans', LoanListPage),
@@ -98,10 +111,10 @@ export const routes = [
       guarded('/staff/users/new', CreateStaffPage),
       guarded('/staff/users/:id', UserDetailPage),
       guarded('/staff/fines', FineListPage),
-      guarded('/staff/reports/overdue', Placeholder),
-      guarded('/staff/reports/circulation', Placeholder),
-      guarded('/staff/reports/top-books', Placeholder),
-      guarded('/staff/reports/active-members', Placeholder),
+      guarded('/staff/reports/overdue', OverdueReportPage),
+      guarded('/staff/reports/circulation', CirculationReportPage),
+      guarded('/staff/reports/top-books', TopBooksReportPage),
+      guarded('/staff/reports/active-members', ActiveMembersReportPage),
       guarded('/staff/settings', Placeholder),
       guarded('/staff/audit', AuditLogPage),
 
