@@ -44,6 +44,9 @@ export default function RegisterPage() {
       } else {
         setError(errorMessage(err))
       }
+    } finally {
+      // Also after success: if the move to /login is cut short (Back while
+      // the login page loads), the form must not stay stuck on loading.
       setSubmitting(false)
     }
   }

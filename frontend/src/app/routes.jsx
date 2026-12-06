@@ -1,13 +1,15 @@
 import { lazy, Suspense } from 'react'
 import { createBrowserRouter } from 'react-router'
-import AppLayout from '../layouts/AppLayout.jsx'
 import AuthLayout from '../layouts/AuthLayout.jsx'
-import NotFoundPage from '../pages/NotFoundPage.jsx'
 import ProtectedRoute from '../routes/ProtectedRoute.jsx'
 import { rolesFor } from '../routes/access.js'
 import { PageSpinner } from './AppProviders.jsx'
 
 const lazyPage = (load) => lazy(load)
+
+// Lazy so the login page does not load the sidebar, header menus and drawer.
+const AppLayout = lazyPage(() => import('../layouts/AppLayout.jsx'))
+const NotFoundPage = lazyPage(() => import('../pages/NotFoundPage.jsx'))
 
 const LoginPage = lazyPage(() => import('../pages/auth/LoginPage.jsx'))
 const RegisterPage = lazyPage(() => import('../pages/auth/RegisterPage.jsx'))
@@ -78,7 +80,7 @@ export const routes = [
     children: [open('/login', LoginPage), open('/register', RegisterPage)],
   },
   {
-    element: <AppLayout />,
+    element: page(AppLayout),
     children: [
       open('/', SearchPage),
       open('/search', SearchPage),
@@ -117,7 +119,7 @@ export const routes = [
       guarded('/staff/settings', SettingsPage),
       guarded('/staff/audit', AuditLogPage),
 
-      { path: '*', element: <NotFoundPage /> },
+      { path: '*', element: page(NotFoundPage) },
     ],
   },
 ]

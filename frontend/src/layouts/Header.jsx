@@ -1,12 +1,11 @@
-import { App, Avatar, Button, Dropdown, Grid, Segmented, Space } from 'antd'
+import { App, Avatar, Button, Dropdown, Grid, Space } from 'antd'
 import { MenuOutlined } from '@ant-design/icons'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import logo from '../assets/hcmiu-logo.svg'
 import { useAuth } from '../context/AuthContext.jsx'
 import NotificationBell from '../features/notifications/NotificationBell.jsx'
-import { useLanguage } from '../i18n/useLanguage.js'
 import { tokens } from '../theme/tokens.js'
+import { BrandBlock, LanguageSwitch } from './Brand.jsx'
 
 const isMock =
   import.meta.env.MODE === 'development' || import.meta.env.MODE === 'demo'
@@ -16,35 +15,6 @@ function initials(name = '') {
   if (!parts.length) return '?'
   const text = parts.length === 1 ? parts[0][0] : parts[0][0] + parts.at(-1)[0]
   return text.toUpperCase()
-}
-
-export function LanguageSwitch() {
-  const { t } = useTranslation('nav')
-  const { lang, setLang } = useLanguage()
-  return (
-    <Segmented
-      size="small"
-      aria-label={t('header.languageSwitch')}
-      value={lang === 'en' ? 'EN' : 'VI'}
-      options={['VI', 'EN']}
-      onChange={(v) => setLang(v.toLowerCase())}
-    />
-  )
-}
-
-export function BrandBlock() {
-  const { t } = useTranslation('common')
-  return (
-    <>
-      <Link to="/" className="app-header__logo" aria-label={t('app.name')}>
-        <img src={logo} alt="" />
-      </Link>
-      <div className="app-header__name">
-        <div className="app-header__title">{t('app.name')}</div>
-        <div className="app-header__subtitle">{t('app.subtitle')}</div>
-      </div>
-    </>
-  )
 }
 
 export default function Header({ onToggleMenu }) {
