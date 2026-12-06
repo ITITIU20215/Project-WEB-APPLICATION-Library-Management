@@ -41,35 +41,55 @@ function YearRange({ yearFrom, yearTo, onCommit }) {
   )
 }
 
-export default function FilterPanel({ query, categories, onChange }) {
+export default function FilterPanel({
+  query,
+  categories,
+  categoriesFailed = false,
+  onRetryCategories,
+  onChange,
+}) {
   const { t } = useTranslation('search')
   const hasFilters = activeFilterCount(query) > 0
+  let categoryBody
+  if (categories) {
+    categoryBody = (
+      <Radio.Group
+        className="filter-panel__radios"
+        value={query.categoryId ?? 0}
+        onChange={(e) => onChange({ categoryId: e.target.value || null })}
+      >
+        <Radio value={0}>{t('filters.allCategories')}</Radio>
+        {categories.map((c) => (
+          <Radio key={c.id} value={c.id}>
+            <span className="filter-panel__option">
+              <span>{c.name}</span>
+              {c.bookCount != null && (
+                <span className="filter-panel__count">{c.bookCount}</span>
+              )}
+            </span>
+          </Radio>
+        ))}
+      </Radio.Group>
+    )
+  } else if (categoriesFailed) {
+    // The search itself still works; only the category list is missing.
+    categoryBody = (
+      <p className="filter-panel__failed">
+        {t('filters.categoriesFailed')}{' '}
+        <Button type="link" size="small" onClick={onRetryCategories}>
+          {t('common:action.retry')}
+        </Button>
+      </p>
+    )
+  } else {
+    categoryBody = <Skeleton active title={false} paragraph={{ rows: 5 }} />
+  }
 
   return (
     <div className="filter-panel">
       <section>
         <h2 className="filter-panel__label">{t('filters.category')}</h2>
-        {categories ? (
-          <Radio.Group
-            className="filter-panel__radios"
-            value={query.categoryId ?? 0}
-            onChange={(e) => onChange({ categoryId: e.target.value || null })}
-          >
-            <Radio value={0}>{t('filters.allCategories')}</Radio>
-            {categories.map((c) => (
-              <Radio key={c.id} value={c.id}>
-                <span className="filter-panel__option">
-                  <span>{c.name}</span>
-                  {c.bookCount != null && (
-                    <span className="filter-panel__count">{c.bookCount}</span>
-                  )}
-                </span>
-              </Radio>
-            ))}
-          </Radio.Group>
-        ) : (
-          <Skeleton active title={false} paragraph={{ rows: 5 }} />
-        )}
+        {categoryBody}
       </section>
 
       <section>

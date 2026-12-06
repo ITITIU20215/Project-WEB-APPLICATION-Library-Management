@@ -114,6 +114,8 @@ export default function SearchPage() {
     <FilterPanel
       query={query}
       categories={categoryList}
+      categoriesFailed={Boolean(categories.error)}
+      onRetryCategories={categories.reload}
       onChange={(patch) => apply(patch)}
     />
   )
