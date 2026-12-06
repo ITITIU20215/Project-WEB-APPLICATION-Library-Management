@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useSettingText } from '../settings/useSettingText.js'
 import DateText from '../../components/DateText.jsx'
 import AuditDetails from './AuditDetails.jsx'
 import { recordId } from './auditView.js'
@@ -10,6 +11,10 @@ export function useAuditColumns({
   withDetails = true,
 } = {}) {
   const { t } = useTranslation('audit')
+  const setting = useSettingText()
+  // A setting has no numeric id: show its name instead of its key.
+  const recordLabel = (e) =>
+    e.entityType === 'SETTING' ? setting.label(recordId(e)) : recordId(e)
   return [
     {
       key: 'time',
@@ -31,14 +36,14 @@ export function useAuditColumns({
       title: t('col.record'),
       render: (_, e) =>
         t(`entity.${e.entityType}`, {
-          id: recordId(e),
-          defaultValue: `${e.entityType} #${recordId(e)}`,
+          id: recordLabel(e),
+          defaultValue: `${e.entityType} #${recordLabel(e)}`,
         }),
     },
     withDetails && {
       key: 'details',
       title: '',
-      render: (_, e) => <AuditDetails details={e.details} />,
+      render: (_, e) => <AuditDetails details={e.details} action={e.action} />,
     },
   ].filter(Boolean)
 }

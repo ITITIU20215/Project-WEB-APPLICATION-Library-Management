@@ -24,6 +24,14 @@ const KNOWN = new Map(
   SETTING_GROUPS.flatMap((g) => g.items.map((i) => [i.key, i])),
 )
 
+// Translation id of a setting key (translation keys cannot hold dots).
+export const settingId = (key) => key.replaceAll('.', '_')
+
+// The unit of a setting the page knows, or null for any other key.
+export const settingUnit = (key) => KNOWN.get(key)?.unit ?? null
+
+export const isKnownSetting = (key) => KNOWN.has(key)
+
 // Puts the API's settings in their groups. A key the page does not know yet
 // (a later migration) goes in an "other" group with the server's description,
 // so it can still be edited.

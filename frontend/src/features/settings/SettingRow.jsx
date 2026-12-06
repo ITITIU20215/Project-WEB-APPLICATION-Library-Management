@@ -3,11 +3,16 @@ import { App, Button, InputNumber } from 'antd'
 import { useTranslation } from 'react-i18next'
 import { updateSetting } from '../../api/settings.js'
 import { useLanguage } from '../../i18n/useLanguage.js'
-import { formatDateTime, formatMoney } from '../../utils/format.js'
+import { formatDateTime } from '../../utils/format.js'
 import { useErrorMessage } from '../../utils/useErrorMessage.js'
-import { checkValue, isChanged, toApiValue, toNumber } from './settings.js'
-
-const idOf = (key) => key.replaceAll('.', '_')
+import {
+  checkValue,
+  isChanged,
+  settingId,
+  toApiValue,
+  toNumber,
+} from './settings.js'
+import { useSettingText } from './useSettingText.js'
 
 // One setting: label and help on the left, the input and its Save on the
 // right. Remounted (by key) after a save, so the draft starts from the new
@@ -15,6 +20,7 @@ const idOf = (key) => key.replaceAll('.', '_')
 export default function SettingRow({ setting, onSaved }) {
   const { t } = useTranslation('settings')
   const { lang } = useLanguage()
+  const text = useSettingText()
   const { message } = App.useApp()
   const errorMessage = useErrorMessage()
   const saved = toNumber(setting.value)
@@ -22,19 +28,12 @@ export default function SettingRow({ setting, onSaved }) {
   const [error, setError] = useState(null)
   const [saving, setSaving] = useState(false)
 
-  const id = idOf(setting.key)
-  const label = setting.known
-    ? t(`label.${id}`)
-    : (setting.description ?? setting.key)
+  const id = settingId(setting.key)
+  const label = text.label(setting.key, setting.description ?? setting.key)
   const help = setting.known ? t(`help.${id}`) : setting.key
   const money = setting.unit === 'money'
   const grouping = new Intl.NumberFormat(lang === 'vi' ? 'vi-VN' : 'en-US')
-  const show = (n) =>
-    money
-      ? formatMoney(n, lang)
-      : setting.unit
-        ? `${grouping.format(n)} ${t(`unit.${setting.unit}`, { count: n })}`
-        : grouping.format(n)
+  const show = (n) => text.value(setting.unit, n)
   const min = toNumber(setting.min)
   const max = toNumber(setting.max)
   const changed = isChanged(setting, draft)

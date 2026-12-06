@@ -12,7 +12,7 @@
     "LOAN": "Loan #{{id}}",
     "FINE": "Fine #{{id}}",
     "USER": "User #{{id}}",
-    "SETTING": "Setting {{id}}",
+    "SETTING": "Setting: {{id}}",
     "COPY": "Copy #{{id}}",
     "BOOK": "Book #{{id}}",
     "RESERVATION": "Hold #{{id}}"
@@ -32,6 +32,8 @@
     "HOLD_EXPIRED": "Hold expired"
   },
   "detail": {
+    "isbn": "ISBN",
+    "title": "Title",
     "barcode": "Barcode",
     "memberId": "Member ID",
     "fineId": "Fine ID",
