@@ -9,14 +9,16 @@ import {
   Select,
   Skeleton,
 } from 'antd'
-import { FilterOutlined } from '@ant-design/icons'
+import { FilterOutlined, PlusOutlined } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useParams, useSearchParams } from 'react-router'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { listCategoriesWithCounts, searchBooks } from '../../api/search.js'
 import ContentCard from '../../components/ContentCard.jsx'
 import EmptyState from '../../components/EmptyState.jsx'
 import ErrorState from '../../components/ErrorState.jsx'
 import PageHeader from '../../components/PageHeader.jsx'
+import { useAuth } from '../../context/AuthContext.jsx'
+import StaffBookActions from '../../features/books/StaffBookActions.jsx'
 import BookResultCard from '../../features/search/BookResultCard.jsx'
 import FilterPanel from '../../features/search/FilterPanel.jsx'
 import {
@@ -29,6 +31,7 @@ import {
   toSearchParams,
 } from '../../features/search/searchQuery.js'
 import { useApi } from '../../hooks/useApi.js'
+import { isStaff } from '../../routes/access.js'
 import { tokens } from '../../theme/tokens.js'
 import '../../features/search/search.css'
 
@@ -52,7 +55,8 @@ function ResultSkeleton() {
 }
 
 export default function SearchPage() {
-  const { t } = useTranslation(['search', 'nav', 'common'])
+  const { t } = useTranslation(['search', 'nav', 'common', 'catalog'])
+  const staff = isStaff(useAuth().role)
   const [searchParams, setSearchParams] = useSearchParams()
   const { id: routeCategory } = useParams()
   const navigate = useNavigate()
@@ -162,6 +166,15 @@ export default function SearchPage() {
               key={book.id}
               book={book}
               categoryName={categoryName(book.categoryId)}
+              actions={
+                staff ? (
+                  <StaffBookActions
+                    book={book}
+                    size="small"
+                    onDeleted={results.reload}
+                  />
+                ) : null
+              }
             />
           ))}
         </div>
@@ -192,6 +205,15 @@ export default function SearchPage() {
         ]}
         title={routeCategoryInfo?.name ?? t('title')}
         subtitle={routeCategoryInfo?.description ?? t('subtitle')}
+        actions={
+          staff ? (
+            <Link to="/staff/books/new">
+              <Button type="primary" icon={<PlusOutlined />}>
+                {t('catalog:bookActions.add')}
+              </Button>
+            </Link>
+          ) : null
+        }
       />
 
       <Input.Search

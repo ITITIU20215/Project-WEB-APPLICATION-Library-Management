@@ -29,5 +29,48 @@
     "save": "Save changes",
     "created": "Added \"{{title}}\"",
     "saved": "Saved \"{{title}}\""
+  },
+  "bookActions": {
+    "add": "Add book",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete \"{{title}}\"?",
+    "deleteHint": "Only a book without copies can be deleted. The deletion is written to the audit log.",
+    "deleted": "Deleted \"{{title}}\""
+  },
+  "copies": {
+    "title": "Copies",
+    "titleCount_one": "Copies ({{count}})",
+    "titleCount_other": "Copies ({{count}})",
+    "barcode": "Barcode",
+    "status": "Status",
+    "location": "Location",
+    "acquiredAt": "Acquired",
+    "actions": "Actions",
+    "add": "Add copies",
+    "empty": "This book has no copies yet",
+    "changeStatus": "Change status",
+    "statusConfirm": "Set copy {{barcode}} to \"{{status}}\"?",
+    "withdrawHint": "A withdrawn copy cannot be lent again and cannot be changed back.",
+    "statusChanged": "Changed the status of copy {{barcode}}",
+    "editLocation": "Edit location of copy {{barcode}}",
+    "locationHelp": "For example A-12. Leave empty if it is not shelved yet.",
+    "locationSaved": "Saved the location of copy {{barcode}}",
+    "delete": "Delete",
+    "deleteConfirm": "Delete copy {{barcode}}?",
+    "deleteHint": "Only a copy that was never lent can be deleted. Withdraw a copy that has loans instead.",
+    "deleted": "Deleted copy {{barcode}}"
+  },
+  "addCopies": {
+    "title": "Add copies: {{title}}",
+    "hint": "One row per copy. Scan a barcode and press Enter for a new row (up to {{max}} copies at a time).",
+    "addRow": "Add row",
+    "removeRow": "Remove row {{n}}",
+    "required": "Enter a barcode",
+    "invalidBarcode": "3–50 characters: letters, digits or -",
+    "repeated": "This barcode is already in a row above",
+    "submit": "Add",
+    "added_one": "Added {{count}} copy",
+    "added_other": "Added {{count}} copies"
   }
 }
