@@ -3,6 +3,7 @@ import { DatePicker, Segmented } from 'antd'
 import dayjs from 'dayjs'
 import { useTranslation } from 'react-i18next'
 import { useLanguage } from '../../i18n/useLanguage.js'
+import { libraryToday } from '../../utils/format.js'
 import { MAX_PERIOD_DAYS } from './reports.js'
 
 const MONTH = 'YYYY-MM'
@@ -14,7 +15,7 @@ export default function PeriodPicker({ period, onChange, monthOnly = false }) {
   const { t } = useTranslation('reports')
   const { lang } = useLanguage()
   const [mode, setMode] = useState(period.from ? 'range' : 'month')
-  const endOfToday = dayjs().endOf('day')
+  const endOfToday = dayjs(libraryToday(), DAY).endOf('day')
 
   const month = (
     <DatePicker

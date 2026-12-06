@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router'
-import { BrandBlock, LanguageSwitch } from './Header.jsx'
+import { BrandBlock, LanguageSwitch } from './Brand.jsx'
 import './layout.css'
 
 export default function AuthLayout() {
