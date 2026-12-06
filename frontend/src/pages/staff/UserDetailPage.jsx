@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Alert, App, Button, Descriptions, Skeleton, Tabs, Tag } from 'antd'
+import { UserSwitchOutlined } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 import { listReservations } from '../../api/reservations.js'
@@ -15,6 +17,8 @@ import { useAuth } from '../../context/AuthContext.jsx'
 import HistoryTab from '../../features/audit/HistoryTab.jsx'
 import FineTable from '../../features/fines/FineTable.jsx'
 import LoanTable from '../../features/loans/LoanTable.jsx'
+import ChangeRoleDialog from '../../features/users/ChangeRoleDialog.jsx'
+import { canChangeRole } from '../../features/users/roles.js'
 import { useApi } from '../../hooks/useApi.js'
 import { useTabParam } from '../../hooks/useTabParam.js'
 import { useErrorMessage } from '../../utils/useErrorMessage.js'
@@ -132,7 +136,8 @@ function Profile({ user }) {
   )
 }
 
-// F02 /staff/users/:id: profile, counts, tabs, deactivate / reactivate.
+// F02 /staff/users/:id: profile, counts, tabs, deactivate / reactivate, and
+// change role (Admin).
 export default function UserDetailPage() {
   const { id } = useParams()
   const { t } = useTranslation(['users', 'nav'])
@@ -141,6 +146,7 @@ export default function UserDetailPage() {
   const confirm = useConfirmDialog()
   const errorMessage = useErrorMessage()
   const [tab, setTab] = useTabParam('profile')
+  const [changingRole, setChangingRole] = useState(false)
   const detail = useApi(() => getUser(id), [id])
   const user = detail.data
 
@@ -262,12 +268,32 @@ export default function UserDetailPage() {
         subtitle={isSelf ? t('detail.self') : user.email}
         actions={
           !isSelf && (
-            <Button danger={deactivating} onClick={onToggleStatus}>
-              {t(deactivating ? 'detail.deactivate' : 'detail.reactivate')}
-            </Button>
+            <>
+              {canChangeRole(role, me?.id, user) && (
+                <Button
+                  icon={<UserSwitchOutlined />}
+                  onClick={() => setChangingRole(true)}
+                >
+                  {t('role.open')}
+                </Button>
+              )}
+              <Button danger={deactivating} onClick={onToggleStatus}>
+                {t(deactivating ? 'detail.deactivate' : 'detail.reactivate')}
+              </Button>
+            </>
           )
         }
       />
+      {changingRole && (
+        <ChangeRoleDialog
+          user={user}
+          onClose={() => setChangingRole(false)}
+          onChanged={() => {
+            setChangingRole(false)
+            detail.reload()
+          }}
+        />
+      )}
       <UserSummary user={user} />
       <ContentCard>
         <Tabs

@@ -79,3 +79,26 @@
   color: #5b6475;
   font-size: 12px;
 }
+
+/* Change role dialog */
+.role-dialog__current {
+  margin: 0 0 12px;
+  color: #5b6475;
+}
+.role-dialog__options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.role-dialog__tag {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #eef0f7;
+  color: #5b6475;
+  font-size: 11px;
+}
+.role-dialog__note {
+  margin-top: 8px;
+}

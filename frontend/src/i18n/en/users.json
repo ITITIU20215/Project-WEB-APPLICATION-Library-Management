@@ -63,5 +63,24 @@
     "invalidEmail": "Enter a valid email",
     "invalidPhone": "Digits, + and spaces only (8–20 characters)",
     "invalidPassword": "At least 8 characters with a letter and a digit"
+  },
+  "role": {
+    "open": "Change role",
+    "title": "Change the role of {{name}}",
+    "current": "Current role: {{role}}",
+    "currentTag": "current",
+    "hint": {
+      "MEMBER": "Borrow and hold books, see their own fines",
+      "LIBRARIAN": "Desk, books, members and fines",
+      "ADMIN": "Everything, plus staff, settings and the audit log"
+    },
+    "note": {
+      "toAdmin": "This person will have every right, including changing roles and deactivating other accounts.",
+      "fromAdmin": "This person will lose admin rights: adding staff, settings and the audit log.",
+      "toMember": "This person will no longer reach the desk or the staff pages.",
+      "memberRecords": "This person's current loans, holds and fines stay as they are."
+    },
+    "submit": "Change role",
+    "changed": "Changed the role of {{name}} to {{role}}"
   }
 }
