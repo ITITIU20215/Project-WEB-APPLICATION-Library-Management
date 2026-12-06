@@ -16,14 +16,51 @@ test('details become typed rows, without empty values', () => {
       { key: 'method', value: 'CASH', kind: 'method' },
     ],
   )
-  assert.deepEqual(detailRows({ from: 'ACTIVE', to: 'DEACTIVATED' }), [
-    { key: 'from', value: 'ACTIVE', kind: 'userStatus' },
-    { key: 'to', value: 'DEACTIVATED', kind: 'userStatus' },
+  assert.deepEqual(detailRows({ email: 'a@x.vn', role: 'LIBRARIAN' }), [
+    { key: 'email', value: 'a@x.vn', kind: 'text' },
+    { key: 'role', value: 'LIBRARIAN', kind: 'role' },
   ])
-  assert.deepEqual(detailRows({ key: 'loan.period.days', from: '14' }), [
-    { key: 'key', value: 'loan.period.days', kind: 'text' },
-    { key: 'from', value: '14', kind: 'text' },
+})
+
+test('the action says what from and to hold', () => {
+  const change = (action, from, to) =>
+    detailRows({ from, to }, action).map((r) => r.kind)
+  assert.deepEqual(change('USER_ROLE_CHANGED', 'MEMBER', 'LIBRARIAN'), [
+    'role',
+    'role',
   ])
+  assert.deepEqual(change('USER_STATUS_CHANGED', 'ACTIVE', 'DEACTIVATED'), [
+    'userStatus',
+    'userStatus',
+  ])
+  assert.deepEqual(change('COPY_STATUS_CHANGED', 'AVAILABLE', 'DAMAGED'), [
+    'copyStatus',
+    'copyStatus',
+  ])
+  // Without a known action, from and to stay plain text.
+  assert.deepEqual(change(undefined, 'ACTIVE', 'DEACTIVATED'), ['text', 'text'])
+})
+
+test('a setting change carries the setting and its unit', () => {
+  assert.deepEqual(
+    detailRows(
+      { key: 'loan.period.days', from: '14', to: '21' },
+      'SETTING_CHANGED',
+    ),
+    [
+      { key: 'key', value: 'loan.period.days', kind: 'setting' },
+      { key: 'from', value: '14', kind: 'settingValue', unit: 'days' },
+      { key: 'to', value: '21', kind: 'settingValue', unit: 'days' },
+    ],
+  )
+  assert.deepEqual(
+    detailRows({ key: 'fine.per.day', to: '7000' }, 'SETTING_CHANGED')[1],
+    { key: 'to', value: '7000', kind: 'settingValue', unit: 'money' },
+  )
+  assert.deepEqual(
+    detailRows({ key: 'later.key', to: '3' }, 'SETTING_CHANGED')[1],
+    { key: 'to', value: '3', kind: 'settingValue', unit: null },
+  )
 })
 
 test('no details give no rows', () => {

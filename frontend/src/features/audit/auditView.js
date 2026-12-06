@@ -1,24 +1,37 @@
+import { settingUnit } from '../settings/settings.js'
+
 const KIND_BY_KEY = {
   amount: 'money',
   method: 'method',
   role: 'role',
   dueDate: 'date',
 }
-const USER_STATUSES = ['ACTIVE', 'DEACTIVATED']
+
+// What `from` and `to` hold for each action that records a change.
+const CHANGE_KIND_BY_ACTION = {
+  USER_ROLE_CHANGED: 'role',
+  USER_STATUS_CHANGED: 'userStatus',
+  COPY_STATUS_CHANGED: 'copyStatus',
+  SETTING_CHANGED: 'settingValue',
+}
 
 // An audit entry's `details` as display rows. `kind` says how to show the
-// value: money, method, role, date, userStatus or text.
-export function detailRows(details) {
+// value: money, method, role, date, userStatus, copyStatus, setting,
+// settingValue (with the setting's `unit`) or text.
+export function detailRows(details, action) {
   if (!details || typeof details !== 'object') return []
+  const changeKind = CHANGE_KIND_BY_ACTION[action]
   return Object.entries(details)
     .filter(([, value]) => value !== null && value !== undefined)
-    .map(([key, value]) => ({
-      key,
-      value,
-      kind:
-        KIND_BY_KEY[key] ??
-        (USER_STATUSES.includes(value) ? 'userStatus' : 'text'),
-    }))
+    .map(([key, value]) => {
+      if (action === 'SETTING_CHANGED' && key === 'key')
+        return { key, value, kind: 'setting' }
+      if (changeKind && (key === 'from' || key === 'to'))
+        return changeKind === 'settingValue'
+          ? { key, value, kind: changeKind, unit: settingUnit(details.key) }
+          : { key, value, kind: changeKind }
+      return { key, value, kind: KIND_BY_KEY[key] ?? 'text' }
+    })
 }
 
 // F13 action names, in the order the action filter lists them.

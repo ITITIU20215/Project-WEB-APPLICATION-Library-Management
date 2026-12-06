@@ -122,8 +122,10 @@ export default function AuditLogPage() {
           filters={filters}
           emptyMessage={t('emptyLog')}
           expandable={{
-            expandedRowRender: (e) => <AuditDetails details={e.details} />,
-            rowExpandable: (e) => detailRows(e.details).length > 0,
+            expandedRowRender: (e) => (
+              <AuditDetails details={e.details} action={e.action} />
+            ),
+            rowExpandable: (e) => detailRows(e.details, e.action).length > 0,
           }}
         />
       </ContentCard>
