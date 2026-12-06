@@ -86,6 +86,15 @@
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
 }
+.filter-panel__failed {
+  margin: 0;
+  color: #5b6475;
+  font-size: 13px;
+}
+.filter-panel__failed .ant-btn-link {
+  padding: 0;
+  height: auto;
+}
 .filter-panel__years {
   display: grid;
   grid-template-columns: 1fr auto 1fr;

@@ -7,6 +7,7 @@
     "open": "Filters",
     "category": "Category",
     "allCategories": "All categories",
+    "categoriesFailed": "Could not load the categories.",
     "language": "Language",
     "anyLanguage": "Any",
     "year": "Publication year",
