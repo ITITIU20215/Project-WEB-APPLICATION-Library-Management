@@ -475,9 +475,7 @@ export function updateCategory(db, id, body) {
   assertNameFree(db, 'categories', 'CATEGORY', 'Category', name, category.id)
   Object.assign(category, {
     name,
-    description: blank(body?.description)
-      ? category.description
-      : String(body.description),
+    description: blank(body?.description) ? null : String(body.description),
     updatedAt: nowIso(),
   })
   return toCategory(category)

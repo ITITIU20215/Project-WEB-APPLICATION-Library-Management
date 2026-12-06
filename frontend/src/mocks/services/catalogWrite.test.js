@@ -158,10 +158,12 @@ test('category and publisher names are unique, ignoring case', () => {
     name: 'Triết học',
     description: 'Sách triết',
   })
-  assert.equal(
-    updateCategory(db, cat.id, { name: 'Triết học' }).name,
-    'Triết học',
-  )
+  // PUT replaces the category: a blank description clears it.
+  assert.deepEqual(updateCategory(db, cat.id, { name: 'Triết học' }), {
+    id: cat.id,
+    name: 'Triết học',
+    description: null,
+  })
   assert.throws(
     () => updateCategory(db, cat.id, { name: existing }),
     (e) => e.status === 409 && e.code === 'CATEGORY_EXISTS',

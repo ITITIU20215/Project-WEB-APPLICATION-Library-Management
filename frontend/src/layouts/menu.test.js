@@ -46,6 +46,10 @@ test('staff book pages select the Books item, not the dashboard', () => {
   assert.equal(selectedPath(groups, '/staff'), '/staff')
   assert.equal(selectedPath(groups, '/staff/loans'), '/staff/loans')
   assert.equal(selectedPath(groups, '/staff/bookshelf'), '/staff')
+  assert.equal(
+    selectedPath(groups, '/staff/catalog/publishers'),
+    '/staff/catalog/authors',
+  )
 })
 
 test('member pages keep their own item', () => {
