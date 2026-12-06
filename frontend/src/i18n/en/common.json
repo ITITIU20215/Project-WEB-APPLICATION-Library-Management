@@ -21,8 +21,7 @@
   },
   "state": {
     "loading": "Loading...",
-    "empty": "No data",
-    "underConstruction": "Under construction"
+    "empty": "No data"
   },
   "barcode": {
     "label": "Scan or enter barcode"
@@ -57,8 +56,5 @@
       "ACTIVE": "Active",
       "DEACTIVATED": "Deactivated"
     }
-  },
-  "placeholder": {
-    "hint": "This page is coming soon."
   }
 }

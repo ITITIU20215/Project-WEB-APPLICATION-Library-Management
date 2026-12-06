@@ -1,0 +1,53 @@
+{
+  "title": "Cài đặt",
+  "subtitle": "Quy định mượn sách, tiền phạt và giữ chỗ. Bạn đọc xem các mức này ở trang Quy định thư viện.",
+  "history": "Lịch sử thay đổi",
+  "note": {
+    "title": "Chỉ áp dụng cho phiếu mượn mới",
+    "body": "Phiếu đang mượn giữ nguyên hạn trả và khoản phạt đã có giữ nguyên số tiền. Mỗi lần lưu được ghi vào nhật ký.",
+    "rules": "Xem trang Quy định thư viện"
+  },
+  "group": {
+    "loans": "Mượn sách",
+    "fines": "Tiền phạt",
+    "holds": "Giữ chỗ",
+    "other": "Khác"
+  },
+  "label": {
+    "loan_period_days": "Thời hạn mượn",
+    "loan_max_active": "Số sách mượn cùng lúc",
+    "loan_max_renewals": "Số lần gia hạn",
+    "fine_per_day": "Tiền phạt mỗi ngày trễ",
+    "fine_block_threshold": "Ngưỡng tạm khóa mượn",
+    "hold_pickup_days": "Thời hạn nhận sách giữ"
+  },
+  "help": {
+    "loan_period_days": "Số ngày từ lúc mượn đến hạn trả",
+    "loan_max_active": "Số cuốn tối đa một bạn đọc đang mượn",
+    "loan_max_renewals": "Số lần tối đa một phiếu mượn được gia hạn",
+    "fine_per_day": "Tiền phạt cho mỗi ngày trả sách trễ",
+    "fine_block_threshold": "Khi tiền phạt chưa trả đạt mức này, bạn đọc không mượn hay đặt giữ được",
+    "hold_pickup_days": "Số ngày bạn đọc có để đến quầy nhận sách đã giữ"
+  },
+  "unit": {
+    "days_one": "ngày",
+    "days_other": "ngày",
+    "books_one": "cuốn",
+    "books_other": "cuốn",
+    "times_one": "lần",
+    "times_other": "lần",
+    "money": "₫"
+  },
+  "range": "Từ {{min}} đến {{max}}",
+  "updated": "Cập nhật {{date}}",
+  "updatedBy": "Cập nhật {{date}} bởi {{name}}",
+  "save": "Lưu",
+  "undo": "Hoàn tác",
+  "saved": "Đã lưu {{label}}: {{value}}",
+  "error": {
+    "required": "Nhập một giá trị",
+    "number": "Nhập một số",
+    "integer": "Nhập số nguyên",
+    "range": "Nhập giá trị từ {{min}} đến {{max}}"
+  }
+}
