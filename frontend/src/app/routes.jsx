@@ -45,6 +45,7 @@ const CreateStaffPage = lazyPage(
 const FineListPage = lazyPage(() => import('../pages/staff/FineListPage.jsx'))
 const AuditLogPage = lazyPage(() => import('../pages/staff/AuditLogPage.jsx'))
 const DashboardPage = lazyPage(() => import('../pages/staff/DashboardPage.jsx'))
+const SettingsPage = lazyPage(() => import('../pages/staff/SettingsPage.jsx'))
 const OverdueReportPage = lazyPage(
   () => import('../pages/staff/reports/OverdueReportPage.jsx'),
 )
@@ -57,7 +58,6 @@ const TopBooksReportPage = lazyPage(
 const ActiveMembersReportPage = lazyPage(
   () => import('../pages/staff/reports/ActiveMembersReportPage.jsx'),
 )
-const Placeholder = lazyPage(() => import('../pages/PlaceholderPage.jsx'))
 
 const page = (Page) => (
   <Suspense fallback={<PageSpinner />}>
@@ -72,7 +72,6 @@ const guarded = (path, Page) => ({
 })
 const open = (path, Page) => ({ path, element: page(Page) })
 
-// Later tasks replace `Placeholder` in one entry per page.
 export const routes = [
   {
     element: <AuthLayout />,
@@ -115,7 +114,7 @@ export const routes = [
       guarded('/staff/reports/circulation', CirculationReportPage),
       guarded('/staff/reports/top-books', TopBooksReportPage),
       guarded('/staff/reports/active-members', ActiveMembersReportPage),
-      guarded('/staff/settings', Placeholder),
+      guarded('/staff/settings', SettingsPage),
       guarded('/staff/audit', AuditLogPage),
 
       { path: '*', element: <NotFoundPage /> },

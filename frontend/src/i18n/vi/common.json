@@ -21,8 +21,7 @@
   },
   "state": {
     "loading": "Đang tải...",
-    "empty": "Không có dữ liệu",
-    "underConstruction": "Đang xây dựng"
+    "empty": "Không có dữ liệu"
   },
   "barcode": {
     "label": "Quét hoặc nhập mã vạch"
@@ -57,8 +56,5 @@
       "ACTIVE": "Hoạt động",
       "DEACTIVATED": "Đã khóa"
     }
-  },
-  "placeholder": {
-    "hint": "Trang này sẽ sớm được hoàn thiện."
   }
 }

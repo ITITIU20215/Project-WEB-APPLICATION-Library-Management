@@ -1,0 +1,53 @@
+{
+  "title": "Settings",
+  "subtitle": "Rules for loans, fines and holds. Members see these values on the Library rules page.",
+  "history": "Change history",
+  "note": {
+    "title": "Applies to new loans only",
+    "body": "Current loans keep their due dates and existing fines keep their amounts. Every save is written to the audit log.",
+    "rules": "See the Library rules page"
+  },
+  "group": {
+    "loans": "Loans",
+    "fines": "Fines",
+    "holds": "Holds",
+    "other": "Other"
+  },
+  "label": {
+    "loan_period_days": "Loan period",
+    "loan_max_active": "Books on loan at once",
+    "loan_max_renewals": "Renewals",
+    "fine_per_day": "Fine per day late",
+    "fine_block_threshold": "Borrowing block threshold",
+    "hold_pickup_days": "Hold pickup window"
+  },
+  "help": {
+    "loan_period_days": "Days from checkout to the due date",
+    "loan_max_active": "Most books one member can have on loan",
+    "loan_max_renewals": "Most times one loan can be renewed",
+    "fine_per_day": "Fine for each day a book comes back late",
+    "fine_block_threshold": "When unpaid fines reach this amount, the member cannot borrow or place holds",
+    "hold_pickup_days": "Days a member has to collect a held book at the desk"
+  },
+  "unit": {
+    "days_one": "day",
+    "days_other": "days",
+    "books_one": "book",
+    "books_other": "books",
+    "times_one": "time",
+    "times_other": "times",
+    "money": "₫"
+  },
+  "range": "From {{min}} to {{max}}",
+  "updated": "Updated {{date}}",
+  "updatedBy": "Updated {{date}} by {{name}}",
+  "save": "Save",
+  "undo": "Undo",
+  "saved": "Saved {{label}}: {{value}}",
+  "error": {
+    "required": "Enter a value",
+    "number": "Enter a number",
+    "integer": "Enter a whole number",
+    "range": "Enter a value from {{min}} to {{max}}"
+  }
+}
