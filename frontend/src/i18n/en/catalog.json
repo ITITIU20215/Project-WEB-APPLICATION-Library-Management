@@ -72,5 +72,49 @@
     "submit": "Add",
     "added_one": "Added {{count}} copy",
     "added_other": "Added {{count}} copies"
+  },
+  "catalogPage": {
+    "title": "Catalog",
+    "subtitle": "Authors, categories and publishers to pick from when adding books",
+    "tab": {
+      "authors": "Authors",
+      "categories": "Categories",
+      "publishers": "Publishers"
+    },
+    "add": {
+      "authors": "Add author",
+      "categories": "Add category",
+      "publishers": "Add publisher"
+    },
+    "search": {
+      "authors": "Search authors by name",
+      "categories": "Filter categories by name",
+      "publishers": "Filter publishers by name"
+    },
+    "col": {
+      "name": "Name",
+      "bio": "About",
+      "description": "Description",
+      "bookCount": "Books",
+      "actions": "Actions"
+    },
+    "empty": {
+      "authors": "No authors yet",
+      "categories": "No categories yet",
+      "publishers": "No publishers yet"
+    },
+    "noMatch": "Nothing matches \"{{q}}\"",
+    "authorsLimit": "Showing the first {{count}} authors. Type a name to find others.",
+    "nameRequired": "Enter a name",
+    "nameMax": "The name can be at most {{max}} characters",
+    "edit": "Edit {{name}}",
+    "delete": "Delete",
+    "deleteConfirm": "Delete \"{{name}}\"?",
+    "deleteHint": "It can only be deleted when no book uses it.",
+    "inUse_one": "Used by {{count}} book, so it cannot be deleted",
+    "inUse_other": "Used by {{count}} books, so it cannot be deleted",
+    "created": "Added \"{{name}}\"",
+    "saved": "Saved \"{{name}}\"",
+    "deleted": "Deleted \"{{name}}\""
   }
 }

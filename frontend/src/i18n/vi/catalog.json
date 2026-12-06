@@ -72,5 +72,49 @@
     "submit": "Thêm",
     "added_one": "Đã thêm {{count}} bản sao",
     "added_other": "Đã thêm {{count}} bản sao"
+  },
+  "catalogPage": {
+    "title": "Danh mục",
+    "subtitle": "Tác giả, thể loại và nhà xuất bản để chọn khi thêm sách",
+    "tab": {
+      "authors": "Tác giả",
+      "categories": "Thể loại",
+      "publishers": "Nhà xuất bản"
+    },
+    "add": {
+      "authors": "Thêm tác giả",
+      "categories": "Thêm thể loại",
+      "publishers": "Thêm nhà xuất bản"
+    },
+    "search": {
+      "authors": "Tìm tác giả theo tên",
+      "categories": "Lọc thể loại theo tên",
+      "publishers": "Lọc nhà xuất bản theo tên"
+    },
+    "col": {
+      "name": "Tên",
+      "bio": "Giới thiệu",
+      "description": "Mô tả",
+      "bookCount": "Số sách",
+      "actions": "Thao tác"
+    },
+    "empty": {
+      "authors": "Chưa có tác giả nào",
+      "categories": "Chưa có thể loại nào",
+      "publishers": "Chưa có nhà xuất bản nào"
+    },
+    "noMatch": "Không có mục nào khớp \"{{q}}\"",
+    "authorsLimit": "Đang hiện {{count}} tác giả đầu tiên. Gõ tên để tìm tác giả khác.",
+    "nameRequired": "Nhập tên",
+    "nameMax": "Tên dài tối đa {{max}} ký tự",
+    "edit": "Sửa {{name}}",
+    "delete": "Xóa",
+    "deleteConfirm": "Xóa \"{{name}}\"?",
+    "deleteHint": "Chỉ xóa được khi không còn sách nào dùng mục này.",
+    "inUse_one": "Đang có {{count}} sách nên không xóa được",
+    "inUse_other": "Đang có {{count}} sách nên không xóa được",
+    "created": "Đã thêm \"{{name}}\"",
+    "saved": "Đã lưu \"{{name}}\"",
+    "deleted": "Đã xóa \"{{name}}\""
   }
 }

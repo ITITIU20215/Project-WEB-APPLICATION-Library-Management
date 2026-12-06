@@ -19,7 +19,10 @@ const staffGroups = (adminReports) => [
       ...item('/search', 'item.books', 'BookOutlined'),
       also: ['/books', '/staff/books'],
     },
-    item('/staff/catalog/authors', 'item.catalog', 'TagsOutlined'),
+    {
+      ...item('/staff/catalog/authors', 'item.catalog', 'TagsOutlined'),
+      also: ['/staff/catalog'],
+    },
     item('/staff/users', 'item.users', 'TeamOutlined'),
     item('/staff/fines', 'item.fines', 'DollarOutlined'),
   ]),
