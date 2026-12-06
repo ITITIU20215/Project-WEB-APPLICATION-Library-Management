@@ -10,9 +10,11 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.library.common.ApiException;
+import com.library.review.query.BookRatingQuery;
 import com.library.search.dto.BookSearchCriteria;
 import com.library.search.dto.BookSort;
 import com.library.search.query.BookSearchQuery;
+import com.library.search.query.SearchSummaryQuery;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Page;
@@ -22,7 +24,8 @@ import org.springframework.data.domain.Sort;
 class BookSearchServiceTest {
 
     private final BookSearchQuery query = mock(BookSearchQuery.class);
-    private final BookSearchService service = new BookSearchService(query);
+    private final BookSearchService service = new BookSearchService(query, mock(SearchSummaryQuery.class),
+            mock(BookRatingQuery.class));
 
     @Test
     void sortDefaultsToRelevanceWithAKeywordAndNewestWithout() {
