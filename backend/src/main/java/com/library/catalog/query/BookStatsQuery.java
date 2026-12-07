@@ -1,8 +1,8 @@
-package com.library.search.query;
+package com.library.catalog.query;
 
+import com.library.catalog.dto.BookStats;
 import com.library.inventory.entity.CopyStatus;
 import com.library.reservation.entity.ReservationStatus;
-import com.library.search.dto.BookStats;
 import jakarta.persistence.EntityManager;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -12,19 +12,21 @@ import java.util.Map;
 import org.springframework.stereotype.Repository;
 
 /**
- * What a page of search results shows besides the book itself: copy counts, shelf, queue, author names and
- * category. A fixed number of queries per page, never one per book.
+ * What a list of books shows besides the book itself (R-01): copy counts, shelf, queue, author names and
+ * category. A fixed number of queries per list, never one per book. Used through
+ * {@link com.library.catalog.service.BookSummaries} by the book list and detail (F03), the search (F05) and
+ * the wishlist (F12).
  *
- * <p>Temporary until Hà's R-01 ({@code catalog.query.BookStatsQuery} and the shared {@code BookSummary}) is
- * merged; the search then uses those and this class goes away. It only reads, with the same rules as the
- * frontend mock: {@code WITHDRAWN} copies do not count, the waiting count is {@code PENDING} holds.
+ * <p>Rules, as in the frontend mock: {@code WITHDRAWN} copies do not count; available = {@code AVAILABLE}
+ * copies; the shelf is that of an available copy, else of any copy still in the collection; the waiting
+ * count is {@code PENDING} holds.
  */
 @Repository
-public class SearchSummaryQuery {
+public class BookStatsQuery {
 
     private final EntityManager entityManager;
 
-    public SearchSummaryQuery(EntityManager entityManager) {
+    public BookStatsQuery(EntityManager entityManager) {
         this.entityManager = entityManager;
     }
 

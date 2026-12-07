@@ -12,6 +12,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.library.catalog.dto.BookSummary;
 import com.library.common.ApiException;
 import com.library.common.security.CurrentUser;
 import com.library.review.dto.ReviewPageResponse;
@@ -19,7 +20,6 @@ import com.library.review.dto.ReviewRequest;
 import com.library.review.dto.ReviewResponse;
 import com.library.review.service.ReviewService;
 import com.library.review.service.WishlistService;
-import com.library.search.dto.BookSummary;
 import com.library.support.ImportSecurityConfig;
 import com.library.support.WithLibraryUser;
 import com.library.user.entity.Role;

@@ -1,8 +1,8 @@
 package com.library.review.controller;
 
+import com.library.catalog.dto.BookSummary;
 import com.library.common.security.CurrentUser;
 import com.library.review.service.WishlistService;
-import com.library.search.dto.BookSummary;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;

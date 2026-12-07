@@ -2,15 +2,15 @@ package com.library.search;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.library.catalog.dto.BookStats;
+import com.library.catalog.dto.BookSummary;
+import com.library.catalog.query.BookStatsQuery;
+import com.library.catalog.service.BookSummaries;
 import com.library.common.PageResponse;
 import com.library.review.query.BookRatingQuery;
 import com.library.search.dto.BookSearchCriteria;
-import com.library.search.dto.BookStats;
-import com.library.search.dto.BookSummary;
 import com.library.search.query.BookSearchQuery;
-import com.library.search.query.SearchSummaryQuery;
 import com.library.search.service.BookSearchService;
-import com.library.search.service.BookSummaries;
 import jakarta.persistence.EntityManager;
 import java.util.List;
 import java.util.Map;
@@ -34,7 +34,7 @@ import org.testcontainers.mysql.MySQLContainer;
  */
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import({BookSearchQuery.class, SearchSummaryQuery.class, BookRatingQuery.class, BookSummaries.class,
+@Import({BookSearchQuery.class, BookStatsQuery.class, BookRatingQuery.class, BookSummaries.class,
         BookSearchService.class})
 @Testcontainers(disabledWithoutDocker = true)
 class BookSearchSummaryIntegrationTest {
@@ -43,7 +43,7 @@ class BookSearchSummaryIntegrationTest {
     @ServiceConnection
     static MySQLContainer mysql = new MySQLContainer("mysql:8.4");
 
-    @Autowired SearchSummaryQuery summaryQuery;
+    @Autowired BookStatsQuery statsQuery;
     @Autowired BookSearchService searchService;
     @Autowired EntityManager entityManager;
 
@@ -75,7 +75,7 @@ class BookSearchSummaryIntegrationTest {
 
     @Test
     void copiesOutsideTheCollectionDoNotCountAndTheShelfPrefersAnAvailableCopy() {
-        Map<Long, BookStats> stats = summaryQuery.statsOf(List.of(1L, 2L, 3L, 4L, 5L, 101L));
+        Map<Long, BookStats> stats = statsQuery.statsOf(List.of(1L, 2L, 3L, 4L, 5L, 101L));
 
         assertThat(stats.get(1L)).isEqualTo(new BookStats(1, 2, "A-01-3", 0));
         assertThat(stats.get(2L)).isEqualTo(new BookStats(0, 3, "A-02-1", 2));
@@ -83,16 +83,16 @@ class BookSearchSummaryIntegrationTest {
         assertThat(stats.get(4L)).isEqualTo(BookStats.NONE);
         assertThat(stats.get(5L)).isEqualTo(new BookStats(3, 3, "A-05-1", 0));
         assertThat(stats.get(101L)).isEqualTo(BookStats.NONE);
-        assertThat(summaryQuery.statsOf(List.of())).isEmpty();
+        assertThat(statsQuery.statsOf(List.of())).isEmpty();
     }
 
     @Test
     void authorsAndTheFirstCategoryComeForTheWholePage() {
-        assertThat(summaryQuery.authorNamesOf(List.of(1L, 3L, 101L)))
+        assertThat(statsQuery.authorNamesOf(List.of(1L, 3L, 101L)))
                 .containsExactlyInAnyOrderEntriesOf(Map.of(
                         1L, List.of("Robert C. Martin"),
                         3L, List.of("David Thomas", "Andrew Hunt")));
-        assertThat(summaryQuery.firstCategoryOf(List.of(6L, 7L, 101L)))
+        assertThat(statsQuery.firstCategoryOf(List.of(6L, 7L, 101L)))
                 .containsExactlyInAnyOrderEntriesOf(Map.of(6L, 1L, 7L, 4L));
     }
 

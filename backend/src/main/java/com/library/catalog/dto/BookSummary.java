@@ -1,13 +1,10 @@
-package com.library.search.dto;
+package com.library.catalog.dto;
 
 import java.util.List;
 
 /**
- * One search result (F05), with the fields of the frontend mock's {@code BookSummary}
- * ({@code frontend/src/mocks/services/catalog.js}).
- *
- * <p>Temporary: F03's shared {@code BookSummary} comes with Hà's R-01. Once it is merged the search returns
- * that DTO and this record goes away; the JSON stays the same.
+ * A book in a list (F03 {@code GET /books}, F05 search, F12 wishlist), with the fields of the frontend
+ * mock's {@code toBookSummary} ({@code frontend/src/mocks/services/catalog.js}).
  *
  * @param authors author names
  * @param categoryId the book's first category (lowest id), or {@code null}
