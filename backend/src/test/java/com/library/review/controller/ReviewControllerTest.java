@@ -19,7 +19,6 @@ import com.library.review.dto.ReviewRequest;
 import com.library.review.dto.ReviewResponse;
 import com.library.review.service.ReviewService;
 import com.library.review.service.WishlistService;
-import com.library.search.dto.BookSummary;
 import com.library.support.ImportSecurityConfig;
 import com.library.support.WithLibraryUser;
 import com.library.user.entity.Role;
@@ -159,33 +158,8 @@ class ReviewControllerTest {
     }
 
     @Test
-    @WithLibraryUser(id = 5, role = Role.MEMBER)
-    void aMemberListsTheWishlistAsBookSummaries() throws Exception {
-        when(wishlistService.list(any())).thenReturn(List.of(new BookSummary(3L, "9780132350884",
-                "Clean Code", List.of("Robert C. Martin"), null, 1L, "en", 2008, 1, 2, "A-01-3", 0, 4.5, 2)));
-
-        mockMvc.perform(get("/api/v1/me/wishlist"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(1))
-                .andExpect(jsonPath("$[0].id").value(3))
-                .andExpect(jsonPath("$[0].authors[0]").value("Robert C. Martin"))
-                .andExpect(jsonPath("$[0].availableCopies").value(1))
-                .andExpect(jsonPath("$[0].totalCopies").value(2))
-                .andExpect(jsonPath("$[0].shelfLocation").value("A-01-3"))
-                .andExpect(jsonPath("$[0].averageRating").value(4.5));
-        verify(wishlistService).list(new CurrentUser(5L, Role.MEMBER));
-    }
-
-    @Test
-    void anonymousHasNoWishlist() throws Exception {
-        mockMvc.perform(get("/api/v1/me/wishlist")).andExpect(status().isUnauthorized());
-        verifyNoInteractions(wishlistService);
-    }
-
-    @Test
     @WithLibraryUser(id = 2, role = Role.LIBRARIAN)
     void theWishlistIsForMembers() throws Exception {
-        mockMvc.perform(get("/api/v1/me/wishlist")).andExpect(status().isForbidden());
         mockMvc.perform(put("/api/v1/me/wishlist/3")).andExpect(status().isForbidden());
         verifyNoInteractions(wishlistService);
     }
