@@ -13,6 +13,9 @@ public interface BookCopyRepository extends JpaRepository<BookCopy, Long> {
 
     boolean existsByBarcode(String barcode);
 
+    /** The book has a copy in any status (F03 BR-3: such a book cannot be deleted). */
+    boolean existsByBookId(Long bookId);
+
     /** The copy with its book, for {@code GET /copies/barcode/{barcode}}. */
     @Query("SELECT c FROM BookCopy c JOIN FETCH c.book WHERE c.barcode = :barcode")
     Optional<BookCopy> findWithBookByBarcode(@Param("barcode") String barcode);
