@@ -10,6 +10,7 @@ import com.library.common.ApiException;
 import com.library.inventory.dto.CopyResponse;
 import com.library.inventory.entity.CopyStatus;
 import com.library.inventory.service.CopyReadService;
+import com.library.inventory.service.CopyWriteService;
 import com.library.support.ImportSecurityConfig;
 import com.library.support.WithLibraryUser;
 import com.library.user.entity.Role;
@@ -35,6 +36,9 @@ class CopyControllerTest {
 
     @MockitoBean
     private CopyReadService readService;
+
+    @MockitoBean
+    private CopyWriteService writeService;
 
     @Test
     @WithLibraryUser(id = 2, role = Role.LIBRARIAN)
