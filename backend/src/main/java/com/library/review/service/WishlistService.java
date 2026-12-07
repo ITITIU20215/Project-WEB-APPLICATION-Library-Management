@@ -1,14 +1,14 @@
 package com.library.review.service;
 
+import com.library.catalog.dto.BookSummary;
 import com.library.catalog.entity.Book;
 import com.library.catalog.repository.BookRepository;
+import com.library.catalog.service.BookSummaries;
 import com.library.common.ApiException;
 import com.library.common.security.CurrentUser;
 import com.library.review.entity.WishlistItem;
 import com.library.review.entity.WishlistItemId;
 import com.library.review.repository.WishlistItemRepository;
-import com.library.search.dto.BookSummary;
-import com.library.search.service.BookSummaries;
 import com.library.user.repository.UserRepository;
 import java.util.List;
 import java.util.Map;
