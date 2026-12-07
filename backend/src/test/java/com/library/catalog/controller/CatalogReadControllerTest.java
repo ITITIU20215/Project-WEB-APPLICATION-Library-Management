@@ -13,7 +13,9 @@ import com.library.catalog.dto.BookSummary;
 import com.library.catalog.dto.CategoryResponse;
 import com.library.catalog.dto.NamedRef;
 import com.library.catalog.dto.PublisherResponse;
+import com.library.catalog.service.BookWriteService;
 import com.library.catalog.service.CatalogReadService;
+import com.library.catalog.service.CatalogWriteService;
 import com.library.common.ApiException;
 import com.library.common.PageResponse;
 import com.library.support.ImportSecurityConfig;
@@ -38,6 +40,12 @@ class CatalogReadControllerTest {
 
     @MockitoBean
     private CatalogReadService readService;
+
+    @MockitoBean
+    private BookWriteService bookWriteService;
+
+    @MockitoBean
+    private CatalogWriteService catalogWriteService;
 
     @Test
     void aGuestListsBooksWithPagingAndSort() throws Exception {

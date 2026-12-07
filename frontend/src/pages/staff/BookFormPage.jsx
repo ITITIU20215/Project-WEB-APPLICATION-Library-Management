@@ -114,12 +114,19 @@ function BookForm({ book, lookups }) {
       navigate(`/books/${saved.id}`)
     } catch (err) {
       const data = err?.response?.data
+      // The save button is at the bottom of a long form, so bring the
+      // message into view (on a phone the ISBN box is a screen away).
+      const showOnFields = (fields) => {
+        form.setFields(fields)
+        form.scrollToField(fields[0].name, { block: 'center' })
+      }
       if (err?.response?.status === 400 && data?.fieldErrors?.length) {
-        form.setFields(toFormFields(data.fieldErrors))
+        showOnFields(toFormFields(data.fieldErrors))
       } else if (data?.code === 'ISBN_EXISTS') {
-        form.setFields([{ name: 'isbn', errors: [errorMessage(err)] }])
+        showOnFields([{ name: 'isbn', errors: [errorMessage(err)] }])
       } else {
         setError(errorMessage(err))
+        window.scrollTo?.({ top: 0, behavior: 'smooth' })
       }
       setSubmitting(false)
     }
