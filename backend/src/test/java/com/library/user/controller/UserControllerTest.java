@@ -18,6 +18,7 @@ import com.library.user.dto.UserResponse;
 import com.library.user.dto.UserStats;
 import com.library.user.entity.Role;
 import com.library.user.entity.UserStatus;
+import com.library.user.service.UserManagementService;
 import com.library.user.service.UserQueryService;
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -43,6 +44,9 @@ class UserControllerTest {
 
     @MockitoBean
     private UserQueryService queryService;
+
+    @MockitoBean
+    private UserManagementService managementService;
 
     @Test
     @WithLibraryUser(id = 2, role = Role.LIBRARIAN)
