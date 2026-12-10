@@ -17,7 +17,8 @@ public record LoanResponse(
         LocalDateTime returnedAt,
         int renewCount,
         LoanStatus status,
-        boolean overdue) {
+        boolean overdue,
+        boolean canRenew){
 
     public record BookSummary(Long id, String title) {}
 
@@ -26,6 +27,13 @@ public record LoanResponse(
     public record MemberSummary(Long id, String fullName, String email) {}
 
     public static LoanResponse from(Loan loan, LocalDate today) {
+          return from(
+                loan,
+                today,
+                loan.getStatus() == LoanStatus.ACTIVE && !loan.isOverdue(today));
+    }
+
+    public static LoanResponse from(Loan loan, LocalDate today, boolean canRenew) {
         var copy = loan.getCopy();
         var book = copy.getBook();
         var member = loan.getMember();
@@ -41,6 +49,7 @@ public record LoanResponse(
                 loan.getReturnedAt(),
                 loan.getRenewCount(),
                 loan.getStatus(),
-                loan.isOverdue(today));
+                loan.isOverdue(today),
+                canRenew);
     }
 }
