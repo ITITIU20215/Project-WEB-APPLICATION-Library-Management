@@ -43,12 +43,9 @@ class LoanControllerTest {
     private LoanResponse sampleLoan() {
         return new LoanResponse(
                 1L,
-                50L,
-                "BC-001",
-                100L,
-                "Clean Code",
-                10L,
-                "Member One",
+                new LoanResponse.BookSummary(100L, "Clean Code"),
+                new LoanResponse.CopySummary(50L, "BC-001"),
+                new LoanResponse.MemberSummary(10L, "Member One", "member1@example.com"),
                 2L,
                 null,
                 LocalDateTime.of(2026, 12, 6, 7, 0),
@@ -69,7 +66,7 @@ class LoanControllerTest {
                         .content("{\"memberId\": 10, \"barcode\": \"BC-001\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").value(1L))
-                .andExpect(jsonPath("$.barcode").value("BC-001"));
+                .andExpect(jsonPath("$.copy.barcode").value("BC-001"));
     }
 
     @Test
@@ -89,6 +86,6 @@ class LoanControllerTest {
 
         mockMvc.perform(get("/api/v1/me/loans"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.content[0].bookTitle").value("Clean Code"));
+                .andExpect(jsonPath("$.content[0].book.title").value("Clean Code"));
     }
 }

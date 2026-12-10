@@ -3,6 +3,7 @@ package com.library.circulation.controller;
 import com.library.circulation.dto.CheckoutRequest;
 import com.library.circulation.dto.LoanResponse;
 import com.library.circulation.dto.ReturnRequest;
+import com.library.circulation.dto.ReturnResponse;
 import com.library.circulation.entity.LoanStatus;
 import com.library.circulation.service.LoanService;
 import com.library.common.PageResponse;
@@ -38,9 +39,9 @@ public class LoanController {
 
     @PostMapping("/loans/return")
     @PreAuthorize("hasAnyRole('LIBRARIAN', 'ADMIN')")
-    public LoanResponse returnCopy(@Valid @RequestBody ReturnRequest request) {
+    public ReturnResponse returnCopy(@Valid @RequestBody ReturnRequest request) {
         CurrentUser staff = CurrentUser.require();
-        return loanService.returnCopy(request, staff.id());
+        return new ReturnResponse(loanService.returnCopy(request, staff.id()));
     }
 
     @PostMapping("/loans/{id}/renew")
