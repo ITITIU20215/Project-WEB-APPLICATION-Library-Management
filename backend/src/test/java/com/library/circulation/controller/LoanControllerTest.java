@@ -53,7 +53,8 @@ class LoanControllerTest {
                 null,
                 0,
                 LoanStatus.ACTIVE,
-                false);
+                false,
+                true);
     }
 
     @Test
