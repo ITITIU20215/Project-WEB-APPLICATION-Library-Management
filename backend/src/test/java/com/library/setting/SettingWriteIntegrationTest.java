@@ -6,6 +6,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 
 import com.library.audit.service.AuditService;
+import com.library.circulation.gateway.LoanRules;
 import com.library.common.ApiException;
 import com.library.common.ValidationException;
 import com.library.common.security.CurrentUser;
@@ -17,6 +18,7 @@ import com.library.setting.entity.Setting;
 import com.library.setting.repository.SettingRepository;
 import com.library.setting.service.SettingService;
 import com.library.setting.service.SettingWriteService;
+import com.library.setting.service.SettingsLoanRules;
 import com.library.user.entity.Role;
 import com.library.user.repository.UserRepository;
 import java.math.BigDecimal;
@@ -35,12 +37,12 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.mysql.MySQLContainer;
 
 /**
- * F09 updates against a real MySQL with the V10 defaults. Each test rolls back, except the cache test,
- * which commits and puts the default back. Skipped when Docker is not available.
+ * F09 updates against a real MySQL with the V10 defaults. Each test rolls back, except the cache tests,
+ * which commit and put the default back. Skipped when Docker is not available.
  */
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import({SettingWriteService.class, SettingService.class, CacheConfig.class, ClockConfig.class,
+@Import({SettingWriteService.class, SettingService.class, SettingsLoanRules.class, CacheConfig.class, ClockConfig.class,
         JpaAuditingConfig.class})
 @Testcontainers(disabledWithoutDocker = true)
 class SettingWriteIntegrationTest {
@@ -54,6 +56,7 @@ class SettingWriteIntegrationTest {
     @Autowired SettingRepository settings;
     @Autowired UserRepository users;
     @Autowired CacheManager cacheManager;
+    @Autowired LoanRules loanRules;
 
     @MockitoBean AuditService audit;
 
@@ -122,6 +125,32 @@ class SettingWriteIntegrationTest {
             }
             Setting row = settings.findById("hold.pickup.days").orElseThrow();
             row.setSettingValue("3");
+            row.setUpdatedBy(null);
+            settings.saveAndFlush(row);
+            TestTransaction.flagForCommit();
+            TestTransaction.end();
+            cacheManager.getCache(SettingService.CACHE).clear();
+        }
+    }
+
+    @Test
+    void theNextCheckoutUsesTheNewLoanPeriod() {
+        CurrentUser admin = admin();
+        assertThat(loanRules.loanPeriodDays()).isEqualTo(14);
+        try {
+            writeService.update("loan.period.days", "21", admin);
+            TestTransaction.flagForCommit();
+            TestTransaction.end();
+
+            assertThat(loanRules.loanPeriodDays()).isEqualTo(21);
+            assertThat(loanRules.maxActiveLoans()).isEqualTo(5);
+            assertThat(loanRules.maxRenewals()).isEqualTo(2);
+        } finally {
+            if (!TestTransaction.isActive()) {
+                TestTransaction.start();
+            }
+            Setting row = settings.findById("loan.period.days").orElseThrow();
+            row.setSettingValue("14");
             row.setUpdatedBy(null);
             settings.saveAndFlush(row);
             TestTransaction.flagForCommit();
