@@ -66,6 +66,12 @@ public class Loan extends BaseEntity {
     private LoanStatus status = LoanStatus.ACTIVE;
 
     public boolean isOverdue(LocalDate today) {
-        return status == LoanStatus.ACTIVE && dueDate.isBefore(today);
+        if (status == LoanStatus.ACTIVE) {
+            return dueDate.isBefore(today);
+        }
+        if (status == LoanStatus.RETURNED && returnedAt != null) {
+            return dueDate.isBefore(returnedAt.toLocalDate());
+        }
+        return false;
     }
 }
