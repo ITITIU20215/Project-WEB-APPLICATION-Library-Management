@@ -29,16 +29,19 @@ import com.library.user.entity.Role;
 import com.library.user.entity.User;
 import com.library.user.entity.UserStatus;
 import com.library.user.repository.UserRepository;
+import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Optional;
+import org.assertj.core.api.ThrowableAssert.ThrowingCallable;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpStatus;
 import org.springframework.test.util.ReflectionTestUtils;
 
 @ExtendWith(MockitoExtension.class)
@@ -226,7 +229,89 @@ class LoanServiceTest {
 
         LoanResponse response = loanService.renew(7L, 10L, Role.MEMBER);
 
+        // BR-12: today (2026-12-06) + 14 days, not the old due date + 14.
         assertThat(response.renewCount()).isEqualTo(2);
-        assertThat(response.dueDate()).isEqualTo(LocalDate.of(2026, 12, 24));
+        assertThat(response.dueDate()).isEqualTo(LocalDate.of(2026, 12, 20));
+    }
+
+    @Test
+    void checkoutTreatsAStaffAccountAsAnUnknownMember() {
+        when(bookCopyRepository.findByBarcodeForUpdate("BC-001")).thenReturn(Optional.of(copy));
+        when(userRepository.findById(2L)).thenReturn(Optional.of(staff));
+
+        assertApiError(() -> loanService.checkout(new CheckoutRequest(2L, "BC-001"), 2L),
+                HttpStatus.NOT_FOUND, "MEMBER_NOT_FOUND");
+        verify(loanRepository, never()).save(any());
+    }
+
+    @Test
+    void checkoutIsRefusedWith403WhenFinesReachTheLimit() {
+        when(bookCopyRepository.findByBarcodeForUpdate("BC-001")).thenReturn(Optional.of(copy));
+        when(userRepository.findById(10L)).thenReturn(Optional.of(member));
+        when(loanRepository.countByMemberIdAndStatus(10L, LoanStatus.ACTIVE)).thenReturn(0L);
+        when(fineGateway.isMemberBlockedByFines(10L)).thenReturn(true);
+        when(fineGateway.outstandingBalance(10L)).thenReturn(new BigDecimal("60000.00"));
+        when(fineGateway.blockThreshold()).thenReturn(new BigDecimal("50000"));
+
+        assertThatThrownBy(() -> loanService.checkout(new CheckoutRequest(10L, "BC-001"), 2L))
+                .isInstanceOfSatisfying(ApiException.class, ex -> {
+                    assertThat(ex.getStatus()).isEqualTo(HttpStatus.FORBIDDEN);
+                    assertThat(ex.getCode()).isEqualTo("FINES_OVER_LIMIT");
+                    assertThat(ex.getMessage()).isEqualTo("Unpaid fines (60000) exceed the limit (50000)");
+                    assertThat(ex.getParams())
+                            .containsEntry("outstanding", new BigDecimal("60000.00"))
+                            .containsEntry("limit", new BigDecimal("50000"));
+                });
+    }
+
+    @Test
+    void aCopyHeldForAnotherMemberIsNotAvailable() {
+        copy.setStatus(CopyStatus.ON_HOLD);
+        when(bookCopyRepository.findByBarcodeForUpdate("BC-001")).thenReturn(Optional.of(copy));
+        when(userRepository.findById(10L)).thenReturn(Optional.of(member));
+        when(loanRepository.countByMemberIdAndStatus(10L, LoanStatus.ACTIVE)).thenReturn(0L);
+        when(fineGateway.isMemberBlockedByFines(10L)).thenReturn(false);
+        when(reservationGateway.isCopyHeldForMember(50L, 10L)).thenReturn(false);
+
+        assertApiError(() -> loanService.checkout(new CheckoutRequest(10L, "BC-001"), 2L),
+                HttpStatus.CONFLICT, "COPY_NOT_AVAILABLE");
+    }
+
+    @Test
+    void aMemberCannotRenewSomeoneElsesLoan() {
+        Loan loan = activeLoan(LocalDate.of(2026, 12, 10));
+        when(loanRepository.findById(7L)).thenReturn(Optional.of(loan));
+        when(bookCopyRepository.findByIdForUpdate(50L)).thenReturn(Optional.of(copy));
+
+        assertApiError(() -> loanService.renew(7L, 99L, Role.MEMBER), HttpStatus.FORBIDDEN, "NOT_OWNER");
+    }
+
+    @Test
+    void renewWithAWaitingHoldAnswersBookReserved() {
+        Loan loan = activeLoan(LocalDate.of(2026, 12, 10));
+        when(loanRepository.findById(7L)).thenReturn(Optional.of(loan));
+        when(bookCopyRepository.findByIdForUpdate(50L)).thenReturn(Optional.of(copy));
+        when(reservationGateway.hasPendingReservationsForBook(100L)).thenReturn(true);
+
+        assertApiError(() -> loanService.renew(7L, 10L, Role.MEMBER), HttpStatus.CONFLICT, "BOOK_RESERVED");
+    }
+
+    private Loan activeLoan(LocalDate dueDate) {
+        Loan loan = new Loan();
+        ReflectionTestUtils.setField(loan, "id", 7L);
+        loan.setCopy(copy);
+        loan.setMember(member);
+        loan.setIssuedBy(staff);
+        loan.setDueDate(dueDate);
+        loan.setStatus(LoanStatus.ACTIVE);
+        loan.setRenewCount(0);
+        return loan;
+    }
+
+    private static void assertApiError(ThrowingCallable call, HttpStatus status, String code) {
+        assertThatThrownBy(call).isInstanceOfSatisfying(ApiException.class, ex -> {
+            assertThat(ex.getStatus()).isEqualTo(status);
+            assertThat(ex.getCode()).isEqualTo(code);
+        });
     }
 }

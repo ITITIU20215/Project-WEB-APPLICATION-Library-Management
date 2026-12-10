@@ -81,7 +81,6 @@ The migrations seed these accounts, plus 20 sample books with 3 copies each:
 | `member1@library.local`   | `Password@123` | MEMBER                                   |
 | `member2@library.local`   | `Password@123` | MEMBER                                   |
 | `member3@library.local`   | `Password@123` | MEMBER (deactivated, for negative tests) |
-| `member4@library.local`   | `Password@123` | MEMBER                                   |
 
 ### 4. Frontend
 

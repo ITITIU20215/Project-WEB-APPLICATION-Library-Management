@@ -28,6 +28,7 @@
   "LOAN_NOT_FOUND": "Không tìm thấy phiếu mượn",
   "NO_ACTIVE_LOAN": "Bản sao này không có phiếu mượn đang mở",
   "LOAN_LIMIT_REACHED": "Đã đạt giới hạn mượn ({{limit}} cuốn)",
+  "DUPLICATE_BOOK_LOAN": "Bạn đọc này đang mượn một bản của cuốn sách này rồi",
   "RENEWAL_LIMIT_REACHED": "Đã đạt giới hạn gia hạn ({{limit}} lần)",
   "BOOK_RESERVED": "Sách đang có bạn đọc khác đặt giữ nên không gia hạn được",
   "LOAN_OVERDUE": "Sách đã quá hạn nên không gia hạn được",

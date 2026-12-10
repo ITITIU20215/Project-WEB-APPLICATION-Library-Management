@@ -49,9 +49,12 @@ public class LoanService {
                 .findByBarcodeForUpdate(barcode)
                 .orElseThrow(() -> ApiException.notFound("COPY_NOT_FOUND", "Copy not found: " + barcode));
 
+        // Only member accounts borrow; a staff id reads as an unknown member, as in the mock.
         User member = userRepository
                 .findById(request.memberId())
-                .orElseThrow(() -> ApiException.notFound("MEMBER_NOT_FOUND", "Member not found"));
+                .filter(u -> u.getRole() == Role.MEMBER)
+                .orElseThrow(() -> ApiException.notFound(
+                        "MEMBER_NOT_FOUND", "Member not found", Map.of("id", request.memberId())));
 
         if (member.getStatus() != UserStatus.ACTIVE) {
             throw ApiException.conflict("MEMBER_NOT_ACTIVE", "Member account is not active");
@@ -66,19 +69,16 @@ public class LoanService {
                     Map.of("limit", maxActive));
         }
 
-        if (fineGateway.isMemberBlockedByFines(member.getId())) {
-            throw ApiException.conflict("MEMBER_BLOCKED_BY_FINES", "Member has unpaid fines above threshold");
-        }
+        FineGateway.requireNotBlocked(fineGateway, member.getId());
 
         boolean canBorrowCopy = copy.getStatus() == CopyStatus.AVAILABLE
                 || (copy.getStatus() == CopyStatus.ON_HOLD
                         && reservationGateway.isCopyHeldForMember(copy.getId(), member.getId()));
         if (!canBorrowCopy) {
-            if (copy.getStatus() == CopyStatus.ON_HOLD) {
-                throw ApiException.conflict(
-                        "COPY_ON_HOLD", "This copy is on hold for another member");
-            }
-            throw ApiException.conflict("COPY_NOT_AVAILABLE", "Copy is not available for checkout");
+            throw ApiException.conflict(
+                    "COPY_NOT_AVAILABLE",
+                    "Copy " + copy.getBarcode() + " is not available (" + copy.getStatus() + ")",
+                    Map.of("barcode", copy.getBarcode(), "status", copy.getStatus().name()));
         }
 
         if (loanRepository.existsByMemberIdAndCopyBookIdAndStatus(
@@ -178,7 +178,7 @@ public class LoanService {
                 .orElseThrow(() -> ApiException.notFound("COPY_NOT_FOUND", "Copy not found"));
 
         if (actorRole == Role.MEMBER && !loan.getMember().getId().equals(actorId)) {
-            throw ApiException.forbidden("FORBIDDEN", "Cannot renew another member's loan");
+            throw ApiException.forbidden("NOT_OWNER", "Not your loan");
         }
 
         if (loan.getStatus() != LoanStatus.ACTIVE) {
@@ -200,14 +200,13 @@ public class LoanService {
 
         if (reservationGateway.hasPendingReservationsForBook(copy.getBook().getId())) {
             throw ApiException.conflict(
-                    "BOOK_HAS_RESERVATIONS", "Cannot renew because another member has reserved this book");
+                    "BOOK_RESERVED", "This book is reserved by another member and cannot be renewed");
         }
 
-        if (fineGateway.isMemberBlockedByFines(loan.getMember().getId())) {
-            throw ApiException.conflict("MEMBER_BLOCKED_BY_FINES", "Member has unpaid fines above threshold");
-        }
+        FineGateway.requireNotBlocked(fineGateway, loan.getMember().getId());
 
-        LocalDate newDueDate = loan.getDueDate().plusDays(loanRules.loanPeriodDays());
+        // F06 BR-12: a renewal runs a full loan period from today, not from the old due date.
+        LocalDate newDueDate = today.plusDays(loanRules.loanPeriodDays());
         loan.setDueDate(newDueDate);
         loan.setRenewCount(loan.getRenewCount() + 1);
 
@@ -238,7 +237,7 @@ public class LoanService {
                 .findById(loanId)
                 .orElseThrow(() -> ApiException.notFound("LOAN_NOT_FOUND", "Loan not found"));
         if (actorRole == Role.MEMBER && !loan.getMember().getId().equals(actorId)) {
-            throw ApiException.forbidden("FORBIDDEN", "Cannot view another member's loan");
+            throw ApiException.forbidden("NOT_OWNER", "Not your loan");
         }
         return LoanResponse.from(loan, libraryTime.today());
     }
