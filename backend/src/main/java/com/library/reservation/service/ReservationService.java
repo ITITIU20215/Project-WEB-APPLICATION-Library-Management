@@ -61,10 +61,7 @@ public class ReservationService {
                         .orElseThrow(
                                 () -> ApiException.notFound("USER_NOT_FOUND", "User not found"));
 
-        if (fineGateway.isMemberBlockedByFines(member.getId())) {
-            throw ApiException.forbidden(
-                    "FINES_OVER_LIMIT", "Member is blocked due to unpaid fines");
-        }
+        FineGateway.requireNotBlocked(fineGateway, member.getId());
 
         if (bookCopyRepository.existsByBookIdAndStatus(book.getId(), CopyStatus.AVAILABLE)) {
             throw ApiException.conflict(
