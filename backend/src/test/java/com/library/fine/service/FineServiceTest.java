@@ -95,13 +95,13 @@ class FineServiceTest {
                 fineService.recordPayment(
                         10L, new BigDecimal("10000"), PaymentMethod.CASH, 99L);
         assertThat(first.fine().status()).isEqualTo(FineStatus.UNPAID);
-        assertThat(first.fine().remainingAmount()).isEqualByComparingTo("10000");
+        assertThat(first.fine().outstanding()).isEqualByComparingTo("10000");
 
         var second =
                 fineService.recordPayment(
                         10L, new BigDecimal("10000"), PaymentMethod.TRANSFER, 99L);
         assertThat(second.fine().status()).isEqualTo(FineStatus.PAID);
-        assertThat(second.fine().remainingAmount()).isEqualByComparingTo("0");
+        assertThat(second.fine().outstanding()).isEqualByComparingTo("0");
     }
 
     @Test

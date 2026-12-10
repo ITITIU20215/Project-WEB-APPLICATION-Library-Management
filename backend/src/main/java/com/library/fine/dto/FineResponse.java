@@ -4,22 +4,25 @@ import com.library.fine.entity.Fine;
 import com.library.fine.entity.FinePayment;
 import com.library.fine.entity.FineStatus;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
 public record FineResponse(
         Long id,
-        Long loanId,
+        LoanSummary loan,
         int daysOverdue,
         BigDecimal amount,
-        BigDecimal paidAmount,
-        BigDecimal remainingAmount,
+        BigDecimal paid,
+        BigDecimal outstanding,
         FineStatus status,
         String waiveReason,
         LocalDateTime createdAt,
         MemberSummary member,
         BookSummary book,
         List<FinePaymentResponse> payments) {
+
+    public record LoanSummary(Long id, LocalDate dueDate, LocalDateTime returnedAt) {}
 
     public record MemberSummary(Long id, String fullName) {}
 
@@ -30,15 +33,16 @@ public record FineResponse(
                 f.getPayments().stream()
                         .map(FinePayment::getAmount)
                         .reduce(BigDecimal.ZERO, BigDecimal::add);
-        BigDecimal remaining = f.getAmount().subtract(paid).max(BigDecimal.ZERO);
-        var book = f.getLoan().getCopy().getBook();
+        BigDecimal outstanding = f.getAmount().subtract(paid).max(BigDecimal.ZERO);
+        var loan = f.getLoan();
+        var book = loan.getCopy().getBook();
         return new FineResponse(
                 f.getId(),
-                f.getLoan().getId(),
+                new LoanSummary(loan.getId(), loan.getDueDate(), loan.getReturnedAt()),
                 f.getDaysOverdue(),
                 f.getAmount(),
                 paid,
-                remaining,
+                outstanding,
                 f.getStatus(),
                 f.getWaiveReason(),
                 f.getCreatedAt(),
