@@ -28,6 +28,7 @@
   "LOAN_NOT_FOUND": "Loan not found",
   "NO_ACTIVE_LOAN": "This copy has no open loan",
   "LOAN_LIMIT_REACHED": "Loan limit reached ({{limit}})",
+  "DUPLICATE_BOOK_LOAN": "This member already has a copy of this book on loan",
   "RENEWAL_LIMIT_REACHED": "Renewal limit reached ({{limit}})",
   "BOOK_RESERVED": "This book is reserved by another member and cannot be renewed",
   "LOAN_OVERDUE": "This loan is overdue and cannot be renewed",

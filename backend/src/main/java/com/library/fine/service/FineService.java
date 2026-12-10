@@ -4,6 +4,7 @@ import com.library.audit.service.AuditService;
 import com.library.common.ApiException;
 import com.library.common.LibraryTime;
 import com.library.common.PageResponse;
+import com.library.common.ValidationException;
 import com.library.fine.dto.FinePaymentResponse;
 import com.library.fine.dto.FineResponse;
 import com.library.fine.dto.FineSummaryResponse;
@@ -94,8 +95,7 @@ public class FineService {
     public RecordPaymentResult recordPayment(
             Long fineId, BigDecimal amount, PaymentMethod method, Long staffId) {
         if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
-            throw ApiException.badRequest(
-                    "INVALID_PAYMENT_AMOUNT", "Payment amount must be greater than 0");
+            throw ValidationException.of("amount", "must be greater than 0");
         }
         Fine fine =
                 fineRepository
@@ -114,7 +114,8 @@ public class FineService {
         if (amount.compareTo(remaining) > 0) {
             throw ApiException.badRequest(
                     "PAYMENT_EXCEEDS_BALANCE",
-                    "Payment amount exceeds remaining balance (" + remaining + ")");
+                    "Payment exceeds the outstanding amount (" + remaining.stripTrailingZeros().toPlainString() + ")",
+                    Map.of("outstanding", remaining));
         }
 
         User staff =
@@ -153,7 +154,7 @@ public class FineService {
     @Transactional
     public FineResponse waiveFine(Long fineId, String reason, Long adminId) {
         if (reason == null || reason.isBlank()) {
-            throw ApiException.badRequest("WAIVE_REASON_REQUIRED", "Waive reason is required");
+            throw ValidationException.of("reason", "must not be blank");
         }
         Fine fine =
                 fineRepository

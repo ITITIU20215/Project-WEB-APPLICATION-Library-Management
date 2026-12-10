@@ -11,7 +11,9 @@ import com.library.audit.service.AuditService;
 import com.library.catalog.entity.Book;
 import com.library.circulation.entity.Loan;
 import com.library.common.ApiException;
+import com.library.common.FieldErrorItem;
 import com.library.common.LibraryTime;
+import com.library.common.ValidationException;
 import com.library.fine.entity.Fine;
 import com.library.fine.entity.FinePayment;
 import com.library.fine.entity.FineStatus;
@@ -112,8 +114,25 @@ class FineServiceTest {
                         () ->
                                 fineService.recordPayment(
                                         10L, new BigDecimal("25000"), PaymentMethod.CASH, 99L))
-                .isInstanceOf(ApiException.class)
-                .hasMessageContaining("exceeds");
+                .isInstanceOfSatisfying(ApiException.class, ex -> {
+                    assertThat(ex.getCode()).isEqualTo("PAYMENT_EXCEEDS_BALANCE");
+                    assertThat(ex.getMessage()).isEqualTo("Payment exceeds the outstanding amount (20000)");
+                    assertThat(ex.getParams()).containsEntry("outstanding", new BigDecimal("20000"));
+                });
+    }
+
+    @Test
+    void recordPayment_rejectsAZeroAmountAsAFieldError() {
+        assertThatThrownBy(() -> fineService.recordPayment(10L, BigDecimal.ZERO, PaymentMethod.CASH, 99L))
+                .isInstanceOfSatisfying(ValidationException.class, ex -> assertThat(ex.getFieldErrors())
+                        .containsExactly(new FieldErrorItem("amount", "must be greater than 0")));
+    }
+
+    @Test
+    void waiveFine_needsAReason() {
+        assertThatThrownBy(() -> fineService.waiveFine(10L, "  ", 99L))
+                .isInstanceOfSatisfying(ValidationException.class, ex -> assertThat(ex.getFieldErrors())
+                        .containsExactly(new FieldErrorItem("reason", "must not be blank")));
     }
 
     @Test

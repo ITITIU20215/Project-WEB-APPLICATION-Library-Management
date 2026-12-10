@@ -23,6 +23,7 @@ import com.library.reservation.repository.ReservationRepository;
 import com.library.user.entity.User;
 import com.library.user.entity.Role;
 import com.library.user.repository.UserRepository;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.Set;
@@ -32,6 +33,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpStatus;
 import org.springframework.test.util.ReflectionTestUtils;
 
 @ExtendWith(MockitoExtension.class)
@@ -109,10 +111,15 @@ class ReservationServiceTest {
         when(bookRepository.findById(10L)).thenReturn(Optional.of(book));
         when(userRepository.findById(20L)).thenReturn(Optional.of(member));
         when(fineGateway.isMemberBlockedByFines(20L)).thenReturn(true);
+        when(fineGateway.outstandingBalance(20L)).thenReturn(new BigDecimal("60000"));
+        when(fineGateway.blockThreshold()).thenReturn(new BigDecimal("50000"));
 
         assertThatThrownBy(() -> reservationService.placeHold(10L, 20L))
-                .isInstanceOf(ApiException.class)
-                .hasMessageContaining("fines");
+                .isInstanceOfSatisfying(ApiException.class, ex -> {
+                    assertThat(ex.getStatus()).isEqualTo(HttpStatus.FORBIDDEN);
+                    assertThat(ex.getCode()).isEqualTo("FINES_OVER_LIMIT");
+                    assertThat(ex.getParams()).containsEntry("outstanding", new BigDecimal("60000"));
+                });
     }
 
     @Test
