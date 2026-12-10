@@ -10,15 +10,15 @@
    - `chore/<short-description>`
 3. Commit in small steps using [Conventional Commits](https://www.conventionalcommits.org/).
 4. Open a pull request early (draft is fine) and link the issue with `Closes #<number>`.
-5. Merge when CI is green and the review in [Team rules](#team-rules-huy-hà-lợi) is done. Use **Squash and merge**, then delete the branch.
+5. Merge when CI is green and the review in [Team rules](#team-rules-huy-lợi) is done. Use **Squash and merge**, then delete the branch.
 
 `main` is always buildable. Never push directly to `main`; branch protection enforces this.
 
-## Team rules (Huy, Hà, Lợi)
+## Team rules (Huy, Lợi)
 
 - **Branches:** `feat/F0x-short-name` from `main` (for example `feat/F06-circulation`).
-- **Merging:** only through a pull request, and only when both CI checks (backend, frontend) are green. Huy reviews every PR from Hà and Lợi. Huy's PRs merge on green CI without a review.
-- **Shared code:** after the common skeleton PR, only Huy changes `com.library.common` and `com.library.config`. A PR from Hà or Lợi that touches them, or adds a migration, must be reviewed by Huy. Ask Huy for a change there instead of editing it.
+- **Merging:** only through a pull request, and only when both CI checks (backend, frontend) are green. Huy reviews every PR from Lợi. Huy's PRs merge on green CI without a review.
+- **Shared code:** after the common skeleton PR, only Huy changes `com.library.common` and `com.library.config`. A PR from Lợi that touches them, or adds a migration, must be reviewed by Huy. Ask Huy for a change there instead of editing it.
 - **API contract:** the frontend mock (`frontend/src/mocks`: services and handlers) is the contract: paths, field names and error codes. Huy writes the mock first for any API that has none. If a spec and the mock disagree, ask Huy to decide.
 - **Errors:** throw `ApiException` with a code from `docs/07-api-conventions.md` (Error codes). Catch `DataIntegrityViolationException` for unique constraints and throw a `409` with its code.
 - **Who is calling:** `CurrentUser.require()` in services, `@AuthenticationPrincipal CurrentUser` in controllers, `@WithLibraryUser(id, role)` in tests.
@@ -29,8 +29,7 @@
 
   | Person | Versions |
   | --- | --- |
-  | Huy | `V15`–`V19` |
-  | Hà | `V20`–`V29` |
+  | Huy | `V15`–`V29` |
   | Lợi | `V30`–`V39` |
 
 - **Repositories:** each domain owner keeps their repositories. Count or summary queries over another person's tables go in a query class in your own package (for example `user.query.UserStatsQuery`, `report.ReportRepository`).
