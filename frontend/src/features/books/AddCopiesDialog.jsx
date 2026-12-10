@@ -74,6 +74,9 @@ export default function AddCopiesDialog({ book, open, onClose, onAdded }) {
         setError(null)
         onClose()
       }}
+      // The form keeps its values while closed: start each opening from one
+      // row on the book's current shelf.
+      afterOpenChange={(opened) => opened && form.resetFields()}
       destroyOnHidden
       width={560}
     >
@@ -92,7 +95,6 @@ export default function AddCopiesDialog({ book, open, onClose, onAdded }) {
         requiredMark={false}
         initialValues={{ copies: [blankRow()] }}
         onFinish={submit}
-        preserve={false}
       >
         <Form.List name="copies">
           {(fields, { add, remove }) => (

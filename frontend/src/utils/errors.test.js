@@ -18,6 +18,11 @@ test('unknown code falls back to message', () => {
   assert.equal(errorMessage(err, t, exists), 'X')
 })
 
+test('a 403 without a known code gives forbidden', () => {
+  const err = { response: { status: 403, data: { message: 'Access denied' } } }
+  assert.equal(errorMessage(err, t, exists), 'errors:forbidden')
+})
+
 test('no response gives network', () => {
   assert.equal(errorMessage(new Error('Network'), t, exists), 'errors:network')
 })

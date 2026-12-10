@@ -1,11 +1,12 @@
 package com.library.search.service;
 
+import com.library.catalog.dto.BookSummary;
 import com.library.catalog.entity.Book;
+import com.library.catalog.service.BookSummaries;
 import com.library.common.ApiException;
 import com.library.common.PageResponse;
 import com.library.search.dto.BookSearchCriteria;
 import com.library.search.dto.BookSort;
-import com.library.search.dto.BookSummary;
 import com.library.search.query.BookSearchQuery;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;

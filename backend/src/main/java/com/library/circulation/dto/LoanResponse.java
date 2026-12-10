@@ -7,12 +7,9 @@ import java.time.LocalDateTime;
 
 public record LoanResponse(
         Long id,
-        Long copyId,
-        String barcode,
-        Long bookId,
-        String bookTitle,
-        Long memberId,
-        String memberName,
+        BookSummary book,
+        CopySummary copy,
+        MemberSummary member,
         Long issuedById,
         Long returnedToId,
         LocalDateTime checkoutAt,
@@ -22,15 +19,21 @@ public record LoanResponse(
         LoanStatus status,
         boolean overdue) {
 
+    public record BookSummary(Long id, String title) {}
+
+    public record CopySummary(Long id, String barcode) {}
+
+    public record MemberSummary(Long id, String fullName, String email) {}
+
     public static LoanResponse from(Loan loan, LocalDate today) {
+        var copy = loan.getCopy();
+        var book = copy.getBook();
+        var member = loan.getMember();
         return new LoanResponse(
                 loan.getId(),
-                loan.getCopy().getId(),
-                loan.getCopy().getBarcode(),
-                loan.getCopy().getBook().getId(),
-                loan.getCopy().getBook().getTitle(),
-                loan.getMember().getId(),
-                loan.getMember().getFullName(),
+                new BookSummary(book.getId(), book.getTitle()),
+                new CopySummary(copy.getId(), copy.getBarcode()),
+                new MemberSummary(member.getId(), member.getFullName(), member.getEmail()),
                 loan.getIssuedBy().getId(),
                 loan.getReturnedTo() != null ? loan.getReturnedTo().getId() : null,
                 loan.getCheckoutAt(),
