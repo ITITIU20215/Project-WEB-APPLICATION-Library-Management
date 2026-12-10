@@ -18,7 +18,7 @@ public record LoanResponse(
         int renewCount,
         LoanStatus status,
         boolean overdue,
-        boolean canRenew){
+        boolean canRenew) {
 
     public record BookSummary(Long id, String title) {}
 
@@ -27,7 +27,7 @@ public record LoanResponse(
     public record MemberSummary(Long id, String fullName, String email) {}
 
     public static LoanResponse from(Loan loan, LocalDate today) {
-          return from(
+        return from(
                 loan,
                 today,
                 loan.getStatus() == LoanStatus.ACTIVE && !loan.isOverdue(today));

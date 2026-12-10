@@ -8,6 +8,7 @@ import com.library.circulation.entity.LoanStatus;
 import com.library.circulation.service.LoanService;
 import com.library.common.PageResponse;
 import com.library.common.security.CurrentUser;
+import com.library.fine.repository.FineRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
@@ -28,6 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class LoanController {
 
     private final LoanService loanService;
+    private final FineRepository fineRepository;
 
     @PostMapping("/loans")
     @ResponseStatus(HttpStatus.CREATED)
@@ -41,7 +43,20 @@ public class LoanController {
     @PreAuthorize("hasAnyRole('LIBRARIAN', 'ADMIN')")
     public ReturnResponse returnCopy(@Valid @RequestBody ReturnRequest request) {
         CurrentUser staff = CurrentUser.require();
-        return new ReturnResponse(loanService.returnCopy(request, staff.id()));
+        LoanResponse loan = loanService.returnCopy(request, staff.id());
+        ReturnResponse.FineSummary fine =
+                loan.overdue()
+                        ? fineRepository
+                                .findByLoanId(loan.id())
+                                .map(
+                                        f ->
+                                                new ReturnResponse.FineSummary(
+                                                        f.getId(),
+                                                        f.getDaysOverdue(),
+                                                        f.getAmount()))
+                                .orElse(null)
+                        : null;
+        return new ReturnResponse(loan, fine);
     }
 
     @PostMapping("/loans/{id}/renew")

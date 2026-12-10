@@ -22,4 +22,7 @@ public interface ReservationGateway {
      * reservation, or {@code AVAILABLE} otherwise).
      */
     CopyStatus assignReturnedCopy(BookCopy copy);
+
+    /** Marks the {@code READY} reservation for {@code (copyId, memberId)} as {@code FULFILLED}. */
+    default void fulfill(Long copyId, Long memberId) {}
 }

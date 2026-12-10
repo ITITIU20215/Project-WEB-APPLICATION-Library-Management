@@ -12,6 +12,7 @@ import com.library.auth.jwt.JwtService;
 import com.library.circulation.dto.LoanResponse;
 import com.library.circulation.entity.LoanStatus;
 import com.library.circulation.service.LoanService;
+import com.library.fine.repository.FineRepository;
 import com.library.common.PageResponse;
 import com.library.support.ImportSecurityConfig;
 import com.library.support.WithLibraryUser;
@@ -38,6 +39,9 @@ class LoanControllerTest {
     private LoanService loanService;
 
     @MockitoBean
+    private FineRepository fineRepository;
+
+    @MockitoBean
     private JwtService jwtService;
 
     private LoanResponse sampleLoan() {
@@ -55,7 +59,6 @@ class LoanControllerTest {
                 LoanStatus.ACTIVE,
                 false,
                 true);
-                
     }
 
     @Test

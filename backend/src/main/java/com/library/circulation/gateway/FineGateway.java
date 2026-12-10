@@ -5,6 +5,7 @@ import com.library.common.ApiException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Integration point for F08 (Fines).
@@ -31,8 +32,8 @@ public interface FineGateway {
         if (!fines.isMemberBlockedByFines(memberId)) {
             return;
         }
-        BigDecimal outstanding = fines.outstandingBalance(memberId);
-        BigDecimal limit = fines.blockThreshold();
+        BigDecimal outstanding = Objects.requireNonNullElse(fines.outstandingBalance(memberId), BigDecimal.ZERO);
+        BigDecimal limit = Objects.requireNonNullElse(fines.blockThreshold(), BigDecimal.ZERO);
         throw ApiException.forbidden(
                 "FINES_OVER_LIMIT",
                 "Unpaid fines (" + plain(outstanding) + ") exceed the limit (" + plain(limit) + ")",
@@ -40,6 +41,6 @@ public interface FineGateway {
     }
 
     private static String plain(BigDecimal amount) {
-        return amount == null ? "0" : amount.stripTrailingZeros().toPlainString();
+        return amount.stripTrailingZeros().toPlainString();
     }
 }

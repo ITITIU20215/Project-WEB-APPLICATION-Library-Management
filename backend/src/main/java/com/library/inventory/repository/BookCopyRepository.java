@@ -1,6 +1,7 @@
 package com.library.inventory.repository;
 
 import com.library.inventory.entity.BookCopy;
+import com.library.inventory.entity.CopyStatus;
 import jakarta.persistence.LockModeType;
 import java.util.Collection;
 import java.util.List;
@@ -35,6 +36,10 @@ public interface BookCopyRepository extends JpaRepository<BookCopy, Long> {
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT c FROM BookCopy c JOIN FETCH c.book WHERE c.id = :id")
     Optional<BookCopy> findByIdForUpdate(@Param("id") Long id);
+
+    boolean existsByBookIdAndStatus(Long bookId, CopyStatus status);
+
+    boolean existsByBookIdAndStatusNotIn(Long bookId, Collection<CopyStatus> statuses);
 
     /** Which of these barcodes are already used (F04 BR-1). */
     @Query("SELECT c.barcode FROM BookCopy c WHERE c.barcode IN :barcodes")

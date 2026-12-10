@@ -3,6 +3,7 @@ package com.library.circulation.repository;
 import com.library.circulation.entity.Loan;
 import com.library.circulation.entity.LoanStatus;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -44,4 +45,26 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
             @Param("overdue") Boolean overdue,
             @Param("today") LocalDate today,
             Pageable pageable);
+
+    @Query("""
+            SELECT l FROM Loan l
+            JOIN FETCH l.member
+            JOIN FETCH l.copy c
+            JOIN FETCH c.book
+            WHERE l.status = :status AND l.dueDate BETWEEN :from AND :to
+            """)
+    List<Loan> findByStatusAndDueDateBetween(
+            @Param("status") LoanStatus status,
+            @Param("from") LocalDate from,
+            @Param("to") LocalDate to);
+
+    @Query("""
+            SELECT l FROM Loan l
+            JOIN FETCH l.member
+            JOIN FETCH l.copy c
+            JOIN FETCH c.book
+            WHERE l.status = :status AND l.dueDate < :date
+            """)
+    List<Loan> findByStatusAndDueDateBefore(
+            @Param("status") LoanStatus status, @Param("date") LocalDate date);
 }

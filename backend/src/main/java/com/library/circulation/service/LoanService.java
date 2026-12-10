@@ -94,7 +94,11 @@ public class LoanService {
         LocalDate today = libraryTime.today();
         LocalDate dueDate = today.plusDays(loanRules.loanPeriodDays());
 
+        boolean wasOnHold = copy.getStatus() == CopyStatus.ON_HOLD;
         copy.setStatus(CopyStatus.ON_LOAN);
+        if (wasOnHold) {
+            reservationGateway.fulfill(copy.getId(), member.getId());
+        }
 
         Loan loan = new Loan();
         loan.setCopy(copy);
