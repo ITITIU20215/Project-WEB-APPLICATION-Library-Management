@@ -10,13 +10,14 @@ import com.library.review.entity.WishlistItem;
 import com.library.review.entity.WishlistItemId;
 import com.library.review.repository.WishlistItemRepository;
 import com.library.user.repository.UserRepository;
+import java.util.List;
 import java.util.Map;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
  * F12 wishlist: add and remove are idempotent, so the heart button can send them without checking first.
- * {@code GET /me/wishlist} returns {@code BookSummary} and comes with the catalog read DTOs (F03).
+ * The list shows each book as a {@link BookSummary}, like a search result.
  */
 @Service
 @Transactional
@@ -25,11 +26,20 @@ public class WishlistService {
     private final WishlistItemRepository items;
     private final BookRepository books;
     private final UserRepository users;
+    private final BookSummaries summaries;
 
-    public WishlistService(WishlistItemRepository items, BookRepository books, UserRepository users) {
+    public WishlistService(WishlistItemRepository items, BookRepository books, UserRepository users,
+            BookSummaries summaries) {
         this.items = items;
         this.books = books;
         this.users = users;
+        this.summaries = summaries;
+    }
+
+    /** The member's books, the most recently added first; not paged, as in the mock. */
+    @Transactional(readOnly = true)
+    public List<BookSummary> list(CurrentUser me) {
+        return summaries.of(items.booksOf(me.id()));
     }
 
     /** Adds the book; nothing happens if it is already there. Unknown book: 404. */
