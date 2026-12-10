@@ -49,12 +49,14 @@ public class FineGatewayImpl implements FineGateway {
         fineRepository.save(fine);
     }
 
+    @Override
     @Transactional(readOnly = true)
     public BigDecimal outstandingBalance(Long memberId) {
         BigDecimal balance = fineRepository.sumOutstandingByMemberId(memberId);
         return balance != null ? balance : BigDecimal.ZERO;
     }
 
+    @Override
     @Transactional(readOnly = true)
     public BigDecimal blockThreshold() {
         return settingRepository
