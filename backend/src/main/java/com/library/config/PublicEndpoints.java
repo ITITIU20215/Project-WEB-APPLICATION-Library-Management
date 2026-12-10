@@ -24,8 +24,11 @@ public final class PublicEndpoints {
             PATHS.matcher(HttpMethod.GET, "/swagger-ui.html"),
             PATHS.matcher(HttpMethod.GET, "/swagger-ui/**"),
             PATHS.matcher(HttpMethod.GET, "/v3/api-docs/**"),
-            // Catalog reads (F03, F05) including GET /books/{id}/reviews (F12).
-            PATHS.matcher(HttpMethod.GET, "/api/v1/books/**"),
+            // Catalog reads (F03, F05) and a book's reviews (F12). Not /books/{id}/copies: copies are for
+            // staff, so a guest gets 401 there.
+            PATHS.matcher(HttpMethod.GET, "/api/v1/books"),
+            PATHS.matcher(HttpMethod.GET, "/api/v1/books/{id}"),
+            PATHS.matcher(HttpMethod.GET, "/api/v1/books/{id}/reviews"),
             PATHS.matcher(HttpMethod.GET, "/api/v1/authors/**"),
             PATHS.matcher(HttpMethod.GET, "/api/v1/categories/**"),
             PATHS.matcher(HttpMethod.GET, "/api/v1/publishers/**"),

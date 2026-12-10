@@ -39,6 +39,7 @@ class PublicEndpointsTest {
             "DELETE, /api/v1/books/5",
             "POST, /api/v1/books/5/reviews",
             "POST, /api/v1/books/5/copies",
+            "GET, /api/v1/books/5/copies",
             "PUT, /api/v1/settings/loan.period.days",
             "GET, /api/v1/auth/me",
             "PUT, /api/v1/auth/me/password",

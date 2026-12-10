@@ -22,6 +22,8 @@ export default function CopyLookupPage() {
     try {
       setCopy(await getCopyByBarcode(code))
     } catch (err) {
+      // Do not leave the previous copy under a barcode that was not found.
+      setCopy(null)
       message.error(errorMessage(err))
       throw err
     }

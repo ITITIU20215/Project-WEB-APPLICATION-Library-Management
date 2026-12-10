@@ -10,10 +10,10 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.library.catalog.dto.BookSummary;
 import com.library.common.ApiException;
 import com.library.common.PageResponse;
 import com.library.search.dto.BookSearchCriteria;
-import com.library.search.dto.BookSummary;
 import com.library.search.service.BookSearchService;
 import com.library.support.ImportSecurityConfig;
 import java.util.List;

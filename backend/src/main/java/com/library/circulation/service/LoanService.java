@@ -74,6 +74,10 @@ public class LoanService {
                 || (copy.getStatus() == CopyStatus.ON_HOLD
                         && reservationGateway.isCopyHeldForMember(copy.getId(), member.getId()));
         if (!canBorrowCopy) {
+            if (copy.getStatus() == CopyStatus.ON_HOLD) {
+                throw ApiException.conflict(
+                        "COPY_ON_HOLD", "This copy is on hold for another member");
+            }
             throw ApiException.conflict("COPY_NOT_AVAILABLE", "Copy is not available for checkout");
         }
 

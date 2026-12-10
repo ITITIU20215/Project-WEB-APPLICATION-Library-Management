@@ -1,8 +1,8 @@
 package com.library.search.controller;
 
+import com.library.catalog.dto.BookSummary;
 import com.library.common.PageResponse;
 import com.library.search.dto.BookSearchCriteria;
-import com.library.search.dto.BookSummary;
 import com.library.search.service.BookSearchService;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.GetMapping;
