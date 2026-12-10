@@ -1,7 +1,9 @@
 package com.library.review.service;
 
+import com.library.catalog.dto.BookSummary;
 import com.library.catalog.entity.Book;
 import com.library.catalog.repository.BookRepository;
+import com.library.catalog.service.BookSummaries;
 import com.library.common.ApiException;
 import com.library.common.security.CurrentUser;
 import com.library.review.entity.WishlistItem;

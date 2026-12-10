@@ -72,6 +72,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.status(ex.getStatus()).body(body);
     }
 
+    /** Validation a service did itself: the same body as a {@code @Valid} failure. */
+    @ExceptionHandler(ValidationException.class)
+    public ResponseEntity<ErrorResponse> handleValidation(ValidationException ex, WebRequest request) {
+        ErrorResponse body = ErrorResponse.of(HttpStatus.BAD_REQUEST, ErrorResponse.VALIDATION_CODE,
+                ex.getMessage(), pathOf(request), ex.getFieldErrors(), null);
+        return ResponseEntity.badRequest().body(body);
+    }
+
     @Override
     protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body, HttpHeaders headers,
             HttpStatusCode statusCode, WebRequest request) {

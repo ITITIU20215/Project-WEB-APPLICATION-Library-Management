@@ -3,8 +3,11 @@ package com.library.review;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.library.catalog.dto.BookSummary;
 import com.library.catalog.entity.Book;
+import com.library.catalog.query.BookStatsQuery;
 import com.library.catalog.repository.BookRepository;
+import com.library.catalog.service.BookSummaries;
 import com.library.circulation.entity.Loan;
 import com.library.circulation.entity.LoanStatus;
 import com.library.circulation.repository.LoanRepository;
@@ -56,8 +59,8 @@ import org.testcontainers.mysql.MySQLContainer;
  */
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import({ReviewService.class, WishlistService.class, BookRatingQuery.class, JpaAuditingConfig.class,
-        ReviewIntegrationTest.MovableTime.class})
+@Import({ReviewService.class, WishlistService.class, BookRatingQuery.class, BookStatsQuery.class,
+        BookSummaries.class, JpaAuditingConfig.class, ReviewIntegrationTest.MovableTime.class})
 @Testcontainers(disabledWithoutDocker = true)
 class ReviewIntegrationTest {
 
