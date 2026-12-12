@@ -34,6 +34,15 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     Optional<Reservation> findByCopyIdAndMemberIdAndStatus(
             Long copyId, Long memberId, ReservationStatus status);
 
+    /** The READY hold a copy sits on the shelf for, member loaded (the return card shows the name). */
+    @Query("""
+            SELECT r FROM Reservation r
+            JOIN FETCH r.member
+            WHERE r.copy.id = :copyId
+              AND r.status = com.library.reservation.entity.ReservationStatus.READY
+            """)
+    Optional<Reservation> findReadyWithMemberByCopyId(@Param("copyId") Long copyId);
+
     List<Reservation> findByStatusAndExpiresAtBefore(
             ReservationStatus status, LocalDate date);
 
