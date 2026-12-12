@@ -18,6 +18,7 @@ public record LoanResponse(
         int renewCount,
         LoanStatus status,
         boolean overdue,
+        int daysOverdue,
         boolean canRenew) {
 
     public record BookSummary(Long id, String title) {}
@@ -50,6 +51,7 @@ public record LoanResponse(
                 loan.getRenewCount(),
                 loan.getStatus(),
                 loan.isOverdue(today),
+                loan.daysOverdue(today),
                 canRenew);
     }
 }

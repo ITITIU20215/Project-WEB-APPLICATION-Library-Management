@@ -14,6 +14,11 @@ import com.library.circulation.entity.LoanStatus;
 import com.library.circulation.service.LoanService;
 import com.library.fine.repository.FineRepository;
 import com.library.common.PageResponse;
+import com.library.reservation.entity.Reservation;
+import com.library.reservation.entity.ReservationStatus;
+import com.library.reservation.repository.ReservationRepository;
+import com.library.user.entity.User;
+import java.util.Optional;
 import com.library.support.ImportSecurityConfig;
 import com.library.support.WithLibraryUser;
 import com.library.user.entity.Role;
@@ -42,6 +47,9 @@ class LoanControllerTest {
     private FineRepository fineRepository;
 
     @MockitoBean
+    private ReservationRepository reservationRepository;
+
+    @MockitoBean
     private JwtService jwtService;
 
     private LoanResponse sampleLoan() {
@@ -58,7 +66,42 @@ class LoanControllerTest {
                 0,
                 LoanStatus.ACTIVE,
                 false,
+                0,
                 true);
+    }
+
+    @Test
+    @WithLibraryUser(id = 2L, role = Role.LIBRARIAN)
+    void returnSaysWhoTheCopyIsNowHeldFor() throws Exception {
+        when(loanService.returnCopy(any(), eq(2L))).thenReturn(sampleLoan());
+        User member = new User();
+        member.setFullName("Nguyễn Văn An");
+        Reservation hold = new Reservation();
+        hold.setMember(member);
+        hold.setStatus(ReservationStatus.READY);
+        hold.setExpiresAt(LocalDate.of(2026, 12, 15));
+        when(reservationRepository.findReadyWithMemberByCopyId(50L)).thenReturn(Optional.of(hold));
+
+        mockMvc.perform(post("/api/v1/loans/return")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"barcode\": \"BC-001\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.reservation.member.fullName").value("Nguyễn Văn An"))
+                .andExpect(jsonPath("$.reservation.expiresAt").value("2026-12-15"));
+    }
+
+    @Test
+    @WithLibraryUser(id = 2L, role = Role.LIBRARIAN)
+    void returnWithoutHoldHasNoReservation() throws Exception {
+        when(loanService.returnCopy(any(), eq(2L))).thenReturn(sampleLoan());
+        when(reservationRepository.findReadyWithMemberByCopyId(50L)).thenReturn(Optional.empty());
+
+        mockMvc.perform(post("/api/v1/loans/return")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"barcode\": \"BC-001\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.reservation").doesNotExist())
+                .andExpect(jsonPath("$.loan.daysOverdue").value(0));
     }
 
     @Test

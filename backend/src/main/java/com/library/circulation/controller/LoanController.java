@@ -9,6 +9,7 @@ import com.library.circulation.service.LoanService;
 import com.library.common.PageResponse;
 import com.library.common.security.CurrentUser;
 import com.library.fine.repository.FineRepository;
+import com.library.reservation.repository.ReservationRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
@@ -30,6 +31,7 @@ public class LoanController {
 
     private final LoanService loanService;
     private final FineRepository fineRepository;
+    private final ReservationRepository reservationRepository;
 
     @PostMapping("/loans")
     @ResponseStatus(HttpStatus.CREATED)
@@ -56,7 +58,11 @@ public class LoanController {
                                                         f.getAmount()))
                                 .orElse(null)
                         : null;
-        return new ReturnResponse(loan, fine);
+        ReturnResponse.HeldFor heldFor = reservationRepository
+                .findReadyWithMemberByCopyId(loan.copy().id())
+                .map(ReturnResponse.HeldFor::from)
+                .orElse(null);
+        return new ReturnResponse(loan, fine, heldFor);
     }
 
     @PostMapping("/loans/{id}/renew")

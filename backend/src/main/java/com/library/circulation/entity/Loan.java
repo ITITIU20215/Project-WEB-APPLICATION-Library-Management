@@ -13,6 +13,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -73,5 +74,14 @@ public class Loan extends BaseEntity {
             return dueDate.isBefore(returnedAt.toLocalDate());
         }
         return false;
+    }
+
+    /** Whole days past the due date: up to today while active, up to the return day once returned. */
+    public int daysOverdue(LocalDate today) {
+        if (!isOverdue(today)) {
+            return 0;
+        }
+        LocalDate end = status == LoanStatus.RETURNED ? returnedAt.toLocalDate() : today;
+        return (int) ChronoUnit.DAYS.between(dueDate, end);
     }
 }
