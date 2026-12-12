@@ -1,4 +1,2 @@
 dist
 package-lock.json
-dist-demo
-mock-public/mockServiceWorker.js

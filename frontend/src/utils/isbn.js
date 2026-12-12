@@ -1,4 +1,4 @@
-// ISBN helpers shared by the book form and the mock API (F03 BR-1).
+// ISBN helpers for the book form (F03 BR-1).
 
 export const normalizeIsbn = (text) => String(text ?? '').replace(/[-\s]/g, '')
 

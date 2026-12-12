@@ -54,16 +54,8 @@ function dateParts(value) {
   })
 }
 
-// The mock modes pin "today" to the mock clock (src/mocks/clock.js), so
-// pages agree with the mock data. null means the real clock.
-let pinnedToday = null
-export function pinLibraryToday(date) {
-  pinnedToday = date
-}
-
 // Today's date (yyyy-MM-dd) in the library time zone.
 export function libraryToday(now) {
-  if (now === undefined && pinnedToday) return pinnedToday
   const { year, month, day } = partsOf(now ?? new Date(), {
     year: 'numeric',
     month: '2-digit',

@@ -1,12 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { AUDIT_ACTIONS as MOCK_ACTIONS } from '../../mocks/services/audit.js'
-import {
-  AUDIT_ACTIONS,
-  detailRows,
-  readAuditFilters,
-  recordId,
-} from './auditView.js'
+import { detailRows, readAuditFilters, recordId } from './auditView.js'
 
 test('details become typed rows, without empty values', () => {
   assert.deepEqual(
@@ -89,10 +83,6 @@ test('the filters keep known values only', () => {
   )
   assert.deepEqual(q('from=2026-12-03&to=2026-12-01'), {})
   assert.deepEqual(q('to=2026-12-01'), { to: '2026-12-01' })
-})
-
-test('the action list matches the mock', () => {
-  assert.deepEqual(AUDIT_ACTIONS, MOCK_ACTIONS)
 })
 
 test('a setting entry shows its key as the record id', () => {

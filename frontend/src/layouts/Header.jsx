@@ -7,9 +7,6 @@ import NotificationBell from '../features/notifications/NotificationBell.jsx'
 import { tokens } from '../theme/tokens.js'
 import { BrandBlock, LanguageSwitch } from './Brand.jsx'
 
-const isMock =
-  import.meta.env.MODE === 'development' || import.meta.env.MODE === 'demo'
-
 function initials(name = '') {
   const parts = name.trim().split(/\s+/).filter(Boolean)
   if (!parts.length) return '?'
@@ -37,34 +34,17 @@ export default function Header({ onToggleMenu }) {
     navigate('/')
   }
 
-  const onResetDemo = async () => {
-    if (
-      import.meta.env.MODE === 'development' ||
-      import.meta.env.MODE === 'demo'
-    ) {
-      const { resetDb } = await import('../mocks/db.js')
-      resetDb()
-      logout({ from: location.pathname })
-      message.success(t('header.resetDemoDone'), 3)
-      navigate('/')
-    }
-  }
-
   const menuItems = [
     { key: 'account', label: t('header.account') },
     { key: 'password', label: t('header.changePassword') },
     { type: 'divider' },
     { key: 'logout', danger: true, label: t('header.logout') },
-    ...(isMock
-      ? [{ type: 'divider' }, { key: 'reset', label: t('header.resetDemo') }]
-      : []),
   ]
 
   const onMenuClick = ({ key }) => {
     if (key === 'account') navigate('/account')
     else if (key === 'password') navigate('/account/password')
     else if (key === 'logout') onLogout()
-    else if (key === 'reset') onResetDemo()
   }
 
   return (
