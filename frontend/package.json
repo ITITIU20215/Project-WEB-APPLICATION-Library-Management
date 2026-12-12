@@ -5,14 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:api": "vite --mode api",
     "build": "vite build",
-    "build:demo": "vite build --mode demo --outDir dist-demo",
     "lint": "eslint .",
     "test": "node --test \"src/**/*.test.js\"",
     "preview": "vite preview",
-    "preview:demo": "vite preview --outDir dist-demo",
-    "check:prod-clean": "node scripts/check-prod-clean.js",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -39,7 +35,6 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17.13.0",
-    "msw": "^3.0.8",
     "prettier": "^3.9.10",
     "svgo": "^4.1.0",
     "vite": "^8.3.5"

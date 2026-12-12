@@ -39,10 +39,8 @@
     "account": "Account",
     "changePassword": "Change password",
     "logout": "Log out",
-    "resetDemo": "Reset demo data",
     "menuToggle": "Toggle menu",
-    "languageSwitch": "Select language",
-    "resetDemoDone": "Demo data has been reset"
+    "languageSwitch": "Select language"
   },
   "sidebar": {
     "collapse": "Collapse menu",

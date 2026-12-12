@@ -8,16 +8,6 @@ import { useErrorMessage } from '../../utils/useErrorMessage.js'
 import BrandPanel from './BrandPanel.jsx'
 import './auth.css'
 
-const isMock =
-  import.meta.env.MODE === 'development' || import.meta.env.MODE === 'demo'
-
-const DEMO_ACCOUNTS = [
-  { email: 'member@demo.local', role: 'MEMBER' },
-  { email: 'librarian@demo.local', role: 'LIBRARIAN' },
-  { email: 'admin@demo.local', role: 'ADMIN' },
-  { email: 'blocked@demo.local', role: 'MEMBER' },
-]
-
 export default function LoginPage() {
   const { t } = useTranslation(['auth', 'nav'])
   const errorMessage = useErrorMessage()
@@ -110,32 +100,6 @@ export default function LoginPage() {
           {t('auth:login.noAccount')}{' '}
           <Link to="/register">{t('auth:login.toRegister')}</Link>
         </div>
-        {isMock && (
-          <div className="auth-card__demo">
-            <div className="auth-card__demo-title">
-              {t('auth:demoAccounts')}
-            </div>
-            <div className="auth-card__demo-list">
-              {DEMO_ACCOUNTS.map((a) => (
-                <button
-                  key={a.email}
-                  type="button"
-                  className="auth-card__demo-item"
-                  onClick={() => {
-                    form.setFieldsValue({
-                      email: a.email,
-                      password: 'demo1234',
-                    })
-                    setError(null)
-                  }}
-                >
-                  {a.email}
-                  <small>{t(`nav:role.${a.role}`)}</small>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   )

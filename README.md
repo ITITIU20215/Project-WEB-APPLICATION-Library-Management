@@ -12,7 +12,6 @@ A web application for managing a library, built with a Spring Boot REST API, a R
 | Database | MySQL 8.4, Flyway migrations                                      |
 | API docs | springdoc-openapi (Swagger UI)                                    |
 | Frontend | React 19, Vite 8, Ant Design 6, React Router, Axios, i18next      |
-| Mock API | MSW (Mock Service Worker), for development and the demo build     |
 | Tooling  | Docker Compose, ESLint, Prettier, GitHub Actions                  |
 
 ## Repository structure
@@ -20,7 +19,7 @@ A web application for managing a library, built with a Spring Boot REST API, a R
 ```
 .
 ├── backend/              Spring Boot application (Maven wrapper included)
-│   └── src/main/resources/db/migration/   Flyway migrations
+│   └── src/main/resources/db/migration/   Flyway migrations (db/demo: demo history)
 ├── frontend/             React + Vite application
 ├── .github/              CI workflow, issue and PR templates
 ├── docker-compose.yml    MySQL (+ Adminer) for local development
@@ -68,63 +67,39 @@ cd backend
 
 Flyway applies migrations on startup.
 
-### Demo accounts
+### Demo accounts and data
 
-These accounts are for the real backend. The mock API has its own, listed under [Mock demo accounts](#mock-demo-accounts).
+The migrations seed these accounts. Every `memberN` account uses `Password@123`.
 
-The migrations seed these accounts, plus 20 sample books with 3 copies each:
+| Email                       | Password       | Role / use it for                                             |
+| --------------------------- | -------------- | ------------------------------------------------------------- |
+| `admin@library.local`       | `Admin@123`    | ADMIN (must change password): reports, settings, audit log    |
+| `librarian@library.local`   | `Password@123` | LIBRARIAN: the desk, catalog, users, fines, dashboard         |
+| `member1@library.local`     | `Password@123` | MEMBER: an overdue loan, a loan due soon, a READY hold        |
+| `member2@library.local`     | `Password@123` | MEMBER: active loans, reviews                                 |
+| `member3@library.local`     | `Password@123` | MEMBER, deactivated: login is refused                         |
+| `member4@library.local`     | `Password@123` | MEMBER: overdue loan and a 40,000 VND unpaid fine             |
+| `member5@library.local`     | `Password@123` | MEMBER: 60,000 VND unpaid, over the limit, so borrowing is blocked |
+| `member7@library.local`     | `Password@123` | MEMBER: a fine with a part payment                            |
 
-| Email                     | Password       | Role                                     |
-| ------------------------- | -------------- | ---------------------------------------- |
-| `admin@library.local`     | `Admin@123`    | ADMIN (must change password)             |
-| `librarian@library.local` | `Password@123` | LIBRARIAN                                |
-| `member1@library.local`   | `Password@123` | MEMBER                                   |
-| `member2@library.local`   | `Password@123` | MEMBER                                   |
-| `member3@library.local`   | `Password@123` | MEMBER (deactivated, for negative tests) |
+Data:
+
+- `V4` and `V14` (in `db/migration`): 20 books with 3 copies each and the first five accounts.
+- `V15__demo_history.sql` (in `db/demo`): 20 more books (2 copies each), `member4` to `member15`, and loans, holds, fines, payments, notifications, reviews and wishlists. Its dates are relative to the day it runs, so overdue loans stay overdue and the READY hold expires 3 days later, like real data.
+- The app reads both folders (`spring.flyway.locations` in `application.yml`); the tests read `db/migration` only. To run without the demo history, set `FLYWAY_LOCATIONS=classpath:db/migration` before the first start on an empty database.
+- To get fresh demo dates, reset the database: `docker compose down -v`, `docker compose up -d`, then start the backend.
 
 ### 4. Frontend
 
 ```bash
 cd frontend
 npm install
-npm run dev        # mock API in the browser, no backend needed
-npm run dev:api    # the real backend on localhost:8080
+npm run dev        # http://localhost:5173, calls the backend on localhost:8080
 ```
 
-#### Run modes
-
-| Mode              | Command                                           | API                                | Output                                     |
-| ----------------- | ------------------------------------------------- | ---------------------------------- | ------------------------------------------ |
-| Dev, mock         | `npm run dev`                                     | mock (MSW, in the browser)         | dev server on http://localhost:5173        |
-| Dev, real backend | `npm run dev:api`                                 | Vite proxy `/api` → localhost:8080 | dev server on http://localhost:5173        |
-| Demo build        | `npm run build:demo`, then `npm run preview:demo` | mock (MSW, in the browser)         | `dist-demo/`, a self-contained static site |
-| Production build  | `npm run build`                                   | real backend                       | `dist/`, with no mock code                 |
-
-- Pages never call the mock directly. They call `src/api/*`, and the mode decides where the request goes. Switching from mock to the real API needs no code change: run `dev:api` or `build` instead.
-- `npm run check:prod-clean` fails if `dist/` contains the mock worker or MSW code. CI runs it after `npm run build`.
+- The dev server proxies `/api` to `http://localhost:8080`, so start the backend first.
+- `npm run build` writes the production build to `dist/`.
 - To call a backend on another origin, copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_BASE_URL` (origin only, e.g. `http://localhost:8080`).
-
-#### Mock demo accounts
-
-In the mock modes the login page lists these accounts; click one to fill it in. The password is `demo1234` for all of them.
-
-| Email                  | Role      | Use it for                                            |
-| ---------------------- | --------- | ----------------------------------------------------- |
-| `member@demo.local`    | MEMBER    | loans, holds, fines, wishlist and reviews             |
-| `blocked@demo.local`   | MEMBER    | unpaid fines over the limit, so borrowing is blocked  |
-| `librarian@demo.local` | LIBRARIAN | the desk, catalog, users, fines and the dashboard     |
-| `admin@demo.local`     | ADMIN     | everything, plus reports, settings and the audit log  |
-
-- The mock data lives in memory: about 60 titles, 150 copies and 25 members, with loans, holds and fines in every state.
-- It resets when the page reloads. **Reset demo data** in the avatar menu does the same without a reload.
-- The mock's "today" is fixed at 29/11/2026 (`src/mocks/clock.js`), so overdue examples stay overdue.
-
-#### Serving the demo build
-
-`dist-demo/` runs on any static host, with two conditions:
-
-- The host must fall back to `index.html` for unknown paths, so a refresh on a deep link such as `/my/loans` still loads. `npm run preview:demo` (http://localhost:4173) already does.
-- The mock runs in a service worker, which browsers allow only on `localhost` or over HTTPS. On a plain `http://` LAN address the app shows but every request fails.
 
 ### URLs
 
@@ -154,6 +129,7 @@ The full schema for every feature (F01–F13) already exists. A feature does **n
 | V12       | `reviews`, `wishlist_items`                    | `review.entity.Review`, `WishlistItem`               |
 | V13       | `audit_logs`                                   | `audit.entity.AuditLog`                              |
 | V14       | demo accounts and book copies                  | —                                                    |
+| V15 (db/demo) | demo history: books, members, loans, holds, fines | —                                                |
 
 Each feature package also has a basic Spring Data repository (`<feature>/repository`).
 
@@ -172,7 +148,7 @@ Conventions:
   - at most one open (`PENDING`/`READY`) hold per member and book
   - at most one fine per loan
   - one review per member and book
-- **Schema changes go in a new migration starting at `V15__...`.** Never edit V1–V14 after they are merged.
+- **Schema changes go in a new migration in `db/migration` starting at `V16__...`** (`V15` is the demo history in `db/demo`). Never edit an applied migration.
 - `DatabaseSchemaTest` runs all migrations on a real MySQL through Testcontainers and checks that every entity matches the schema. It is skipped when Docker is not running.
 
 ## Useful commands
@@ -184,7 +160,6 @@ Conventions:
 | Frontend lint         | `npm run lint`                                          |
 | Frontend format       | `npm run format` / `npm run format:check`               |
 | Frontend build        | `npm run build`                                         |
-| Frontend demo build   | `npm run build:demo`                                    |
 | Stop the database     | `docker compose down` (add `-v` to delete all its data) |
 
 ## Troubleshooting
@@ -192,8 +167,7 @@ Conventions:
 - **`/bin/sh^M: bad interpreter`** when running `./mvnw`: the file was checked out with CRLF line endings. Delete `backend/mvnw` and restore it with `git checkout -- backend/mvnw`; `.gitattributes` makes Git write it with LF.
 - **Backend fails with "JWT_SECRET (app.jwt.secret) must be at least 32 bytes":** your `.env` is older than the login feature. Copy the `JWT_SECRET` line from `.env.example` into `.env`.
 - **Port 3307 already in use:** set another `MYSQL_HOST_PORT` in `.env`, then `docker compose up -d` again.
-- **`npm run dev:api` shows network errors:** start the backend and check http://localhost:8080/api/v1/health.
-- **The demo build loads but every request fails:** it is served over plain `http://` on an address other than `localhost`, so the browser refuses the mock's service worker. Use `localhost` or HTTPS.
+- **`npm run dev` shows network errors:** start the backend and check http://localhost:8080/api/v1/health.
 - **Flyway checksum mismatch:** an applied migration was edited. Revert the edit and add a new migration instead.
 
 ## Team setup

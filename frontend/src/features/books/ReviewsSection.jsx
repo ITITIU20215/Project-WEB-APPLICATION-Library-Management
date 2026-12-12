@@ -33,7 +33,7 @@ import { useErrorMessage } from '../../utils/useErrorMessage.js'
 import './books.css'
 
 const PAGE_SIZE = 5
-// One request covers a book's reviews in the demo; F12 pages them server-side.
+// One request of up to 100 covers a book's reviews; F12 pages them server-side.
 const FETCH_SIZE = 100
 
 function initials(name = '') {

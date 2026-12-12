@@ -5,23 +5,11 @@ import {
   formatDateTime,
   formatMoney,
   libraryToday,
-  pinLibraryToday,
 } from './format.js'
 
 test('libraryToday is the Vietnam calendar day, not the UTC one', () => {
   assert.equal(libraryToday(new Date('2026-11-28T18:30:00Z')), '2026-11-29')
   assert.equal(libraryToday(new Date('2026-11-28T16:59:00Z')), '2026-11-28')
-})
-
-test('a pinned today (mock modes) wins unless a time is passed', () => {
-  pinLibraryToday('2026-11-29')
-  try {
-    assert.equal(libraryToday(), '2026-11-29')
-    assert.equal(libraryToday(new Date('2026-12-06T03:00:00Z')), '2026-12-06')
-  } finally {
-    pinLibraryToday(null)
-  }
-  assert.match(libraryToday(), /^\d{4}-\d{2}-\d{2}$/)
 })
 
 const IRREGULAR = new RegExp('[\u202f\u00a0]', 'g')

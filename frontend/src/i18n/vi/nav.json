@@ -39,10 +39,8 @@
     "account": "Tài khoản",
     "changePassword": "Đổi mật khẩu",
     "logout": "Đăng xuất",
-    "resetDemo": "Đặt lại dữ liệu demo",
     "menuToggle": "Mở hoặc đóng menu",
-    "languageSwitch": "Chọn ngôn ngữ",
-    "resetDemoDone": "Đã đặt lại dữ liệu demo"
+    "languageSwitch": "Chọn ngôn ngữ"
   },
   "sidebar": {
     "collapse": "Thu gọn menu",
