@@ -15,7 +15,7 @@ export function memberDeskStatus({ member, activeLoans, fines, maxLoans }) {
     maxLoans: maxLoans ?? null,
     overdueCount,
     outstanding: fines?.outstandingBalance ?? 0,
-    threshold: fines?.threshold ?? null,
+    threshold: fines?.blockThreshold ?? null,
     warnings,
   }
 }
