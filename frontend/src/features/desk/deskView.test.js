@@ -3,10 +3,11 @@ import assert from 'node:assert/strict'
 import { canCheckOutCopy, memberDeskStatus, returnOutcome } from './deskView.js'
 
 const loan = (overdue) => ({ id: 1, overdue })
+// Same shape as GET /users/{id}/fines/summary (FineSummaryResponse).
 const fines = (outstandingBalance, blocked) => ({
   outstandingBalance,
+  blockThreshold: 50000,
   blocked,
-  threshold: 50000,
 })
 
 test('memberDeskStatus counts loans and lists warnings in priority order', () => {
